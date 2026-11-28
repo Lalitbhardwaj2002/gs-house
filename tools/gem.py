@@ -1,12 +1,13 @@
-"""Seals and opens the diamond papers (data/gem/<level>.txt), the most expected full paper of each level.
+"""Seals and opens the diamond papers (data/gem/<name>.txt): sealed full papers of each level.
 
 Usage:
-  python tools/gem.py seal <paper.json> <level>   checks the paper and writes data/gem/<level>.txt
-  python tools/gem.py open <level> <out.json>     writes the paper back as JSON (keep it outside the repository)
+  python tools/gem.py seal <paper.json> <name>   checks the paper and writes data/gem/<name>.txt
+  python tools/gem.py open <name> <out.json>     writes the paper back as JSON (keep it outside the repository)
 
+<name> is the level for paper 1 ("tgt", "pgt") and the level and number for the next ones ("tgt-2").
 A paper is {"paper": {"id", "level", "title", "minutes", "negative"}, "questions": [...]}: 120 questions as in
-the exam, Q1-30 general knowledge in the GK quiz's format ("gkm/gem-<level>-NNN", with "section") and Q31-120
-mathematics in the maths papers' format ("mq/gem-<level>-NNN", "math": true, "topic"). The sealed file is the
+the exam, Q1-30 general knowledge in the GK quiz's format ("gkm/gem-<name>-NNN", with "section") and Q31-120
+mathematics in the maths papers' format ("mq/gem-<name>-NNN", "math": true, "topic"). The sealed file is the
 JSON's UTF-8 bytes XOR-ed with a mulberry32 stream and written as base64, so the questions cannot be read in
 the repository or found by a search; app.js (loadGem) opens it when the diamond on the practice page is used.
 The plain paper is kept outside the repository.
@@ -37,7 +38,7 @@ def xor(data):
     return bytes(b ^ k for b, k in zip(data, stream(len(data))))
 
 
-def check(paper, level):
+def check(paper, name):
     spec = importlib.util.spec_from_file_location('gsvalidate', ROOT / 'tools' / 'validate.py')
     V = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(V)
@@ -48,9 +49,11 @@ def check(paper, level):
         en = q.get('en', {})
         opts, a = en.get('options', []), q.get('answer')
         return V.norm(en.get('q', '')) + '|' + (V.norm(opts[a]) if isinstance(a, int) and 0 <= a < len(opts) else '')
-    lv = level.upper()
-    if head.get('id') != f'gem-{level}' or head.get('level') != lv:
-        errors.append(f'paper id should be gem-{level} and level {lv}')
+    if not re.fullmatch(r'(tgt|pgt)(-[2-9])?', name):
+        return [f'name "{name}" should be tgt, pgt, tgt-2, pgt-2, ...']
+    lv = name[:3].upper()
+    if head.get('id') != f'gem-{name}' or head.get('level') != lv:
+        errors.append(f'paper id should be gem-{name} and level {lv}')
     for key in ('title', 'minutes', 'negative'):
         if key not in head:
             errors.append(f'paper.{key} missing')
@@ -64,7 +67,7 @@ def check(paper, level):
     for i, q in enumerate(qs, 1):
         e = []
         gk = i <= 30
-        want = f'{"gkm" if gk else "mq"}/gem-{level}-{i:03d}'
+        want = f'{"gkm" if gk else "mq"}/gem-{name}-{i:03d}'
         if q.get('id') != want:
             e.append(f'id should be {want}')
         if q.get('level') != lv:
@@ -103,20 +106,20 @@ def main():
     if len(sys.argv) != 4 or sys.argv[1] not in ('seal', 'open'):
         sys.exit(__doc__)
     if sys.argv[1] == 'seal':
-        src, level = Path(sys.argv[2]), sys.argv[3].lower()
+        src, name = Path(sys.argv[2]), sys.argv[3].lower()
         paper = json.loads(src.read_text('utf-8'))
-        errors = check(paper, level)
+        errors = check(paper, name)
         if errors:
             print('\n'.join(errors[:80]))
             sys.exit(f'{len(errors)} error(s); not sealed')
         raw = json.dumps(paper, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
-        out = ROOT / 'data' / 'gem' / f'{level}.txt'
+        out = ROOT / 'data' / 'gem' / f'{name}.txt'
         out.parent.mkdir(exist_ok=True)
         out.write_text(base64.b64encode(xor(raw)).decode('ascii') + '\n', 'ascii', newline='\n')
         print(f'{out.relative_to(ROOT).as_posix()}: {len(paper["questions"])} questions sealed')
     else:
-        level, dst = sys.argv[2].lower(), Path(sys.argv[3])
-        raw = xor(base64.b64decode((ROOT / 'data' / 'gem' / f'{level}.txt').read_text('ascii')))
+        name, dst = sys.argv[2].lower(), Path(sys.argv[3])
+        raw = xor(base64.b64decode((ROOT / 'data' / 'gem' / f'{name}.txt').read_text('ascii')))
         dst.write_text(json.dumps(json.loads(raw.decode('utf-8')), ensure_ascii=False, indent=1), 'utf-8')
         print(f'{dst}: opened')
 

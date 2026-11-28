@@ -159,16 +159,17 @@ function loadMqIndex() {
   }
   return mq.loading;
 }
-// The diamond papers (owner's request, 28 November 2026): the most expected full paper of each level,
-// 120 questions as in the exam (Q1–30 GK "gkm/gem-<level>-NNN", Q31–120 mathematics "mq/gem-<level>-NNN").
-// Hidden behind the diamond on the practice page: data/gem/<level>.txt is the paper scrambled (base64 of
-// the JSON XOR-ed with a mulberry32 stream; tools/gem.py seals and opens it), so it cannot be read in the
-// repository or searched. Its questions stay out of the indexes, the counts, the mixed mocks and the sets.
+// The diamond papers (owner's requests, 28–29 November 2026): sealed full papers of each level, 120 questions as
+// in the exam (Q1–30 GK "gkm/gem-<name>-NNN", Q31–120 mathematics "mq/gem-<name>-NNN"), where <name> is the level
+// for paper 1 ("tgt") and the level and number for the next ones ("tgt-2"). Hidden behind the diamond on the
+// practice page: data/gem/<name>.txt is the paper scrambled (base64 of the JSON XOR-ed with a mulberry32 stream;
+// tools/gem.py seals and opens it), so it cannot be read in the repository or searched. data/index.json lists the
+// files ("gem"); their questions stay out of the indexes, the counts, the mixed mocks and the sets.
 const GEM_SEED = 0x47534844;
 unitById.gem = { id: 'gem', icon: '💎', en: 'Diamond paper', hi: 'डायमंड पेपर' };   // its maths questions' header; not a unit of the lists
 const gem = {};
-async function loadGem(level) {
-  const id = String(level).toLowerCase();
+async function loadGem(name) {
+  const id = String(name).toLowerCase();
   if (!gem[id]) {
     const res = await fetch(`data/gem/${id}.txt`, { cache: 'no-cache' });
     if (!res.ok) throw new Error('gem');
@@ -191,6 +192,7 @@ async function loadGem(level) {
   }
   return gem[id];
 }
+const GEM_NOTES = { 1: 'The board’s own pattern', 2: 'Past pattern + AI-setter view' };
 const GEM_SVG = `<svg viewBox="0 0 64 58" aria-hidden="true"><defs><linearGradient id="gem-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#d6e6f5"/><stop offset=".75" stop-color="#b9c4ec"/><stop offset="1" stop-color="#8ea2c8"/></linearGradient></defs>
   <path d="M15 6h34l12 14-29 34L3 20z" fill="url(#gem-fill)" stroke="#b8860b" stroke-width="2.2" stroke-linejoin="round"/>
   <path d="M15 6l8 14H3z" fill="#fff" opacity=".85"/><path d="M41 20h20L32 54z" fill="#7d8fbf" opacity=".35"/>
@@ -722,7 +724,7 @@ const bankSections = (s) => [...new Set([...s.settings.sections, ...s.qids.map(s
 
 async function loadBank(sectionIds) {
   await Promise.all(sectionIds.filter((id) => !host.bank[id]).map(async (id) => {
-    const sealed = /^(?:mq|gkm)\/gem-(tgt|pgt)$/.exec(id);   // a diamond paper: opened from its sealed file
+    const sealed = /^(?:mq|gkm)\/gem-((?:tgt|pgt)(?:-\d+)?)$/.exec(id);   // a diamond paper: opened from its sealed file
     if (sealed) { try { await loadGem(sealed[1]); } catch { host.bank[id] = []; } return; }
     try {
       const res = await fetch(`data/${id}.json`, { cache: 'no-cache' });
@@ -2745,6 +2747,10 @@ async function showMqPractice(s, route, keepScroll) {
     return { u, i, n: pool.length, seenN: pool.filter((id) => seen.has(id)).length };
   }).filter((x) => x.n);
   const total = mqPool(level).length;
+  // the sealed diamond papers of this level (data/index.json "gem": tgt.txt, tgt-2.txt, …), paper 1 first; their
+  // buttons read "Coming soon" yet open the paper (owner's choice, 29 November 2026)
+  const gems = (bankIndex.gem || []).map((f) => /^((tgt|pgt)(?:-(\d+))?)\.txt$/.exec(f)).filter((m) => m && m[2] === level.toLowerCase())
+    .map((m) => ({ name: m[1], k: Number(m[3] || 1) })).sort((a, b) => a.k - b.k);
   const seg = (on, val, label) => `<button class="seg ${on ? 'on' : ''}" data-action="mq-players" data-val="${val}">${label}</button>`;
   const clockSeg = (on, val, label) => `<button class="seg ${on ? 'on' : ''}" data-action="mq-clock" data-val="${val}">${label}</button>`;
   const rowsOf = (list, icon) => list.map((p) => `
@@ -2767,9 +2773,6 @@ async function showMqPractice(s, route, keepScroll) {
       ${ui.mqRoom ? `<label class="field" id="name-field"><span>${t('yourName')}</span><input id="name" maxlength="16" autocomplete="nickname" placeholder="${t('namePh')}" value="${esc(me.name)}"></label>
       <p class="muted small">You get a room code to share; up to ${CONFIG.maxPlayers} players join with it from their own phones, and you start when everyone is in.</p>` : ''}
     </section>
-    ${ui.gemOpen ? `<section class="card gem-card" lang="en"><div class="gem-head"><span class="gem-mini">${GEM_SVG}</span><h2>Diamond paper</h2></div>
-      <p class="small">The most expected UP ${level} paper, sealed. 120 questions as in the exam: 30 GK and 90 mathematics · 2 hours · −1/3 for a wrong answer.</p>
-      <button class="btn big gem-go" data-action="gem-start">Break the seal ▶</button></section>` : ''}
     ${expected.length ? `<section class="card" lang="en"><h2>🔮 Expected papers for December 2026</h2><p class="muted small">Full mocks of ${expected[0].ns.length} mathematics questions in the pattern of the latest UP ${level} paper and the official syllabus: past questions whose ideas keep coming back (each names the paper that asked it), and new questions in the board's style. Every question was solved, then checked by a second mathematician.</p><div class="mq-list">${rowsOf(expected, '🔮')}</div></section>` : ''}
     ${gkSets.length ? `<section class="card" lang="en"><h2>📰 General knowledge mocks (Part I)</h2><p class="muted small">30 questions each, as in Part I of the new UP ${level} paper (90 subject + 30 GK): 2026 current affairs and the GS syllabus, in Hindi and English, each question checked twice.</p><div class="mq-list">${gkSets.map((x) => `
       <div class="mq-row"><span class="topic-icon">📰</span><span class="mq-what"><b>${esc(x.title)}</b><span class="muted small">${x.n} questions · about ${x.minutes} minutes · ${mqNeg(x.negative)}</span></span>
@@ -2777,7 +2780,12 @@ async function showMqPractice(s, route, keepScroll) {
     ${papers.length ? `<section class="card" lang="en"><h2>📝 Full papers (mock tests)</h2><p class="muted small">Every question of the paper in its order, at about the exam's pace per question and with its negative marking. Where a paper also had general studies, only its mathematics questions are here.</p><div class="mq-list">${paperRows}</div></section>` : ''}
     ${total ? `<section class="card" lang="en"><h2>🔀 Mixed mocks</h2><p class="muted small">Questions from all ${all.length} papers${expected.length ? ' (past and expected)' : ''}, those you have not seen first.</p><div class="row">${mixes.map((n) => `<button class="btn" data-action="mq-mixed" data-n="${n}">${Math.min(n, total)} questions</button>`).join('')}</div></section>` : ''}
     ${units.length ? `<section class="card" lang="en"><h2>📚 Topic-wise practice</h2><p class="muted small">Questions on one unit of the syllabus, without negative marking.</p><div class="mq-list">${unitRows}</div></section>` : ''}
-    ${papers.length ? '' : '<section class="card" lang="en"><p class="muted">The solved papers are being added.</p></section>'}`;
+    ${papers.length ? '' : '<section class="card" lang="en"><p class="muted">The solved papers are being added.</p></section>'}
+    ${ui.gemOpen && gems.length ? `<section class="card gem-card" lang="en"><div class="gem-head"><span class="gem-mini">${GEM_SVG}</span><h2>Diamond papers</h2></div>
+      <p class="muted small">Sealed for the UP ${level} exam. 120 questions as in the exam: 30 GK and 90 mathematics · 2 hours · −1/3 for a wrong answer.</p>
+      <div class="gem-list">${gems.map((g) => `
+      <div class="gem-row"><b>💎 Diamond paper ${g.k}</b><span class="muted small">${GEM_NOTES[g.k] || ''}</span>
+        <button class="btn gem-go" data-action="gem-start" data-id="${esc(g.name)}">Coming soon</button></div>`).join('')}</div></section>` : ''}`;
   if (!keepScroll) window.scrollTo(0, 0);
   placeGem();
 }
@@ -3165,13 +3173,13 @@ const actions = {
     ui.gemOpen = !ui.gemOpen;
     await showBook(book.route, true);
     const card = ui.gemOpen && app.querySelector('.gem-card');
-    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'end' });
   },
-  async 'gem-start'() {
+  async 'gem-start'(btn) {
     const s = mqSubject();
     if (!s || (ui.mqRoom && !readName())) return;
     let p;
-    try { p = await loadGem(s.practice.level); } catch { toast(t('broken')); return; }
+    try { p = await loadGem(btn.dataset.id || s.practice.level); } catch { toast(t('broken')); return; }
     startMq({ qids: p.questions.map((q) => q.id), title: p.paper.title, clock: mqClock(p.questions.length, p.paper.minutes), negative: p.paper.negative, order: 'paper', note: 'diamond paper' });
   },
   'mq-mixed'(btn) {

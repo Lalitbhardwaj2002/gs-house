@@ -906,15 +906,23 @@ html:not([lang='hi']) .about [lang='hi'], html[lang='hi'] .about [lang='en'] { d
 .gem-spark { transform-box: fill-box; transform-origin: center; animation: gem-spark 3.6s ease-in-out infinite; }
 @keyframes gem-spark { 0%, 55%, 100% { opacity: 0; transform: scale(0.3); } 72% { opacity: 1; transform: scale(1.15); } }
 @media (prefers-reduced-motion: reduce) { .gem-spark { animation: none; } }
+/* the diamond papers' card, at the bottom of the page: white, in a gold-and-diamond frame */
 body .card.gem-card, body[data-subject='maths'] .card.gem-card {
-  color: #fff; border: 3px solid transparent; outline-color: rgba(243, 215, 122, 0.35);
-  background: linear-gradient(135deg, #12141a 0%, #1d2230 48%, #2a2340 100%) padding-box,
+  border: 3px solid transparent; outline-color: rgba(212, 175, 55, 0.35);
+  background: linear-gradient(#ffffff, #ffffff) padding-box,
     linear-gradient(135deg, #8a6a12 0%, #f3d77a 14%, #b8860b 30%, #e9c75a 44%, #ffffff 52%, #a9b6c2 66%, #ffffff 80%, #d9d0f0 90%, #8b9cab 100%) border-box;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 8px 24px rgba(42, 35, 64, 0.35);
+  box-shadow: 0 0 0 1px rgba(184, 134, 11, 0.25), 0 8px 24px rgba(138, 106, 18, 0.18);
+}
+:root[data-theme='dark'] body .card.gem-card, :root[data-theme='dark'] body[data-subject='maths'] .card.gem-card {
+  background: linear-gradient(var(--card), var(--card)) padding-box,
+    linear-gradient(135deg, #8a6a12 0%, #f3d77a 14%, #b8860b 30%, #e9c75a 44%, #ffffff 52%, #a9b6c2 66%, #ffffff 80%, #d9d0f0 90%, #8b9cab 100%) border-box;
 }
 .gem-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-.gem-card h2 { color: #f3d77a; margin: 0; }
+.gem-card .gem-head h2 { margin: 0; }
 .gem-mini { flex: none; width: 32px; height: 30px; }
-.gem-card .small { color: #e6e9f2; margin-bottom: 12px; }
+.gem-card > .small { margin-bottom: 6px; }
+.gem-list { display: flex; flex-direction: column; gap: 10px; }
+.gem-row { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 12px; background: var(--m-soft); }
+.gem-row .gem-go { width: 100%; margin-top: 6px; }
 .gem-card .gem-go { background: linear-gradient(135deg, #f8e7a8 0%, #e9c75a 40%, #b8860b 100%); color: #1d1606; border-color: #8a6a12; }
 .gem-card .gem-go:hover { filter: brightness(1.06); }
