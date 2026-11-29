@@ -3169,12 +3169,8 @@ const actions = {
     const qids = Array.from({ length: x.n }, (_, i) => `gkm/${x.id}-${String(i + 1).padStart(3, '0')}`);
     startMq({ qids, title: x.title, clock: mqClock(x.n, x.minutes), negative: x.negative, order: 'paper', note: 'GK mock' });
   },
-  async gem() {
-    ui.gemOpen = !ui.gemOpen;
-    await showBook(book.route, true);
-    const card = ui.gemOpen && app.querySelector('.gem-card');
-    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'end' });
-  },
+  // The card opens at the bottom of the page and the page stays where it is (owner's request, 29 November 2026).
+  gem() { ui.gemOpen = !ui.gemOpen; showBook(book.route, true); },
   async 'gem-start'(btn) {
     const s = mqSubject();
     if (!s || (ui.mqRoom && !readName())) return;
