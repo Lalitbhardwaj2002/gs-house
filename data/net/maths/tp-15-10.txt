@@ -57,17 +57,17 @@ Find the work done in moving a particle from $(1, 1, 1)$ to $(3, 0, 2)$ in the f
 An impulse of $10$ N s changes the velocity of a body from $2$ m/s to $6$ m/s along a line. Find its mass and the change in its kinetic energy.
 **Solution.** $I = m(v - u)$: $10 = 4m$, $m = \boxed{2.5\ \text{kg}}$. $\Delta K = \frac{1}{2} \cdot 2.5 \cdot (36 - 4) = \boxed{40\ \text{J}}$, which is $I \cdot \frac{u + v}{2} = 10 \times 4$ ✓ (the DSSSB result $E = I\,\frac{u + v}{2}$).
 
-^ data/net/maths/fig/mech-power-incline.svg | a car driven up a slope at steady speed $v$: the pull $F$ balances the resistance $R$ together with the weight component $mg\sin\theta$, and the power is $Fv$
+^ data/net/maths/fig/mech-power-incline.svg | a vehicle driven up a slope at steady speed $v$: the pull $F$ balances the resistance $R$ together with the weight component $mg\sin\theta$, and the power is $Fv$
 
-! example | Question W8 — power up a slope
-A car of mass $2000$ kg climbs a slope of $1$ in $10$ at a steady $54$ km/h against a frictional resistance of $500$ N ($g = 10$). Find the power of its engine.
-**Solution.** $v = 54 \times \frac{5}{18} = 15$ m/s. Steady speed:
-$$F = mg\sin\theta + R = \frac{2000 \times 10}{10} + 500 = 2500\ \text{N}.$$
-$P = Fv = 2500 \times 15 = 37\,500$ W $= \boxed{37.5\ \text{kW}}$. (On the level the same car would need only $500 \times 15 = 7.5$ kW.)
+! example | Question W8 — the steady speed on a slope
+A lorry of mass $5000$ kg has an engine working at $30$ kW, and the resistance to its motion is $1500$ N. Find its greatest steady speed up a road rising $1$ in $50$, and on a level road ($g = 10$).
+**Solution.** Up the road the pull balances the resistance and the weight component:
+$$\begin{aligned} F &= R + mg\sin\theta \\ &= 1500 + \frac{5000 \times 10}{50} = 2500\ \text{N}. \end{aligned}$$
+$v = \frac{P}{F} = \frac{30\,000}{2500} = \boxed{12\ \text{m/s}}$ ($43.2$ km/h). On the level $F = R$: $v = \frac{30\,000}{1500} = \boxed{20\ \text{m/s}}$ ($72$ km/h). Read the other way: to climb at $12$ m/s the engine must give $Fv = 2500 \times 12 = 30$ kW.
 
 ! example | Question W9 — time to lift with a given power
 An engine of $5$ kW lifts a load of $500$ kg through $30$ m ($g = 10$). How long does it take?
-**Solution.** Work $= mgh = 500 \times 10 \times 30 = 150\,000$ J. $t = \frac{W}{P} = \frac{150\,000}{5000} = \boxed{30\ \text{s}}$. (Its pump cousin: $1800$ kg of water per minute through $20$ m needs $\frac{1800 \times 10 \times 20}{60} = 6000$ W $= 6$ kW.)
+**Solution.** Work $= mgh = 500 \times 10 \times 30 = 150\,000$ J. $t = \frac{W}{P} = \frac{150\,000}{5000} = \boxed{30\ \text{s}}$. (The expected paper's pump: $1800$ kg of water per minute through $20$ m needs $\frac{1800 \times 10 \times 20}{60} = 6000$ W $= 6$ kW.)
 
 ! example | Question W10 — where the two energies are equal
 A stone is thrown vertically up at $20$ m/s ($g = 10$). At what height are its kinetic and potential energies equal?
@@ -84,8 +84,8 @@ $$W = \frac{\lambda}{2l}(x_2^2 - x_1^2) = 50(0.25 - 0.04) = \boxed{10.5\ \text{J
 Check by mean tension: the tensions are $20$ N and $50$ N, mean $35$ N, times the further extension $0.3$ m $= 10.5$ J ✓.
 
 ! example | Question W13 — a car gathering speed
-A car of mass $1000$ kg accelerates at $1$ m/s$^2$ on a level road against a resistance of $500$ N. Find the power of the engine at the instant its speed is $10$ m/s.
-**Solution.** $F = R + ma = 500 + 1000 = 1500$ N; $P = Fv = 1500 \times 10 = \boxed{15\ \text{kW}}$. (At a steady $10$ m/s it would need $5$ kW: the rest goes into kinetic energy.)
+A car of mass $1200$ kg accelerates at $1$ m/s$^2$ on a level road against a resistance of $500$ N. Find the power of the engine at the instant its speed is $10$ m/s.
+**Solution.** $F = R + ma = 500 + 1200 = 1700$ N; $P = Fv = 1700 \times 10 = \boxed{17\ \text{kW}}$. (At a steady $10$ m/s it would need $5$ kW: the other $mav = 12$ kW goes into kinetic energy.)
 
 ## What it means
 
@@ -122,9 +122,9 @@ A pump lifts $600$ kg of water through $10$ m every minute. Find its power ($g =
 - Work done by constant forces given as vectors.
 - Power of an engine at steady speed; horsepower.
 - Speed from energy conservation; the work–energy theorem.
-- **The count**: $18$ questions in the app's papers ($9$ past, $7$ expected, $2$ Diamond), usually one per paper. **Vector work** ($3$): two forces and two points (UP TGT 2013, UP TGT 2016), a force field (UP TGT 2021), answers $6$, $15$, $40$ units. **Units** ($4$): the unit of power is the watt (UP TGT 2013, UP TGT 2026), $1$ HP $= 746$ W, $1$ kWh $= 3.6 \times 10^6$ J (Diamond). **Power** ($4$): a car at $72$ km/h against $500$ N ($10$ kW), a car up $1$ in $20$ against friction (Diamond, $7$ kW), a pump ($1800$ kg per minute through $20$ m, $6$ kW), the time for a $10$ kW engine to lift $200$ kg through $40$ m (UP PGT 2026, $8$ s).
+- **The count**: $18$ questions in the app's papers ($9$ past, $9$ mock), usually one per paper. **Vector work** ($3$): two forces and two points (UP TGT 2013, UP TGT 2016), a force field (UP TGT 2021), answers $6$, $15$, $40$ units. **Units** ($4$): the unit of power is the watt (UP TGT 2013, UP TGT 2026), $1$ HP $= 746$ W, $1$ kWh $= 3.6 \times 10^6$ J. **Power** ($4$): a car at $72$ km/h against $500$ N ($10$ kW), a car up a slope against friction, a pump ($1800$ kg per minute through $20$ m, $6$ kW), the time for a $10$ kW engine to lift $200$ kg through $40$ m (UP PGT 2026, $8$ s).
 - **Energy** ($7$): KE of $500$ g at $20$ m/s (UP TGT 2026), KE up $300\%$ means momentum up $100\%$, the work–energy statement and a retarding force from it ($2$ kg, $10$ m/s, $5$ m: $20$ N), KE $=$ PE at $\frac{u^2}{4g}$ (UP PGT 2004), the work of gravity in the $5$th second (UP TGT 2013, $864.36$ J), $\Delta K = I\,\frac{u + v}{2}$ (DSSSB 2021).
-- Form: short numericals with $g = 10$ or $9.8$ and a unit trap (grams, km/h, kWh); the vector questions reuse the same two forces from the 2013 paper.
+- Form: short numericals with $g = 10$ or $9.8$ and a unit trap (grams, km/h, kWh); the vector questions change only the forces and the points.
 
 ! recap | One-minute revision
 - $W = \vec{F} \cdot \vec{d} = Fd\cos\theta$; $P = \frac{W}{t} = Fv$; $1$ HP $= 746$ W.
