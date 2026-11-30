@@ -932,8 +932,16 @@ body .card.gem-card, body[data-subject='maths'] .card.gem-card {
 .opt.chosen .opt-letter { background: var(--gold-fill); color: var(--on-gold); }
 .exam-nav { display: flex; gap: 10px; }
 .exam-nav .btn { flex: 1 1 0; }
-.exam-clear { margin-top: 10px; }
 .palette summary { cursor: pointer; font-weight: 700; color: var(--head); }
 .palette .jump { margin-top: 12px; }
-.palette .jump button.on { background: var(--gold-fill); color: var(--on-gold); border-color: var(--saffron); }
+:root { --rv: #e07b12; --rv-bg: #ffe1bd; --rv-ink: #7a3b00; }
+:root[data-theme='dark'] { --rv: #f5a04a; --rv-bg: #5a3210; --rv-ink: #ffe1bd; }
+.palette .jump button.on, .palette-key i.on { background: var(--right-bg); border-color: var(--right); color: var(--right-ink); }
+.palette .jump button.rv-on, .palette-key i.rv-on { background: var(--rv-bg); border-color: var(--rv); color: var(--rv-ink); }
+.palette .jump button.rv, .palette-key i.rv { border: 2px solid var(--rv); }
+.palette-key { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: calc(14px * var(--fs)); color: var(--muted); }
+.palette-key span { display: inline-flex; align-items: center; gap: 6px; }
+.palette-key i { width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--line); background: var(--field); }
+.exam-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.exam-review.on { background: var(--rv-bg); border-color: var(--rv); color: var(--rv-ink); }
 .palette .jump button.cur { outline: 2px solid var(--saffron); outline-offset: 2px; }

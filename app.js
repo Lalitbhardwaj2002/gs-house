@@ -279,8 +279,10 @@ const T = {
     keysHint: 'Keyboard: A–D or 1–4 to answer · Enter for the next question', keysPause: ' · P to pause',
     examKeys: 'Keyboard: A–D or 1–4 to answer · ← → to move', back: 'Back', nextShort: 'Next', clearAnswer: 'Clear answer',
     examWait: 'Choose an answer, or move on and come back to it. Solutions come after you submit.',
-    examSaved: 'Answer saved. You can change it until you submit; solutions come after Submit.',
-    palette: 'All questions', answeredOf: (a, n) => `${a} of ${n} answered`,
+    examSaved: 'Answer saved. Tap another option to change it, or double-tap it to clear. Solutions come after Submit.',
+    palette: 'All questions', answeredOf: (a, n) => `${a} of ${n} answered`, markedN: (n) => `${n} marked`,
+    markReview: 'Mark for review', markedReview: 'Marked for review',
+    legendAns: 'Answered', legendRvAns: 'Marked and answered', legendRv: 'Marked, not answered', legendNone: 'Not answered',
     examSubmitNote: 'Unanswered questions count as skipped. After this the answers cannot be changed, and the solutions open.',
     sideWait: 'The explanation appears here once you answer.',
     bookCardTitle: 'Ghatna Chakra GK',
@@ -367,8 +369,10 @@ const T = {
     keysHint: 'कीबोर्ड: उत्तर के लिए A–D या 1–4 · अगले प्रश्न के लिए Enter', keysPause: ' · रोकने के लिए P',
     examKeys: 'कीबोर्ड: उत्तर के लिए A–D या 1–4 · आगे-पीछे के लिए ← →', back: 'पिछला', nextShort: 'अगला', clearAnswer: 'उत्तर हटाएँ',
     examWait: 'उत्तर चुनें, या आगे बढ़कर बाद में लौटें। हल सबमिट के बाद दिखेंगे।',
-    examSaved: 'उत्तर सहेजा गया। सबमिट करने तक इसे बदल सकते हैं; हल सबमिट के बाद दिखेंगे।',
-    palette: 'सभी प्रश्न', answeredOf: (a, n) => `${n} में से ${a} हल`,
+    examSaved: 'उत्तर सहेजा गया। बदलने के लिए दूसरा विकल्प छुएँ, हटाने के लिए इसे दो बार छुएँ। हल सबमिट के बाद दिखेंगे।',
+    palette: 'सभी प्रश्न', answeredOf: (a, n) => `${n} में से ${a} हल`, markedN: (n) => `${n} चिह्नित`,
+    markReview: 'समीक्षा हेतु चिह्नित करें', markedReview: 'समीक्षा हेतु चिह्नित',
+    legendAns: 'हल किए', legendRvAns: 'चिह्नित और हल', legendRv: 'चिह्नित, हल नहीं', legendNone: 'हल नहीं',
     examSubmitNote: 'बिना उत्तर वाले प्रश्न छोड़े हुए गिने जाएँगे। इसके बाद उत्तर नहीं बदलेंगे और हल खुल जाएँगे।',
     sideWait: 'उत्तर देते ही व्याख्या यहाँ दिखेगी।',
     bookCardTitle: 'घटना चक्र सामान्य ज्ञान',
@@ -501,12 +505,12 @@ function refresh() {
   else if (ui.screen === 'book') showBook(book.route, true);
 }
 // What this device has seen of the quiz: the questions it received and its own answers.
-let local = { code: '', questions: {}, mine: {}, shownAt: {} };
+let local = { code: '', questions: {}, mine: {}, shownAt: {}, review: {} };
 let net = null;        // { role: 'host', solo } or the guest connection object
 let bankIndex = { sections: {} }; // question counts per section, from data/index.json
 
 function saveLocal() { store.set('sessionStorage', 'pp-local', JSON.stringify(local)); }
-function resetLocal(code) { local = { code, questions: {}, mine: {}, shownAt: {} }; saveLocal(); }
+function resetLocal(code) { local = { code, questions: {}, mine: {}, shownAt: {}, review: {} }; saveLocal(); }
 
 // =====================================================================
 // Host: owns the quiz state (also used for solo play)
@@ -1290,7 +1294,7 @@ function receiveState(st) {
 
 function receiveQuestion(msg) {
   const isNew = !local.questions[msg.round] || local.questions[msg.round].id !== msg.q.id;
-  if (msg.round === 1 && isNew) { local.questions = {}; local.mine = {}; local.shownAt = {}; }
+  if (msg.round === 1 && isNew) { local.questions = {}; local.mine = {}; local.shownAt = {}; local.review = {}; }
   local.questions[msg.round] = msg.q;
   if (isNew) local.shownAt[msg.round] = Date.now();
   saveLocal();
@@ -1322,7 +1326,7 @@ function render() {
   // Redraw when the phase, question, language or answer state changes. The question arrives in its
   // own message, sometimes just after the status update, so whether we have it is part of the key.
   const q = local.questions[v.round];
-  const qstate = v.phase === 'question' ? `${q ? q.id : 'waiting'}:${local.mine[v.round] ? `a${local.mine[v.round].choice}` : ''}${v.locked ? 'l' : ''}${v.paused ? 'p' : ''}` : '';
+  const qstate = v.phase === 'question' ? `${q ? q.id : 'waiting'}:${local.mine[v.round] ? `a${local.mine[v.round].choice}` : ''}${(local.review || {})[v.round] ? 'r' : ''}${v.locked ? 'l' : ''}${v.paused ? 'p' : ''}` : '';
   const key = `${v.phase}:${v.round}:${amHost}:${lang}:${qlang}:${qstate}:${ui.sheet}`;
   if (ui.stageKey !== key) {
     ui.stageKey = key;
@@ -1561,7 +1565,9 @@ function questionHTML(v, amHost) {
         ${done ? '' : `<p class="keys-hint">${t(exam ? 'examKeys' : 'keysHint')}${runs ? t('keysPause') : ''}</p>`}
       </div>
       <div class="q-side" id="feedback">${done ? feedbackHTML(q, body, mine, ql)
-        : exam ? `<p class="side-wait">${DIYA_SVG}${t(mine ? 'examSaved' : 'examWait')}</p>${mine ? `<button class="btn exam-clear" data-action="exam-clear">✕ ${t('clearAnswer')}</button>` : ''}`
+        : exam ? `<p class="side-wait">${DIYA_SVG}${t(mine ? 'examSaved' : 'examWait')}</p>
+          <div class="exam-tools">${mine ? `<button class="btn exam-clear" data-action="exam-clear">✕ ${t('clearAnswer')}</button>` : ''}
+            <button class="btn exam-review ${(local.review || {})[v.round] ? 'on' : ''}" data-action="exam-review" aria-pressed="${(local.review || {})[v.round] ? 'true' : 'false'}">🔖 ${t((local.review || {})[v.round] ? 'markedReview' : 'markReview')}</button></div>`
           : `<p class="side-wait">${DIYA_SVG}${t('sideWait')}</p>`}</div>
     </section>
     ${exam ? paletteHTML(v) : ''}
@@ -1571,9 +1577,14 @@ function questionHTML(v, amHost) {
 
 // Exam mode: every question of the test, the answered ones marked, to jump to any of them.
 function paletteHTML(v) {
+  const rv = local.review || {};
   const n = Object.keys(local.mine).filter((r) => Number(r) <= v.total).length;
-  const cells = Array.from({ length: v.total }, (_, i) => i + 1).map((r) => `<button class="${local.mine[r] ? 'on' : ''}${r === v.round ? ' cur' : ''}" data-action="exam-goto" data-r="${r}" aria-label="${t('qOf', r, v.total)}">${r}</button>`).join('');
-  return `<details class="card palette" data-keep="palette" ${ui.paletteOpen ? 'open' : ''}><summary>${t('palette')} · ${t('answeredOf', n, v.total)}</summary><div class="jump">${cells}</div></details>`;
+  const m = Object.keys(rv).filter((r) => rv[r] && Number(r) <= v.total).length;
+  const kind = (r) => (local.mine[r] ? (rv[r] ? 'rv-on' : 'on') : rv[r] ? 'rv' : '');
+  const cells = Array.from({ length: v.total }, (_, i) => i + 1).map((r) => `<button class="${kind(r)}${r === v.round ? ' cur' : ''}" data-action="exam-goto" data-r="${r}" aria-label="${t('qOf', r, v.total)}">${r}</button>`).join('');
+  const key = [['on', 'legendAns'], ['rv-on', 'legendRvAns'], ['rv', 'legendRv'], ['', 'legendNone']]
+    .map(([c, k]) => `<span><i class="${c}"></i>${t(k)}</span>`).join('');
+  return `<details class="card palette" data-keep="palette" ${ui.paletteOpen ? 'open' : ''}><summary>${t('palette')} · ${t('answeredOf', n, v.total)}${m ? ` · ${t('markedN', m)}` : ''}</summary><div class="jump">${cells}</div><p class="palette-key">${key}</p></details>`;
 }
 
 // The star that saves a question for revision.
@@ -3188,7 +3199,17 @@ const actions = {
     const v = ui.view;
     if (v && v.exam && v.phase === 'question' && !v.paused) {   // exam mode: choose or change, no marking yet
       const choice = Number(btn.dataset.i);
-      const ms = Date.now() - (local.shownAt[v.round] || Date.now());
+      const now = Date.now();
+      const was = local.mine[v.round];
+      if (was && was.choice === choice) {
+        // the chosen option tapped again: a second tap within 450 ms (a double tap) clears the answer
+        const tap = ui.lastTap;
+        if (tap && tap.round === v.round && tap.choice === choice && tap.chosen && now - tap.at < 450) { ui.lastTap = null; actions['exam-clear'](); return; }
+        ui.lastTap = { round: v.round, choice, chosen: true, at: now };
+        return;
+      }
+      ui.lastTap = { round: v.round, choice, chosen: false, at: now };
+      const ms = now - (local.shownAt[v.round] || now);
       local.mine[v.round] = { choice, ms };
       saveLocal();
       buzz(15);
@@ -3318,6 +3339,14 @@ const actions = {
   next() { act({ type: 'next' }); if (ui.view && ui.view.exam) window.scrollTo(0, 0); },
   'exam-back'() { const v = ui.view; if (v && v.exam && v.round > 1) { act({ type: 'goto', round: v.round - 1 }); window.scrollTo(0, 0); } },
   'exam-goto'(btn) { act({ type: 'goto', round: Number(btn.dataset.r) }); window.scrollTo(0, 0); },
+  'exam-review'() {
+    const v = ui.view;
+    if (!v || !v.exam) return;
+    local.review = local.review || {};
+    if (local.review[v.round]) delete local.review[v.round]; else local.review[v.round] = true;
+    saveLocal();
+    render();
+  },
   'exam-clear'() {
     const v = ui.view;
     if (!v || !v.exam || !local.mine[v.round]) return;
