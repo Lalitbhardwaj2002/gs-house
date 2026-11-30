@@ -49,6 +49,40 @@ Fair coin: $P(X = r) = \frac{{}^nC_r}{2^n}$; odd and even numbers of heads are e
 
 ! check | Conditions added
 "Odd and even numbers of heads are equally likely" is for a fair coin and $n \geq 1$. The mode rule needs $0 < p < 1$: for $p = 1$ the only value is $n$, for $p = 0$ it is $0$.
+! addon | The forms the questions take
+- **Exactly $r$ successes**: ${}^nC_rp^rq^{n-r}$; fair coin: $\frac{{}^nC_r}{2^n}$ ($4$ heads in $6$ tosses: $\frac{15}{64}$, asked in LT Grade 2018 and DSSSB 2018).
+- **At most $r$**: add $P(0), \ldots, P(r)$. **At least $r$**: add from $P(r)$ upwards, or $1 - P(\text{at most } r - 1)$. At least one success: $1 - q^n$.
+- **Given the mean and the variance**: $q = \frac{\text{variance}}{\text{mean}}$, $p = 1 - q$, $n = \frac{\text{mean}}{p}$; the answer is the whole distribution ${}^nC_rp^rq^{n-r}$.
+- **Recurrence**: $\frac{P(X = r + 1)}{P(X = r)} = \frac{n - r}{r + 1} \cdot \frac{p}{q}$; the probabilities rise while this ratio exceeds $1$, which is where the mode rule comes from.
+
+! addon | Poisson in the exam
+- $P(X = r) = \frac{e^{-\lambda}\lambda^r}{r!}$: $P(0) = e^{-\lambda}$, $P(1) = \lambda e^{-\lambda}$, $P(X \geq 1) = 1 - e^{-\lambda}$; recurrence $P(r + 1) = \frac{\lambda}{r + 1}P(r)$; mode: the integer part of $\lambda$ (two modes, $\lambda - 1$ and $\lambda$, when $\lambda$ is an integer).
+- **$\lambda$ from a relation**: $P(0) = P(1) \Rightarrow \lambda = 1$; $P(1) = P(2) \Rightarrow \lambda = 2$; in general $P(r) = P(r + 1) \Rightarrow \lambda = r + 1$; $2P(0) = P(2) \Rightarrow \lambda^2 = 4$, $\lambda = 2$ (DSSSB 2018). Then mean $=$ variance $= \lambda$ and SD $= \sqrt{\lambda}$.
+- **Poisson approximation to the binomial**: $n$ large and $p$ small (the textbook rule: $n \geq 20$, $p \leq 0.05$), $\lambda = np$. A question whose options contain $e^{-\lambda}$ wants the Poisson value even for a small $n$ (packets of $5$ blades, $5\%$ defective: $\lambda = 0.25$, $P(1) = 0.25e^{-0.25}$, DSSSB PGT 2021).
+- Values: $e^{-0.25} \approx 0.7788$, $e^{-0.5} \approx 0.6065$, $e^{-1} \approx 0.3679$, $e^{-2} \approx 0.1353$, $e^{-3} \approx 0.0498$.
+
+! addon | The normal distribution in the exam
+- $X \sim N(\mu, \sigma^2)$. **Standardise**: $Z = \frac{X - \mu}{\sigma} \sim N(0, 1)$. The table gives $\Phi(z) = P(Z \leq z)$; $\Phi(-z) = 1 - \Phi(z)$, $P(Z > z) = 1 - \Phi(z)$, and the area between $0$ and $z$ is $\Phi(z) - 0.5$.
+- Between two values: on opposite sides of the mean **add** the two areas measured from $0$; on the same side **subtract** them.
+- Table values worth remembering:
+| $z$ | $\Phi(z)$ | area from $0$ to $z$ |
+| $0.5$ | $0.6915$ | $0.1915$ |
+| $1$ | $0.8413$ | $0.3413$ |
+| $1.25$ | $0.8944$ | $0.3944$ |
+| $1.5$ | $0.9332$ | $0.4332$ |
+| $1.96$ | $0.9750$ | $0.4750$ |
+| $2$ | $0.9772$ | $0.4772$ |
+| $2.5$ | $0.9938$ | $0.4938$ |
+| $3$ | $0.9987$ | $0.4987$ |
+- The curve is symmetric about $\mu$ with points of inflexion at $\mu \pm \sigma$; total area $1$; mean $=$ median $=$ mode; mean deviation $\approx \frac{4}{5}\sigma$, quartile deviation $\approx \frac{2}{3}\sigma$; $\mu \pm 1.96\sigma$ holds $95\%$ and $\mu \pm 2.58\sigma$ holds $99\%$ of the values.
+- A board question usually **gives** the areas it wants used ("the area between $z = 0$ and $z = 0.5$ is $0.1915$"): use them as given.
+^ data/net/maths/fig/prob-ztail.svg | the standard normal curve: the area to the left of $z = 1.25$ is $\Phi(1.25) = 0.8944$, so $P(Z < -1.25) = P(Z > 1.25) = 0.1056$
+
+! check | Traps the questions set
+- **Below the mean**: $P(X < 50)$ with $\mu = 65$, $\sigma = 12$ gives $z = -1.25$; the answer is the **tail** $1 - \Phi(1.25) = 0.1056 \approx 11\%$, not $0.8944 \approx 89\%$ (both are offered, DSSSB PGT 2021).
+- **Poisson or binomial?** The exact binomial $5(0.05)(0.95)^4 \approx 0.204$ against the Poisson $0.25e^{-0.25} \approx 0.195$: the options decide which the setter wants.
+- **SD, not variance**: a Poisson variable with $\lambda = 2$ has SD $\sqrt{2}$; an SD is never negative, so $-\sqrt{2}$ is a distractor.
+- **$p \leq 1$**: of the two roots for $p$ (BI2) keep the one in $[0, 1]$; "variance $9$ with mean $6$" is impossible because variance $<$ mean.
 
 ## Poisson and normal distributions
 
@@ -78,21 +112,59 @@ Find the most likely number of heads when a fair coin is tossed $9$ times.
 ! example | Example 3 — Poisson
 Misprints occur at an average rate of $2$ per page. Find the probability that a page has no misprint.
 **Solution.** $\lambda = 2$: $P(X = 0) = e^{-2} \approx \boxed{0.135}$.
+## From the question papers
+
+! example | Example 4 — exactly $r$ successes
+(i) A fair coin is tossed $5$ times. Find the probability of exactly $3$ heads. (ii) A die is thrown $4$ times. Find the probability of exactly $2$ sixes. (iii) A die is thrown $4$ times and "a number greater than $4$" is a success. Find $P(X = 2)$.
+**Solution.** (i) $\frac{{}^5C_3}{2^5} = \frac{10}{32} = \boxed{\frac{5}{16}}$. (ii) ${}^4C_2\left(\frac{1}{6}\right)^2\left(\frac{5}{6}\right)^2 = 6 \cdot \frac{25}{1296} = \boxed{\frac{25}{216}}$. (iii) $p = \frac{1}{3}$: ${}^4C_2\left(\frac{1}{3}\right)^2\left(\frac{2}{3}\right)^2 = \frac{6 \cdot 4}{81} = \boxed{\frac{8}{27}}$.
+
+! example | Example 5 — at most, at least
+(i) A die is thrown $3$ times. Find the probability of at most one six. (ii) A fair coin is tossed $4$ times. Find the probability of at least $2$ heads.
+**Solution.** (i) $P(0) + P(1)$:
+$$\left(\tfrac{5}{6}\right)^3 + 3 \cdot \tfrac{1}{6}\left(\tfrac{5}{6}\right)^2 = \frac{125 + 75}{216} = \boxed{\frac{25}{27}}.$$
+(ii) $\frac{{}^4C_2 + {}^4C_3 + {}^4C_4}{16} = \frac{6 + 4 + 1}{16} = \boxed{\frac{11}{16}}$.
+
+! example | Example 6 — $\lambda$ from a relation
+For a Poisson variable $X$, $P(X = 2) = P(X = 3)$. Find the standard deviation of $X$ and $P(X = 0)$.
+**Solution.** $\frac{e^{-\lambda}\lambda^2}{2} = \frac{e^{-\lambda}\lambda^3}{6} \Rightarrow \lambda = 3$. Variance $= \lambda = 3$, SD $= \boxed{\sqrt{3}}$; $P(X = 0) = e^{-3} \approx \boxed{0.0498}$.
+
+! example | Example 7 — the Poisson approximation
+$1\%$ of the bulbs made by a factory are defective. In a box of $100$ bulbs find the probability of (i) exactly $2$ defective bulbs, (ii) at least one defective bulb. (Take $e^{-1} = 0.3679$.)
+**Solution.** $n = 100$, $p = 0.01$: $\lambda = np = 1$. (i) $P(2) = \frac{e^{-1} \cdot 1^2}{2!} = \frac{0.3679}{2} \approx \boxed{0.184}$. (ii) $1 - e^{-1} \approx \boxed{0.632}$. (The exact binomial value in (i), ${}^{100}C_2(0.01)^2(0.99)^{98}$, is about $0.185$.)
+
+! example | Example 8 — a normal tail
+The heights of students are normally distributed with mean $160$ cm and SD $10$ cm. Given $\Phi(1.5) = 0.9332$, find the percentage of students (i) taller than $175$ cm, (ii) shorter than $145$ cm, (iii) between $145$ and $175$ cm.
+**Solution.** (i) $z = \frac{175 - 160}{10} = 1.5$: $1 - 0.9332 = 0.0668 \approx \boxed{6.68\%}$. (ii) $z = -1.5$: by symmetry $\boxed{6.68\%}$. (iii) $100 - 2 \times 6.68 = \boxed{86.64\%}$.
+
+! example | Example 9 — between two values, areas given
+Marks are normally distributed with mean $50$ and SD $8$. Find $P(42 < X < 62)$, given that the area between $z = 0$ and $z = 1$ is $0.3413$ and between $z = 0$ and $z = 1.5$ is $0.4332$.
+**Solution.** $z_1 = \frac{42 - 50}{8} = -1$ and $z_2 = \frac{62 - 50}{8} = 1.5$: the two values lie on opposite sides of the mean, so add the areas: $0.3413 + 0.4332 = \boxed{0.7745}$.
 
 ? Binomial probability of $r$ successes? :: ${}^nC_rp^rq^{n-r}$.
 ? Mean and variance of $B(n, p)$? :: $np$ and $npq$.
 ? Mean and variance of a Poisson distribution? :: Both $\lambda$.
 ? Fraction of a normal population within $2\sigma$ of the mean? :: About $95\%$.
+? Fair coin, exactly $r$ heads in $n$ tosses? :: $\frac{{}^nC_r}{2^n}$ ($4$ in $6$: $\frac{15}{64}$).
+? Poisson with $P(r) = P(r + 1)$: $\lambda$? :: $\lambda = r + 1$.
+? When does Poisson approximate the binomial? :: $n$ large, $p$ small; $\lambda = np$.
+? $P(Z < -a)$ for the standard normal? :: $1 - \Phi(a) = P(Z > a)$.
+? $\Phi(1.5)$ and $\Phi(2)$? :: $0.9332$ and $0.9772$.
 
 ! exam | What the exam asks
 - The binomial distribution from its mean and variance (or their sum or product).
-- At least / at most / exactly $r$ successes.
+- At least / at most / exactly $r$ successes. "Exactly $4$ heads in $6$ tosses" (LT Grade 2018, DSSSB 2018) is the commonest form.
 - Mean $>$ variance; the mode; the Poisson limit; the normal curve's $68$–$95$–$99.7$ rule.
+- Poisson: $\lambda$ from a relation between two probabilities, then the SD (DSSSB 2018); the Poisson approximation with $\lambda = np$ (DSSSB PGT 2021).
+- Normal: the percentage below or above a value by $z = \frac{x - \mu}{\sigma}$ and the table (DSSSB PGT 2021); the probability between two values from given areas (DSSSB 2018).
+- Mainly PGT (PGT Unit 1); the DSSSB papers carry two or three such questions, the UP papers rarely more than one.
 
 ! recap | One-minute revision
 - $P(X = r) = {}^nC_rp^rq^{n-r}$; mean $np$, variance $npq$, $q = \frac{\text{variance}}{\text{mean}}$.
 - Mode: integer part of $(n + 1)p$.
 - Poisson: $\frac{e^{-\lambda}\lambda^r}{r!}$, mean $=$ variance $= \lambda$.
+- Fair coin: $\frac{{}^nC_r}{2^n}$; at least one: $1 - q^n$; at most $r$: add $P(0)$ to $P(r)$.
+- Poisson: $P(r) = P(r + 1) \Rightarrow \lambda = r + 1$; approximation $\lambda = np$; $P(X \geq 1) = 1 - e^{-\lambda}$.
+- Normal: $z = \frac{x - \mu}{\sigma}$; $P(Z < -a) = 1 - \Phi(a)$; $\Phi(1) = 0.8413$, $\Phi(1.5) = 0.9332$, $\Phi(2) = 0.9772$.
 
 & UP TGT & PGT Mathematics: Compiled Notes, Examples & Shortcut Tricks, chapter 16 (the full PDF is linked on the subject page)
 & R. S. Aggarwal, Senior Secondary School Mathematics for Class 12, the chapter on the binomial distribution

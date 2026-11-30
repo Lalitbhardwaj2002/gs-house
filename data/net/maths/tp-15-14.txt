@@ -18,6 +18,32 @@ Pedal form $\frac{h^2}{p^3}\frac{dp}{dr} = P$; $v = \frac{h}{p}$; $v^2 = h^2\lef
 ! check | Conditions added
 $P$ is the force per unit mass directed **towards** the centre (an attraction is positive), and $h \neq 0$ (a particle moving along a line through the centre has $h = 0$). $p$ is the perpendicular from the centre to the tangent. In the inverse-square results $a$ is the semi-major axis and $l$ the semi-latus rectum; the period is for the ellipse. The escape and circular velocities are compared at the same distance from the centre.
 
+! addon | Deriving the orbit equation, and the velocity
+- The equations of motion in polar coordinates with the force $P$ (per unit mass) towards $O$: transverse $\frac{1}{r}\frac{d}{dt}(r^2\dot{\theta}) = 0$, so $r^2\dot{\theta} = h$; radial $\ddot{r} - r\dot{\theta}^2 = -P$.
+- Put $u = \frac{1}{r}$; then $\dot{\theta} = hu^2$ and, by the chain rule,
+$$\dot{r} = -\frac{1}{u^2}\frac{du}{d\theta}\,\dot{\theta} = -h\frac{du}{d\theta},$$
+$$\ddot{r} = -h\frac{d^2u}{d\theta^2}\,\dot{\theta} = -h^2u^2\frac{d^2u}{d\theta^2}.$$
+Substituting in the radial equation ($r\dot{\theta}^2 = h^2u^3$) and dividing by $-h^2u^2$:
+$$\frac{d^2u}{d\theta^2} + u = \frac{P}{h^2u^2}.$$
+- **Velocity**: $v^2 = \dot{r}^2 + r^2\dot{\theta}^2 = h^2\left[\left(\frac{du}{d\theta}\right)^2 + u^2\right]$; also $v = \frac{h}{p}$ (the pedal form), because $h = pv$.
+- **Apse**: a point where the velocity is at right angles to the radius vector, i.e. $\dot{r} = 0$, $\frac{du}{d\theta} = 0$, $p = r$; there $v = \frac{h}{r}$. The apsidal distances are the greatest and least values of $r$; the angle between consecutive apses is the apsidal angle ($\pi$ for a conic about its focus, $\frac{\pi}{2}$ for an ellipse about its centre).
+
+! addon | The inverse-square law worked out
+- With $P = \mu u^2$ the orbit equation is $\frac{d^2u}{d\theta^2} + u = \frac{\mu}{h^2}$, whose general solution is $u = \frac{\mu}{h^2} + A\cos(\theta - \alpha)$, that is
+$$\frac{l}{r} = 1 + e\cos(\theta - \alpha), \quad l = \frac{h^2}{\mu}, \quad e = \frac{Ah^2}{\mu}:$$
+a conic with a **focus** at the centre of force (Kepler's 1st law); $e < 1$, $= 1$ or $> 1$ according as $v^2$ is less than, equal to or greater than $\frac{2\mu}{r}$ at any point.
+- **From the data of projection** (speed $V$ at distance $R$, at the angle $\beta$ with the radius vector): $h = VR\sin\beta$, $l = \frac{h^2}{\mu}$, and for the ellipse $\frac{1}{a} = \frac{2}{R} - \frac{V^2}{\mu}$ (the energy equation), then $e$ from $l = a(1 - e^2)$. The least and greatest distances (the apses) are $a(1 - e)$ and $a(1 + e)$.
+- **Period of the ellipse**: the area $\pi ab$ is swept at the rate $\frac{h}{2}$, so $T = \frac{2\pi ab}{h}$; with $h^2 = \mu l = \frac{\mu b^2}{a}$ this is $T = \frac{2\pi}{\sqrt{\mu}}a^{3/2}$, $T^2 \propto a^3$ (Kepler's 3rd law). Circular orbit of radius $r$: $v = \sqrt{\frac{\mu}{r}}$, $T = 2\pi\sqrt{\frac{r^3}{\mu}}$.
+- **Kepler's laws**: (1) each planet moves in an ellipse with the sun at a focus; (2) the radius vector from the sun sweeps out equal areas in equal times; (3) the squares of the periods are proportional to the cubes of the semi-major axes (mean distances).
+- **Force varying as the distance**, $P = \mu r$: in Cartesian form $\ddot{x} = -\mu x$, $\ddot{y} = -\mu y$, two simple harmonic motions of the same period $\frac{2\pi}{\sqrt{\mu}}$; the orbit is an ellipse with its **centre** at $O$, and the period is the same for every orbit, whatever the projection.
+^ data/net/maths/fig/mech-orbit-ellipse.svg | the ellipse about the focus $S$: apses $A$ (nearer, $SA = a(1 - e)$) and $A'$ (farther, $SA' = a(1 + e)$), semi-latus rectum $l = \frac{h^2}{\mu}$
+
+! check | The traps in the law-of-force questions
+- **Where is the centre of force?** A conic described about a **focus** needs $\frac{1}{r^2}$; an ellipse described about its **centre** needs $P \propto r$. Read "to the pole", "to the focus", "to the centre" before choosing.
+- The cardioid gives $\frac{1}{r^4}$ whether it is $r = a(1 + \cos\theta)$ or $r = a(1 - \cos\theta)$; the equiangular spiral $r = ae^{k\theta}$ gives $\frac{1}{r^3}$ for every $k$; the circle through the pole $\frac{1}{r^5}$. The options are the neighbouring powers, so one slip in $\frac{d^2u}{d\theta^2}$ lands on a wrong option.
+- When $u$ is a polynomial in $\theta$ (as in $\frac{a}{r} = \theta^2 + b$) the answer is **not** a pure power of $r$: keep both terms of $u + \frac{d^2u}{d\theta^2}$ and watch which constant multiplies $r$ (in the DSSSB 2021 question below the answer is $\frac{2r + a}{r^3}$, not $\frac{2a + r}{r^3}$).
+- Not every central orbit is closed: the inverse-square law also gives the parabola and the hyperbola, and $\frac{1}{r^3}$ gives spirals and the curves $r\cos k\theta = a$. Only $r^2\dot{\theta} = h$ (equal areas) and the orbit equation hold for every central force.
+
 ! example | Question CO1 — standard
 A particle describes the circle $r = a\cos\theta$ (passing through the pole) under a force to the pole. Find the law of force.
 **Solution.** $u = \frac{\sec\theta}{a}$, $\frac{du}{d\theta} = \frac{\sec\theta\tan\theta}{a}$, $\frac{d^2u}{d\theta^2} = \frac{\sec\theta\tan^2\theta + \sec^3\theta}{a}$.
@@ -26,6 +52,13 @@ $P = h^2u^2 \cdot 2a^2u^3 = 2a^2h^2u^5 = \boxed{\frac{2a^2h^2}{r^5}}$, i.e. $P \
 
 ! trick | Shortcut / time-saver — Force laws for standard orbits
 Circle through the pole: $\frac{1}{r^5}$; equiangular spiral: $\frac{1}{r^3}$; cardioid: $\frac{1}{r^4}$; ellipse about its centre: $\propto r$; conic about a focus: $\frac{1}{r^2}$; $r^n = a^n\cos n\theta$: $\frac{1}{r^{2n+3}}$.
+
+! trick | Shortcut / time-saver — doing the differentiation fast
+- Work entirely in $u$: $P = h^2u^2\left(u + \frac{d^2u}{d\theta^2}\right)$. If $u + \frac{d^2u}{d\theta^2} = c\,u^{n-2}$ then $P = ch^2u^n \propto \frac{1}{r^n}$.
+- Cardioid: $1 + \cos\theta = 2\cos^2\frac{\theta}{2}$, so $u = \frac{1}{2a}\sec^2\frac{\theta}{2}$ and $u + \frac{d^2u}{d\theta^2} = \frac{3}{4a}\sec^4\frac{\theta}{2} = 3au^2$ in two lines (Example 3).
+- Spiral: $u = \frac{1}{a}e^{-k\theta}$ differentiates into itself, $\frac{d^2u}{d\theta^2} = k^2u$, so $u + \frac{d^2u}{d\theta^2} = (1 + k^2)u$ and $P = (1 + k^2)h^2u^3$.
+- When the pedal equation is known, $P = \frac{h^2}{p^3}\frac{dp}{dr}$ is quicker: cardioid $p^2 = \frac{r^3}{2a}$; lemniscate $r^2 = a^2\cos 2\theta$: $p = \frac{r^3}{a^2}$; equiangular spiral: $p = r\sin\alpha$; circle of diameter $2a$ through the pole: $p = \frac{r^2}{2a}$; ellipse about its centre: $\frac{1}{p^2} = \frac{a^2 + b^2 - r^2}{a^2b^2}$; ellipse about a focus: $\frac{l}{p^2} = \frac{2}{r} - \frac{1}{a}$.
+- Nature of the inverse-square orbit from the speed of projection $V$ at distance $R$: compare $V^2$ with $\frac{2\mu}{R}$ (less: ellipse; equal: parabola; more: hyperbola). A circle needs $V^2 = \frac{\mu}{R}$ **and** projection at right angles to the radius vector.
 
 ## What it means
 
@@ -41,20 +74,85 @@ Under the attraction $\frac{\mu}{r^2}$, find the speed in a circular orbit of ra
 Find the law of force for the equiangular spiral $r = ae^{\theta\cot\alpha}$ described about the pole.
 **Solution.** $u = \frac{1}{a}e^{-\theta\cot\alpha}$, so $\frac{d^2u}{d\theta^2} = u\cot^2\alpha$ and $\frac{d^2u}{d\theta^2} + u = u\csc^2\alpha$. Then $P = h^2u^2 \cdot u\csc^2\alpha = h^2\csc^2\alpha \cdot u^3$: $\boxed{P \propto \frac{1}{r^3}}$.
 
+! example | Example 3 — the cardioid (expected paper; DSSSB PGT 2021 with $1 - \cos\theta$)
+A particle describes the cardioid $r = a(1 + \cos\theta)$ under a force directed to the pole. Find the law of force.
+**Solution.** $1 + \cos\theta = 2\cos^2\frac{\theta}{2}$, so $u = \frac{1}{r} = \frac{1}{2a}\sec^2\frac{\theta}{2}$. Then
+$$\frac{du}{d\theta} = \frac{1}{2a}\sec^2\frac{\theta}{2}\tan\frac{\theta}{2},$$
+$$\frac{d^2u}{d\theta^2} = \frac{1}{2a}\left[\sec^2\frac{\theta}{2}\tan^2\frac{\theta}{2} + \frac{1}{2}\sec^4\frac{\theta}{2}\right],$$
+$$\begin{aligned} u + \frac{d^2u}{d\theta^2} &= \frac{1}{2a}\sec^2\frac{\theta}{2}\left[1 + \tan^2\frac{\theta}{2} + \frac{1}{2}\sec^2\frac{\theta}{2}\right] \\ &= \frac{1}{2a}\sec^2\frac{\theta}{2} \cdot \frac{3}{2}\sec^2\frac{\theta}{2} \\ &= \frac{3}{4a}\sec^4\frac{\theta}{2} = 3au^2. \end{aligned}$$
+Hence $P = h^2u^2 \cdot 3au^2 = 3ah^2u^4 = \boxed{\frac{3ah^2}{r^4}}$, $P \propto \frac{1}{r^4}$. The form $r = a(1 - \cos\theta)$ ($u = \frac{1}{2a}\csc^2\frac{\theta}{2}$) gives the same law, and so does the pedal equation $p^2 = \frac{r^3}{2a}$: $\frac{h^2}{p^3}\frac{dp}{dr} = \frac{3ah^2}{r^4}$.
+
+! example | Question — asked in DSSSB PGT 2021
+If a particle describes the curve $\frac{a}{r} = \theta^2 + b$ under a force to the pole, then the law of force $P$ is: (A) $P \propto \frac{2a + r}{r^3}$, (B) $P \propto \frac{2r + a}{r^3}$, (C) $P \propto \frac{2a + r}{r^2}$, (D) $P \propto \frac{a}{r^3}$.
+**Solution.** $u = \frac{\theta^2 + b}{a}$, so $\frac{d^2u}{d\theta^2} = \frac{2}{a}$ and
+$$\begin{aligned} P &= h^2u^2\left(u + \frac{2}{a}\right) = \frac{h^2}{r^2} \cdot \frac{1}{a}\left(\frac{a}{r} + 2\right) \\ &= \frac{h^2}{a} \cdot \frac{a + 2r}{r^3}. \end{aligned}$$
+$\boxed{P \propto \frac{2r + a}{r^3}}$, option (B). The constant $\frac{2}{a}$ from the second derivative multiplies $r$ in the numerator; writing $\frac{2a + r}{r^3}$ is the slip the options are built on.
+
+! example | Example 4 — the lemniscate by the pedal equation
+Find the law of force under which the lemniscate $r^2 = a^2\cos 2\theta$ is described about the pole.
+**Solution.** First the pedal equation. From $r^2 = a^2\cos 2\theta$, $r\frac{dr}{d\theta} = -a^2\sin 2\theta$, so
+$$r^2 + \left(\frac{dr}{d\theta}\right)^2 = \frac{r^4 + a^4\sin^2 2\theta}{r^2} = \frac{a^4}{r^2},$$
+and $p = \frac{r^2}{\sqrt{r^2 + (dr/d\theta)^2}} = \frac{r^3}{a^2}$. Then $\frac{dp}{dr} = \frac{3r^2}{a^2}$ and
+$$P = \frac{h^2}{p^3}\frac{dp}{dr} = h^2 \cdot \frac{a^6}{r^9} \cdot \frac{3r^2}{a^2} = \boxed{\frac{3a^4h^2}{r^7}},$$
+$P \propto \frac{1}{r^7}$ — in agreement with the table: $r^n = a^n\cos n\theta$ with $n = 2$ gives $\frac{1}{r^{2n+3}} = \frac{1}{r^7}$.
+
+! example | Example 5 — the orbit from the data of projection
+A particle moves under the attraction $\frac{\mu}{r^2}$ to a fixed centre. It is projected from a point at distance $R$ with speed $V = \sqrt{\frac{3\mu}{2R}}$ at right angles to the radius vector. Find the orbit, its eccentricity, the greatest distance of the particle from the centre and the period.
+**Solution.** $V^2 = \frac{3\mu}{2R} < \frac{2\mu}{R}$, so the orbit is an ellipse. From the energy equation,
+$$\frac{1}{a} = \frac{2}{R} - \frac{V^2}{\mu} = \frac{2}{R} - \frac{3}{2R} = \frac{1}{2R}, \qquad a = 2R.$$
+The projection is at right angles to the radius, so $h = VR$ and $l = \frac{h^2}{\mu} = \frac{V^2R^2}{\mu} = \frac{3R}{2}$. From $l = a(1 - e^2)$: $1 - e^2 = \frac{3R/2}{2R} = \frac{3}{4}$, $\boxed{e = \frac{1}{2}}$. The point of projection is an apse (velocity perpendicular to the radius) at distance $R = a(1 - e)$, the nearer one; the greatest distance is $a(1 + e) = \boxed{3R}$, where the speed is $\frac{h}{3R} = \frac{V}{3}$. Period:
+$$T = \frac{2\pi}{\sqrt{\mu}}a^{3/2} = \frac{2\pi(2R)^{3/2}}{\sqrt{\mu}} = \boxed{\frac{4\sqrt{2}\,\pi R^{3/2}}{\sqrt{\mu}}}.$$
+
+! example | Example 6 — the orbits under the inverse-cube law
+A particle moves under the central force $P = \frac{\mu}{r^3}$ and is projected from an apse at distance $a$ with speed $V$. Find the orbit.
+**Solution.** At the apse $h = Va$. The orbit equation gives $\frac{d^2u}{d\theta^2} + u = \frac{\mu u^3}{h^2u^2} = \frac{\mu}{h^2}u$, i.e.
+$$\frac{d^2u}{d\theta^2} = -\left(1 - \frac{\mu}{h^2}\right)u,$$
+with $u = \frac{1}{a}$ and $\frac{du}{d\theta} = 0$ at $\theta = 0$ (the apse). Three cases:
+$$\begin{aligned} h^2 > \mu:\ & u = \frac{1}{a}\cos k\theta,\ k^2 = 1 - \frac{\mu}{h^2}; \\ h^2 = \mu:\ & u = \frac{1}{a},\ \text{the circle } r = a; \\ h^2 < \mu:\ & u = \frac{1}{a}\cosh k\theta,\ k^2 = \frac{\mu}{h^2} - 1. \end{aligned}$$
+$\boxed{r\cos k\theta = a,\quad r = a,\quad r\cosh k\theta = a}$ respectively. Only the circle is closed; the third curve spirals in to the centre. The same law gives quite different paths according to the speed of projection — which is why "every central orbit is closed" is a false statement.
+
+! example | Example 7 — Kepler's third law in numbers
+The mean distance of a planet from the sun is $4$ times that of the earth. Find its period of revolution. If the radius of a satellite's circular orbit is made $4$ times larger, how do its period and speed change?
+**Solution.** $T^2 \propto a^3$, so $\frac{T}{1\ \text{year}} = 4^{3/2} = \boxed{8}$: the period is $8$ years. For the circular orbit $T = 2\pi\sqrt{\frac{r^3}{\mu}}$, again $\boxed{8}$ times longer, while $v = \sqrt{\frac{\mu}{r}}$ becomes $\boxed{\frac{1}{2}}$ of its value.
+
+! example | Example 8 — the ellipse about its centre
+A particle moves under an attraction $\mu r$ towards a fixed point $O$. Show that its path is an ellipse with its centre at $O$ and find the period.
+**Solution.** With $O$ as origin the components of the force are $-\mu x$ and $-\mu y$, so $\ddot{x} = -\mu x$, $\ddot{y} = -\mu y$: two simple harmonic motions with the same $n = \sqrt{\mu}$. Project the particle from the apse $(a, 0)$ at right angles to $OA$ with speed $b\sqrt{\mu}$; then $x = a\cos\sqrt{\mu}\,t$, $y = b\sin\sqrt{\mu}\,t$, and eliminating $t$,
+$$\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1,$$
+an ellipse with centre $O$ (any other projection only turns the axes). Both coordinates repeat after $\boxed{T = \frac{2\pi}{\sqrt{\mu}}}$, the same for every orbit, large or small. Check by the pedal form: $\frac{1}{p^2} = \frac{a^2 + b^2 - r^2}{a^2b^2}$ gives $\frac{1}{p^3}\frac{dp}{dr} = \frac{r}{a^2b^2}$, so $P = \frac{h^2}{a^2b^2}r$; with $P = \mu r$ this is $h = ab\sqrt{\mu}$ and $T = \frac{2\pi ab}{h} = \frac{2\pi}{\sqrt{\mu}}$ again.
+
 ? Constant of a central orbit? :: $h = r^2\dot{\theta}$, twice the areal velocity.
 ? Differential equation of a central orbit? :: $\frac{d^2u}{d\theta^2} + u = \frac{P}{h^2u^2}$, $u = \frac{1}{r}$.
 ? Speed in an elliptic orbit under $\frac{\mu}{r^2}$? :: $v^2 = \mu\left(\frac{2}{r} - \frac{1}{a}\right)$.
 ? Law of force for a circle through the pole? :: $P \propto \frac{1}{r^5}$.
+? Velocity at any point of a central orbit? :: $v^2 = h^2\left[u^2 + \left(\frac{du}{d\theta}\right)^2\right] = \frac{h^2}{p^2}$.
+? An apse? :: A point where the velocity is at right angles to the radius vector: $\frac{du}{d\theta} = 0$, $p = r$, $v = \frac{h}{r}$.
+? Orbit under $\frac{\mu}{r^2}$ from the orbit equation? :: $u = \frac{\mu}{h^2} + A\cos(\theta - \alpha)$: a conic with a focus at the centre, $l = \frac{h^2}{\mu}$.
+? Semi-major axis from the data of projection? :: $\frac{1}{a} = \frac{2}{R} - \frac{V^2}{\mu}$; an ellipse if $V^2 < \frac{2\mu}{R}$, $h = VR\sin\beta$.
+? Law of force for the cardioid $r = a(1 \pm \cos\theta)$? :: $P = \frac{3ah^2}{r^4} \propto \frac{1}{r^4}$.
+? Law of force for $\frac{a}{r} = \theta^2 + b$? :: $P = \frac{h^2}{a} \cdot \frac{2r + a}{r^3}$.
+? Law of force for the lemniscate $r^2 = a^2\cos 2\theta$? :: $\frac{3a^4h^2}{r^7} \propto \frac{1}{r^7}$ (pedal $p = \frac{r^3}{a^2}$).
+? Pedal form of the law of force? :: $P = \frac{h^2}{p^3}\frac{dp}{dr}$.
+? Force $\mu r$ to a fixed point: orbit and period? :: An ellipse with its centre at the point; $T = \frac{2\pi}{\sqrt{\mu}}$ for every orbit.
+? Period in a circular orbit of radius $r$ under $\frac{\mu}{r^2}$? :: $2\pi\sqrt{\frac{r^3}{\mu}}$; Kepler: $T^2 \propto a^3$.
+? Is every central orbit closed? :: No: the inverse-square law also gives parabolas and hyperbolas, the inverse-cube law spirals.
 
 ! exam | What the exam asks
 - The law of force for a given orbit (circle through the pole, cardioid, spiral, conic).
 - Speed and period in the inverse-square orbit; Kepler's laws.
 - Escape and circular velocities.
+- **The measured pattern. The law of force for a given orbit** — four of the five questions on this topic (DSSSB PGT 2021 and the expected papers): the cardioid $r = a(1 \pm \cos\theta)$ ($\frac{1}{r^4}$, asked twice), the equiangular spiral $r = ae^{k\theta}$ ($\frac{1}{r^3}$), and a curve given directly as $u = f(\theta)$ such as $\frac{a}{r} = \theta^2 + b$ (a two-term answer). The options are the neighbouring powers $\frac{1}{r^2}$, $\frac{1}{r^3}$, $\frac{1}{r^4}$, $\frac{1}{r^5}$, or the same two terms in a different order.
+- **Which statements about a central orbit are true**: $r^2\dot{\theta} = h$, the orbit equation, the inverse-square law giving a conic with a focus at the centre, and whether every central orbit is closed (it is not).
+- Expect also the textbook companions: speed and period in the inverse-square orbit, the nature of the orbit from the speed of projection, escape and circular velocities, Kepler's laws, the force $\mu r$ (ellipse about the centre), the pedal form.
 
 ! recap | One-minute revision
 - $r^2\dot{\theta} = h$; $\frac{d^2u}{d\theta^2} + u = \frac{P}{h^2u^2}$; $v = \frac{h}{p}$.
 - $\frac{\mu}{r^2}$: conic $\frac{l}{r} = 1 + e\cos\theta$, $h^2 = \mu l$, $T = \frac{2\pi}{\sqrt{\mu}}a^{3/2}$.
 - Escape speed $= \sqrt{2} \times$ circular speed.
+- $\dot{r} = -h\frac{du}{d\theta}$, $\ddot{r} = -h^2u^2\frac{d^2u}{d\theta^2}$; $v^2 = h^2\left[u^2 + \left(\frac{du}{d\theta}\right)^2\right]$; apse: $\frac{du}{d\theta} = 0$, $v = \frac{h}{r}$.
+- Cardioid $\frac{3ah^2}{r^4}$; spiral $\frac{(1 + k^2)h^2}{r^3}$; lemniscate $\frac{3a^4h^2}{r^7}$; $\frac{a}{r} = \theta^2 + b$: $\frac{h^2}{a} \cdot \frac{2r + a}{r^3}$; pedal $P = \frac{h^2}{p^3}\frac{dp}{dr}$.
+- $\frac{\mu}{r^2}$ from projection: $h = VR\sin\beta$, $\frac{1}{a} = \frac{2}{R} - \frac{V^2}{\mu}$, $l = \frac{h^2}{\mu} = a(1 - e^2)$; $V^2$ against $\frac{2\mu}{R}$ decides the conic.
+- $P = \mu r$: ellipse about the centre, $T = \frac{2\pi}{\sqrt{\mu}}$; circle under $\frac{\mu}{r^2}$: $T = 2\pi\sqrt{\frac{r^3}{\mu}}$; Kepler: $T^2 \propto a^3$.
 
 & UP TGT & PGT Mathematics: Compiled Notes, Examples & Shortcut Tricks, chapter 15 (the full PDF is linked on the subject page)
 & S. L. Loney, An Elementary Treatise on the Dynamics of a Particle and of Rigid Bodies, the chapter on central orbits

@@ -1,7 +1,7 @@
 @en
 # Direct impact of smooth bodies
 
-> When two smooth balls collide head-on, the total momentum is unchanged and Newton's law of restitution fixes how fast they separate: $e$ times as fast as they approached. These two equations give both velocities after impact and the loss of kinetic energy.
+> When two smooth balls collide head-on, the total momentum is unchanged and Newton's law of restitution fixes how fast they separate: $e$ times as fast as they approached. These two equations give both velocities after impact and the loss of kinetic energy. The same bookkeeping of momentum covers a bullet lodging in a block, a gun recoiling and a ball bouncing on a floor.
 
 ## Momentum and restitution
 
@@ -12,9 +12,16 @@
 - **Conservation of momentum**: $m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2$.
 - **Newton's law of restitution**: $v_2 - v_1 = e(u_1 - u_2)$, i.e. $e = \frac{\text{velocity of separation}}{\text{velocity of approach}}$, $0 \leq e \leq 1$.
 - $e = 1$: perfectly elastic (KE conserved; equal masses exchange velocities). $e = 0$: perfectly inelastic (bodies move together; maximum loss of KE). $0 < e < 1$: partially elastic.
+- **Impulse of the blow**: each ball receives the same impulse in opposite directions, $J = m_1(u_1 - v_1) = m_2(v_2 - u_2)$, which works out to $J = \frac{m_1m_2}{m_1 + m_2}(1 + e)(u_1 - u_2)$.
+- **Impact on a fixed plane or floor** (velocity along the normal): the rebound speed is $eu$, the KE lost is $\frac{1}{2}mu^2(1 - e^2)$, the impulse on the plane $mu(1 + e)$. Dropped from a height $h_1$ and rising to $h_2$: $e = \sqrt{\frac{h_2}{h_1}}$ (speeds $\sqrt{2gh}$).
+- **Perfectly inelastic impact** ($e = 0$: a bullet lodging in a block, trucks that couple): common velocity $V = \frac{m_1u_1 + m_2u_2}{m_1 + m_2}$. When the struck body of mass $M$ is at rest and the striker has mass $m$, the KE after is $\frac{m}{M + m}$ of the KE before: the **fraction lost is $\frac{M}{M + m}$**. If the block hangs from strings it then rises $h = \frac{V^2}{2g}$ (the ballistic pendulum).
+- **Recoil of a gun**: no momentum before firing, so $mv = MV$ (shot forward, gun back) and the KE is shared as $\frac{1}{2}mv^2 : \frac{1}{2}MV^2 = M : m$. If the shot's speed $u$ is given **relative to the gun**, $v + V = u$, so $v = \frac{Mu}{M + m}$ and $V = \frac{mu}{M + m}$.
 
 ! check | Conditions added
 All velocities are measured along the line of centres with one direction taken as positive, so a velocity in the other direction is negative. For a ball striking a fixed wall or floor normally, the rebound speed is $e$ times the striking speed. The bouncing-ball totals in the shortcut need $e < 1$.
+
+! check | The traps in the options
+"What portion of the kinetic energy is lost" is $\frac{M}{M + m}$; the option $\frac{m}{M + m}$ is the portion kept. $e$ is separation over approach ($4$ cm/s back after $20$ cm/s down gives $\frac{1}{5}$, not $5$). "Velocity $u$ relative to the gun" means $v + V = u$, not $v = u$; the shot's true speed is $\frac{Mu}{M + m}$, less than $u$. Two balls moving towards each other: take one velocity negative, and the velocity of approach is the sum of the speeds. Equal perfectly elastic balls exchange velocities; they do not both stop.
 
 ! example | Question I1 — from the notes
 A ball hits a fixed wall normally at $12$ m/s and rebounds at $9$ m/s. Find $e$.
@@ -24,17 +31,54 @@ A ball hits a fixed wall normally at $12$ m/s and rebounds at $9$ m/s. Find $e$.
 A ball of mass $2$ kg moving at $6$ m/s strikes directly a ball of mass $4$ kg at rest. If $e = \frac{1}{2}$, find the velocities after impact and the loss of KE.
 **Solution.** Momentum: $2 \cdot 6 = 2v_1 + 4v_2 \Rightarrow v_1 + 2v_2 = 6$. Restitution: $v_2 - v_1 = \frac{1}{2}(6 - 0) = 3$. Adding: $3v_2 = 9 \Rightarrow \boxed{v_2 = 3\ \text{m/s}}$, $\boxed{v_1 = 0}$. KE before $= \frac{1}{2} \cdot 2 \cdot 36 = 36$ J; after $= \frac{1}{2} \cdot 4 \cdot 9 = 18$ J; loss $= \boxed{18\ \text{J}}$. Check with formula:
 $$\begin{aligned} &\frac{m_1m_2}{2(m_1 + m_2)}(1 - e^2)(u_1 - u_2)^2 \\ &= \frac{8}{12} \cdot \frac{3}{4} \cdot 36 = 18 \ ✓. \end{aligned}$$
+The impulse of the blow is $m_2v_2 = 12$ N s $= m_1(u_1 - v_1)$ ✓.
 
 ! trick | Shortcut / time-saver
 $$\begin{aligned} v_1 &= \frac{1}{m_1 + m_2}\big[(m_1 - em_2)u_1 \\ &\qquad + (1 + e)m_2u_2\big], \end{aligned}$$
 $$\begin{aligned} v_2 &= \frac{1}{m_1 + m_2}\big[(m_2 - em_1)u_2 \\ &\qquad + (1 + e)m_1u_1\big]. \end{aligned}$$
 Ball dropped from height $h$: rebounds to $e^2h$, then $e^4h, \ldots$; total distance $h\frac{1 + e^2}{1 - e^2}$; total time $\sqrt{\frac{2h}{g}} \cdot \frac{1 + e}{1 - e}$.
+Also: $e = \sqrt{h_2/h_1}$ from two heights; after the $n$-th bounce the ball is in the air for $2e^n\sqrt{\frac{2h}{g}}$; bullet $m$ into a free block $M$ at rest: $V = \frac{mu}{M + m}$, fraction of KE lost $\frac{M}{M + m}$; gun: $v = \frac{Mu}{M + m}$, $V = \frac{mu}{M + m}$ for a relative speed $u$.
+
+! example | Question I3 — asked in GIC 2026
+A bullet of mass $m$ moving with velocity $v$ strikes a block of mass $M$, free to move in the direction of the bullet, and is embedded in it. What portion of the initial kinetic energy is lost?
+**Solution.** Momentum: $V = \frac{mv}{M + m}$. KE after $= \frac{1}{2}(M + m)V^2 = \frac{1}{2}mv^2 \cdot \frac{m}{M + m}$. Lost: $\frac{1}{2}mv^2\left(1 - \frac{m}{M + m}\right)$, the fraction $\boxed{\frac{M}{M + m}}$ of the initial KE.
+
+! example | Question I4 — the ballistic pendulum
+A bullet of mass $20$ g moving at $400$ m/s lodges in a block of mass $1.98$ kg hanging from long strings ($g = 10$). Find the common velocity, the fraction of the kinetic energy lost and the height to which the block rises.
+**Solution.** $V = \frac{0.02 \times 400}{2} = \boxed{4\ \text{m/s}}$. Fraction lost $= \frac{M}{M + m} = \frac{1.98}{2} = \boxed{0.99}$: KE $1600$ J before, $\frac{1}{2} \cdot 2 \cdot 16 = 16$ J after. The block rises $h = \frac{V^2}{2g} = \frac{16}{20} = \boxed{0.8\ \text{m}}$.
+
+! example | Question I5 — recoil of a gun
+A gun of mass $1000$ kg fires a shot of mass $10$ kg with a velocity of $505$ m/s relative to the gun. Find the velocities of the shot and of the gun.
+**Solution.** Momentum: $10v = 1000V$; relative velocity: $v + V = 505$. So
+$$v = \frac{Mu}{M + m} = \frac{1000 \times 505}{1010} = \boxed{500\ \text{m/s}}$$
+and $V = \frac{mu}{M + m} = \boxed{5\ \text{m/s}}$ backwards. (UP TGT 2013 asked for the formulas; the shot's KE is $100$ times the gun's.)
+
+! example | Question I6 — balls meeting head-on
+A ball of mass $4$ kg moving at $3$ m/s meets a ball of mass $2$ kg moving at $3$ m/s in the opposite direction, $e = \frac{1}{2}$. Find the velocities after impact, the loss of KE and the impulse.
+**Solution.** Take the first ball's direction as positive: $u_1 = 3$, $u_2 = -3$. Momentum: $12 - 6 = 4v_1 + 2v_2$. Restitution: $v_2 - v_1 = \frac{1}{2}(3 + 3) = 3$. So $4v_1 + 2(v_1 + 3) = 6$, $\boxed{v_1 = 0}$, $\boxed{v_2 = 3\ \text{m/s}}$ (the lighter ball is sent back). KE: $18 + 9 = 27$ J before, $9$ J after, loss $\boxed{18\ \text{J}}$ $= \frac{8}{12} \cdot \frac{3}{4} \cdot 36$ ✓. Impulse $= 4(3 - 0) = \boxed{12\ \text{N s}}$.
+
+! example | Question I7 — $e$ from the rebound height
+A ball dropped from $16$ m rises to $9$ m after striking the floor. Find $e$ and the height of the next rebound.
+**Solution.** $e = \sqrt{\frac{h_2}{h_1}} = \sqrt{\frac{9}{16}} = \boxed{\frac{3}{4}}$. Next height $e^2 \times 9 = \frac{81}{16} = \boxed{5.0625\ \text{m}}$ ($= e^4 \times 16$).
+
+! addon | Oblique impact on a fixed smooth plane
+^ data/net/maths/fig/mech-oblique-impact.svg | a ball strikes a fixed smooth plane at $\theta$ to the plane and leaves at $\theta'$: the part along the plane is unchanged, the part along the normal is reversed and multiplied by $e$
+- A ball strikes a fixed smooth plane with speed $u$ at the angle $\theta$ to the plane. Along the plane (no friction) nothing changes: $v\cos\theta' = u\cos\theta$. Along the normal the law of restitution acts: $v\sin\theta' = eu\sin\theta$. Hence
+$$\tan\theta' = e\tan\theta, \qquad v = u\sqrt{\cos^2\theta + e^2\sin^2\theta}.$$
+- KE lost $= \frac{1}{2}mu^2\sin^2\theta\,(1 - e^2)$; impulse on the plane $= mu\sin\theta\,(1 + e)$. For $e = 1$ the ball is reflected like light ($\theta' = \theta$); for $e = 0$ it slides along the plane with speed $u\cos\theta$. The direct impact of the note is the case $\theta = 90°$.
+
+! example | Question I8 — an oblique impact
+A ball strikes a smooth floor at $60°$ to the floor with speed $u$, $e = \frac{1}{\sqrt{3}}$. Find the direction and speed after the impact.
+**Solution.** $\tan\theta' = e\tan\theta = \frac{1}{\sqrt{3}} \cdot \sqrt{3} = 1$, so it leaves at $\boxed{45°}$ to the floor.
+$$\begin{aligned} v &= u\sqrt{\cos^2 60° + \frac{1}{3}\sin^2 60°} \\ &= u\sqrt{\frac{1}{4} + \frac{1}{4}} = \boxed{\frac{u}{\sqrt{2}}}. \end{aligned}$$
+(Check: $v\cos 45° = \frac{u}{2} = u\cos 60°$ ✓.)
 
 ## What it means
 
 - **Two equations, two unknowns**: momentum is conserved because the forces of the impact are equal and opposite; restitution is an experimental law that describes the bounce.
 - **$e$ measures bounce**: $e = 1$ is a perfect bounce with no loss of kinetic energy; $e = 0$ is "sticking together".
 - **The loss of kinetic energy** is $\frac{m_1m_2}{2(m_1 + m_2)}(1 - e^2)(u_1 - u_2)^2$: zero only when $e = 1$, greatest when $e = 0$.
+- **Momentum is shared, energy is not**: a bullet lodging in a heavy block keeps almost all the momentum but almost none of the kinetic energy ($\frac{M}{M + m}$ of it goes into heat and deformation); a gun and its shot get equal momenta and energies in the inverse ratio of their masses.
 
 ! example | Example 1 — equal masses, perfectly elastic
 A ball moving at $5$ m/s strikes an equal ball at rest, $e = 1$. Find the velocities after impact.
@@ -52,16 +96,25 @@ A $3$ kg ball moving at $4$ m/s strikes a $1$ kg ball at rest and they move on t
 ? $e$ for a perfectly elastic and a perfectly inelastic impact? :: $1$ and $0$.
 ? Equal masses, $e = 1$, one at rest: after impact? :: They exchange velocities.
 ? Height of the $n$-th rebound of a ball dropped from $h$? :: $e^{2n}h$.
+? Bullet $m$ lodges in a free block $M$ at rest: fraction of KE lost? :: $\frac{M}{M + m}$ (the fraction $\frac{m}{M + m}$ is kept).
+? Shot $m$ leaves a gun $M$ with speed $u$ relative to the gun: the two velocities? :: $\frac{Mu}{M + m}$ and $\frac{mu}{M + m}$.
+? $e$ from the heights $h_1$ dropped and $h_2$ risen? :: $\sqrt{h_2/h_1}$.
+? Oblique impact on a smooth plane at $\theta$ to it: the angle after? :: $\tan\theta' = e\tan\theta$.
 
 ! exam | What the exam asks
 - Velocities after a direct impact; the value of $e$.
 - Loss of kinetic energy.
 - A ball bouncing on a floor: rebound heights, total distance and time.
+- **The count**: $4$ past questions, all one-liners: $e$ from a rebound ($20$ cm/s down, $4$ cm/s up: $\frac{1}{5}$, UP PGT 2021), equal perfectly elastic bodies exchange velocities (UP PGT 2016), the fraction of KE lost when a bullet lodges in a free block ($\frac{M}{M + m}$, GIC 2026), the velocities of a shot and a gun from the relative velocity (UP TGT 2013). No expected or Diamond paper adds a type, so a setter's next picks are the standard ones: two balls with $e$ given (velocities, loss of KE, impulse), the bouncing ball, the ballistic pendulum, and an oblique impact on a plane.
+- Form: a formula to recognise rather than a calculation; the wrong options are the complementary fraction, the inverted ratio and $v = u$ for the shot.
 
 ! recap | One-minute revision
 - $m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2$; $v_2 - v_1 = e(u_1 - u_2)$.
 - Loss of KE $= \frac{m_1m_2}{2(m_1 + m_2)}(1 - e^2)(u_1 - u_2)^2$.
 - Bouncing: heights $e^2h, e^4h, \ldots$; distance $h\frac{1 + e^2}{1 - e^2}$.
+- Impulse $J = m_1(u_1 - v_1)$; floor: rebound $eu$, $e = \sqrt{h_2/h_1}$.
+- Bullet in a free block: $V = \frac{mu}{M + m}$, lost $\frac{M}{M + m}$, rises $\frac{V^2}{2g}$. Gun: $v = \frac{Mu}{M + m}$, $V = \frac{mu}{M + m}$.
+- Oblique on a plane: $\tan\theta' = e\tan\theta$, $v = u\sqrt{\cos^2\theta + e^2\sin^2\theta}$.
 
 & UP TGT & PGT Mathematics: Compiled Notes, Examples & Shortcut Tricks, chapter 15 (the full PDF is linked on the subject page)
 & S. L. Loney, An Elementary Treatise on the Dynamics of a Particle and of Rigid Bodies, the chapter on direct collision of elastic bodies

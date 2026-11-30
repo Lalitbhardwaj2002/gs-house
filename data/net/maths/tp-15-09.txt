@@ -1,7 +1,7 @@
 @en
 # Projectiles
 
-> A projectile moves with constant speed horizontally and with constant downward acceleration $g$ vertically; together these give a parabola. Time of flight, greatest height and range follow from the two motions; on an inclined plane and in relative-velocity problems the same idea is used with other axes.
+> A projectile moves with constant speed horizontally and with constant downward acceleration $g$ vertically; together these give a parabola. Time of flight, greatest height and range follow from the two motions; on an inclined plane and in relative-velocity problems the same idea is used with other axes. The board's favourite question is the ratio of range to greatest height: $R = nH$ fixes the angle by $\tan\theta = \frac{4}{n}$.
 
 ## Projectile on level ground
 
@@ -13,9 +13,16 @@ Assumptions: no air resistance, $g$ constant, flat earth, only gravity acts.
 - $x = u\cos\theta\,t$, $y = u\sin\theta\,t - \frac{1}{2}gt^2$. Eliminating $t$: **trajectory** $y = x\tan\theta - \frac{gx^2}{2u^2\cos^2\theta}$, a parabola.
 - **Time of flight** $T = \frac{2u\sin\theta}{g}$; **greatest height** $H = \frac{u^2\sin^2\theta}{2g}$; speed at the top $u\cos\theta$.
 - **Horizontal range** $R = \frac{u^2\sin 2\theta}{g}$; $R = 4H\cot\theta$; maximum range $\frac{u^2}{g}$ at $\theta = 45°$; complementary angles $\theta$ and $90° - \theta$ give the same range.
+- **Links the exam uses**: $R = u\cos\theta \cdot T$, so $\frac{R}{T} = u\cos\theta$; $H = \frac{gT^2}{8}$ (from $u\sin\theta = \frac{gT}{2}$); $\frac{R}{H} = 4\cot\theta$, i.e. $\tan\theta = \frac{4H}{R}$; the path can be written $y = x\tan\theta\left(1 - \frac{x}{R}\right)$.
+- **Path given as $y = ax - bx^2$**: $\tan\theta = a$, range $\frac{a}{b}$ (where $y = 0$ again), greatest height $\frac{a^2}{4b}$ at $x = \frac{a}{2b}$, and $u^2 = \frac{g(1 + a^2)}{2b}$ (compare $b = \frac{g}{2u^2\cos^2\theta}$).
+- **Velocity at time $t$**: $u\cos\theta$ across and $u\sin\theta - gt$ up, direction $\tan\phi = \frac{u\sin\theta - gt}{u\cos\theta}$. Speed at height $h$: $\sqrt{u^2 - 2gh}$ (energy), least at the top where it is $u\cos\theta$. The velocity is at right angles to the initial velocity when $t = \frac{u}{g\sin\theta}$, which happens before landing only if $\theta \geq 45°$ (at $45°$ it is the moment of landing).
+- **Vertical throw against the best throw**: with the same speed, the greatest horizontal range $\frac{u^2}{g}$ is twice the greatest vertical height $\frac{u^2}{2g}$; at $45°$ the height reached is $\frac{R_{\max}}{4}$.
 
 ! check | Conditions added
 $T$ and $R$ are for landing at the level of projection, with $0° < \theta < 90°$. "Complementary angles give the same range" holds for the same speed $u$; the two paths have different heights and times.
+
+! check | The formula traps
+Among the options the board puts $\sin 2\theta$ against $\sin^2\theta$ and $2g$ against $g$: $H$ has $\sin^2\theta$ over $2g$, $R$ has $\sin 2\theta$ over $g$, $T$ has $\sin\theta$ (not $\cos\theta$) over $g$ with a $2$ on top. In the trajectory the denominator is $2u^2\cos^2\theta$ with a minus sign. "Horizontal range equal to the maximum height" gives $\tan\theta = 4$, not $\tan\theta = \frac{1}{4}$ or $2$ (both are offered). "Thrown in the horizontal direction to the maximum distance" means the greatest range on level ground, $\frac{u^2}{g}$, twice the greatest vertical height, not $\sqrt{2}$ times it. Convert km/h to m/s ($\times\frac{5}{18}$) before using $g$ in m/s$^2$.
 
 ! example | Question Pr1 — from the notes
 A ball is projected at $45°$ with speed $14$ m/s. Find its horizontal range ($g = 9.8$).
@@ -30,7 +37,84 @@ Show that for the two angles of projection giving the same range $R$ with speed 
 **Solution.** Angles $\theta$ and $90° - \theta$: $H_1 + H_2 = \frac{u^2(\sin^2\theta + \cos^2\theta)}{2g} = \frac{u^2}{2g}$.
 $$\begin{aligned} H_1H_2 &= \frac{u^4\sin^2\theta\cos^2\theta}{4g^2} = \frac{R^2}{16} \\ &\Rightarrow R = 4\sqrt{H_1H_2}. \end{aligned}$$
 
+! trick | Shortcut / time-saver
+$R = nH \Rightarrow \tan\theta = \frac{4}{n}$: $R = H$ gives $\tan\theta = 4$; $R = 2H$, $\tan\theta = 2$; $R = 3H$, $\tan\theta = \frac{4}{3}$ (a $3$-$4$-$5$ triangle: $\sin\theta = \frac{4}{5}$); $R = 4H$, $45°$; $R = 4\sqrt{3}H$, $30°$; $R = \frac{4}{\sqrt{3}}H$, $60°$. Then $\sin 2\theta = \frac{2\tan\theta}{1 + \tan^2\theta}$ gives $R$ and $\sin\theta = \frac{\tan\theta}{\sqrt{1 + \tan^2\theta}}$ gives $T$. From the time of flight alone: $H = \frac{gT^2}{8}$. From $R$ and $T$: $u\cos\theta = \frac{R}{T}$, $u\sin\theta = \frac{gT}{2}$. Numbers that cancel: $\frac{49^2}{9.8} = 245$, $\frac{196}{9.8} = 20$, $\frac{980}{9.8} = 100$, $\frac{2 \times 980}{9.8} = 200$. With $g = 10$: $u = 20$ gives $\frac{u^2}{g} = 40$.
+
+! example | Question Pr4 — asked in UP TGT 2021
+A particle is projected with a velocity $u$ so that its range on a horizontal plane is twice the greatest height attained. Find the range.
+**Solution.** $R = 2H$: $\frac{u^2\sin 2\theta}{g} = 2 \cdot \frac{u^2\sin^2\theta}{2g} \Rightarrow 2\sin\theta\cos\theta = \sin^2\theta \Rightarrow \tan\theta = 2$. Then $\sin 2\theta = \frac{2\tan\theta}{1 + \tan^2\theta} = \frac{4}{5}$, so $R = \boxed{\frac{4u^2}{5g}}$. (The options offered $\frac{2u^2}{3g}$, $\frac{u^2}{2g}$ and $\frac{3u^2}{2g}$ as well.)
+
+! example | Question Pr5 — asked in UP TGT 2013
+A projectile has range on a horizontal plane equal to three times the maximum height attained. If $u$ is the velocity of projection, find its time of flight.
+**Solution.** $R = 3H \Rightarrow \tan\theta = \frac{4}{3}$, so $\sin\theta = \frac{4}{5}$ and $T = \frac{2u\sin\theta}{g} = \boxed{\frac{8u}{5g}}$.
+
+! example | Question Pr6 — the angle from the ratio
+The horizontal range of a projectile is $\frac{4}{\sqrt{3}}$ times its greatest height. Find the angle of projection. What is the angle when the range equals the greatest height, and when it is four times the greatest height?
+**Solution.** $\frac{R}{H} = 4\cot\theta = \frac{4}{\sqrt{3}} \Rightarrow \cot\theta = \frac{1}{\sqrt{3}} \Rightarrow \theta = \boxed{60°}$. $R = H$: $\tan\theta = 4$, $\theta = \boxed{\tan^{-1}4}$ (asked in UP TGT 2016 and UP PGT 2021). $R = 4H$: $\tan\theta = 1$, $\theta = \boxed{45°}$ (GIC 2021, UP PGT 2026).
+
+! example | Question Pr7 — the path is given
+The path of a projectile is $y = 2x - \frac{x^2}{10}$ (metres, $g = 10$). Find the angle of projection, the range, the greatest height and the speed of projection.
+**Solution.** $\tan\theta = 2$ (the slope at $x = 0$), $\theta = \boxed{\tan^{-1}2}$. $y = 0$ at $x = 0$ and $x = 20$: $R = \frac{a}{b} = \boxed{20\ \text{m}}$. $H = \frac{a^2}{4b} = \frac{4}{0.4} = \boxed{10\ \text{m}}$ (at $x = 10$, check: $20 - 10 = 10$ ✓). $b = \frac{g}{2u^2\cos^2\theta}$ with $\cos^2\theta = \frac{1}{5}$: $u^2 = \frac{10 \cdot 5}{2 \cdot 0.1} = 250$, $u = \boxed{5\sqrt{10} \approx 15.8\ \text{m/s}}$.
+
+! example | Question Pr8 — from the time of flight
+(a) The time of flight of a projectile on level ground is $6$ s ($g = 10$). Find its greatest height. (b) Another has range $40$ m and time of flight $2$ s. Find its velocity and angle of projection.
+**Solution.** (a) $u\sin\theta = \frac{gT}{2} = 30$, $H = \frac{(u\sin\theta)^2}{2g} = \frac{900}{20} = \boxed{45\ \text{m}}$ ($= \frac{gT^2}{8}$). (b) $u\cos\theta = \frac{R}{T} = 20$, $u\sin\theta = \frac{gT}{2} = 10$: $\tan\theta = \frac{1}{2}$, $\theta = \boxed{\tan^{-1}\frac{1}{2}}$, $u = \sqrt{400 + 100} = \boxed{10\sqrt{5} \approx 22.4\ \text{m/s}}$; its greatest height is $\frac{gT^2}{8} = 5$ m.
+
+! example | Question Pr9 — speed at the top and at a height
+A particle is projected at $20$ m/s at $60°$ to the horizontal ($g = 10$). Find its speed at the greatest height and at a height of $10$ m.
+**Solution.** At the top only $u\cos\theta$ is left: $20 \cdot \frac{1}{2} = \boxed{10\ \text{m/s}}$ (UP TGT 2021 asked this with $40$ m/s: $20$ m/s). The greatest height is $\frac{400 \cdot \frac{3}{4}}{20} = 15$ m, so $10$ m is reached. There $v^2 = u^2 - 2gh = 400 - 200$, $v = \boxed{10\sqrt{2} \approx 14.1\ \text{m/s}}$; its horizontal part is still $10$, so the vertical part is $10$ and the direction is $45°$ to the horizontal.
+
+! example | Question Pr10 — asked in UP TGT 2011
+A particle is projected at $45°$ to the horizontal with speed $49\sqrt{2}$ m/s ($g = 9.8$). After what time is it moving at right angles to its direction of projection?
+**Solution.** Velocity $(u\cos\alpha,\ u\sin\alpha - gt)$ is perpendicular to $(u\cos\alpha,\ u\sin\alpha)$ when $u^2\cos^2\alpha + u\sin\alpha(u\sin\alpha - gt) = 0$, i.e. $u^2 = gtu\sin\alpha$:
+$$t = \frac{u}{g\sin\alpha} = \frac{49\sqrt{2}}{9.8 \cdot \frac{1}{\sqrt{2}}} = \frac{98}{9.8} = \boxed{10\ \text{s}}.$$
+For $45°$ this is the whole time of flight: it lands at $45°$ below the horizontal, at right angles to the $45°$ above at which it left.
+
+! example | Question Pr11 — the greatest range from a vertical throw
+A boy can throw a ball vertically to a height of $25$ m. How far can he throw it on level ground with the same speed?
+**Solution.** $u^2 = 2g \cdot 25$. Greatest range (at $45°$) $= \frac{u^2}{g} = 2 \times 25 = \boxed{50\ \text{m}}$: twice the greatest vertical height, whatever $g$ is. (UP TGT 2021 asked this with $40$ m: $80$ m.)
+
+! addon | Thrown horizontally from a height
+^ data/net/maths/fig/mech-projectile-tower.svg | thrown horizontally with speed $u$ from a height $h$: the fall takes $\sqrt{2h/g}$, the same as a drop; at any instant the velocity has the parts $u$ across and $gt$ down
+- From a height $h$ with horizontal speed $u$ (a stone from a tower, a packet from a level-flying aeroplane): $x = ut$ and $h = \frac{1}{2}gt^2$. Time of fall $t = \sqrt{\frac{2h}{g}}$, the same as for a body simply dropped; distance from the foot $x = u\sqrt{\frac{2h}{g}}$.
+- Velocity after $t$: $u$ across and $gt$ down, speed $\sqrt{u^2 + g^2t^2}$ at $\tan\phi = \frac{gt}{u}$ below the horizontal. On reaching the ground the speed is $\sqrt{u^2 + 2gh}$.
+- A body released from a moving carrier keeps the carrier's velocity; from the carrier it seems to fall straight down. The time of fall does not depend on $u$; the horizontal distance is proportional to $u$.
+
+! example | Question Pr12 — a packet from an aeroplane
+An aeroplane flying horizontally at $720$ km/h at a height of $2000$ m drops a packet ($g = 10$). How far from the point below the plane does it land, and with what velocity?
+**Solution.** $u = 720 \times \frac{5}{18} = 200$ m/s. $t = \sqrt{\frac{2 \cdot 2000}{10}} = 20$ s, so $x = 200 \times 20 = \boxed{4000\ \text{m}}$. Landing:
+$$v = \sqrt{u^2 + 2gh} = \sqrt{80\,000} = \boxed{200\sqrt{2} \approx 283\ \text{m/s}},$$
+at $\tan\phi = \frac{gt}{u} = 1$, i.e. $45°$ below the horizontal. (The packet is directly below the plane all the way down, if the plane keeps its speed.)
+
+! example | Question Pr13 — the speed given in terms of the height
+A stone is thrown horizontally with speed $\sqrt{gh}$ from a tower of height $h$. Where does it strike the ground, and with what speed?
+**Solution.** $t = \sqrt{\frac{2h}{g}}$; distance $= \sqrt{gh} \cdot \sqrt{\frac{2h}{g}} = \boxed{h\sqrt{2}}$ from the foot. Speed $= \sqrt{gh + 2gh} = \boxed{\sqrt{3gh}}$. (DSSSB 2021 asked this with $u = \sqrt{2gh}$: the distance is $2h$.) After $1$ s the speed is $\sqrt{u^2 + g^2}$; with $u = 9.8$ and $g = 9.8$ this is $9.8\sqrt{2}$ (UP PGT 2016).
+
+! addon | Through a given point; clearing a wall
+- Height at the horizontal distance $d$: $y = d\tan\theta - \frac{gd^2}{2u^2}(1 + \tan^2\theta)$ (put $\sec^2\theta = 1 + \tan^2\theta$ in the trajectory).
+- **Two directions through a point** $(x, y)$: the quadratic in $\tan\theta$
+$$\frac{gx^2}{2u^2}\tan^2\theta - x\tan\theta + \left(y + \frac{gx^2}{2u^2}\right) = 0$$
+has two roots when $u^2 \geq g\left(y + \sqrt{x^2 + y^2}\right)$; equality gives one direction, the point then lying on the bounding parabola $y = \frac{u^2}{2g} - \frac{gx^2}{2u^2}$.
+- **Greatest height on a wall** at distance $d$: $\frac{u^2}{2g} - \frac{gd^2}{2u^2}$ (the bounding parabola at $x = d$), reached when $\tan\theta = \frac{u^2}{gd}$; it is $0$ at $d = \frac{u^2}{g}$, the greatest range.
+- **"Just clears the wall moving horizontally"**: the top of the wall is the highest point of the path, so $H$ = the wall's height and $x = \frac{R}{2}$; then $\tan\theta = \frac{4H}{R} = \frac{2H}{x}$ and $u^2 = \frac{2gH}{\sin^2\theta}$.
+
+! example | Question Pr14 — just clearing a wall at the top
+A stone just clears a wall $20$ m high at a horizontal distance of $40$ m and is then moving horizontally ($g = 10$). Find the angle and speed of projection and the range.
+**Solution.** The top of the wall is the highest point: $H = 20$, $\frac{R}{2} = 40$, so $R = \boxed{80\ \text{m}}$ and $\tan\theta = \frac{4H}{R} = 1$, $\theta = \boxed{45°}$ (UP PGT 2021 asked this with $75$ m and $150$ m: again $45°$). $H = \frac{u^2\sin^2\theta}{2g}$: $20 = \frac{u^2}{40}$, $u = \sqrt{800} = \boxed{20\sqrt{2} \approx 28.3\ \text{m/s}}$.
+
+! example | Question Pr15 — the greatest height on a wall
+With a speed of $20$ m/s, what is the greatest height a particle can reach on a wall $20$ m away, and at what angle must it be thrown? ($g = 10$)
+**Solution.** Height on the wall, with $\frac{gd^2}{2u^2} = \frac{10 \cdot 400}{2 \cdot 400} = 5$:
+$$y = 20\tan\theta - 5(1 + \tan^2\theta),$$
+greatest when $\tan\theta = 2$: $y = 40 - 5 - 20 = \boxed{15\ \text{m}}$ at $\theta = \boxed{\tan^{-1}2}$. Formula: $\frac{u^2}{2g} - \frac{gd^2}{2u^2} = 20 - 5 = 15$ ✓ (GIC 2026 asked for the formula).
+
+! example | Question Pr16 — two directions through a point
+A particle is projected at $20$ m/s so as to pass through a point $20$ m away horizontally and $10$ m higher ($g = 10$). Find the two possible directions.
+**Solution.** $\frac{gx^2}{2u^2} = \frac{10 \cdot 400}{800} = 5$: $5\tan^2\theta - 20\tan\theta + 15 = 0$, i.e. $\tan^2\theta - 4\tan\theta + 3 = 0$, $\tan\theta = 1$ or $3$: $\boxed{45°\ \text{or}\ \tan^{-1}3}$. (Check $u^2 = 400 \geq 10(10 + \sqrt{500}) \approx 324$ ✓, so the point is within reach.)
+
 ## Inclined plane and relative velocity
+
+^ data/net/maths/fig/mech-projectile-incline.svg | projection at $\alpha$ to the horizontal up a plane inclined at $\beta$: along the plane the acceleration is $g\sin\beta$ against the motion, perpendicular to it $g\cos\beta$; the range $R$ is measured along the plane
 
 ! addon | Inclined plane; relative velocity
 Plane inclined at $\beta$, projection at $\alpha$ to the horizontal: range up the plane
@@ -38,18 +122,52 @@ $$\frac{2u^2\cos\alpha\sin(\alpha - \beta)}{g\cos^2\beta},$$
 time $\frac{2u\sin(\alpha - \beta)}{g\cos\beta}$, maximum range $\frac{u^2}{g(1 + \sin\beta)}$ when $\alpha = \frac{\pi}{4} + \frac{\beta}{2}$.
 Relative velocity of $A$ w.r.t. $B$: $\vec{v}_A - \vec{v}_B$. River of width $d$, boat speed $v$, stream $u$: shortest time $\frac{d}{v}$ (drift $\frac{ud}{v}$); shortest path (if $v > u$) heading upstream at $\sin^{-1}\frac{u}{v}$ to the perpendicular.
 
+! addon | Inclined plane: the working and the other results
+- Take axes along and perpendicular to the plane. Initial velocity components $u\cos(\alpha - \beta)$ and $u\sin(\alpha - \beta)$; accelerations $g\sin\beta$ (down the plane) and $g\cos\beta$ (into the plane). The particle is back on the plane when $u\sin(\alpha - \beta)\,t - \frac{1}{2}g\cos\beta\,t^2 = 0$, giving $T = \frac{2u\sin(\alpha - \beta)}{g\cos\beta}$; the range is the horizontal distance $u\cos\alpha \cdot T$ divided by $\cos\beta$.
+- Since $2\cos\alpha\sin(\alpha - \beta) = \sin(2\alpha - \beta) - \sin\beta$, the range is $\frac{u^2[\sin(2\alpha - \beta) - \sin\beta]}{g\cos^2\beta}$, greatest when $2\alpha - \beta = 90°$: the direction of projection **bisects the angle between the plane and the vertical**, and $R_{\max} = \frac{u^2(1 - \sin\beta)}{g\cos^2\beta} = \frac{u^2}{g(1 + \sin\beta)}$.
+- **Down the plane**: replace $\beta$ by $-\beta$: range $\frac{2u^2\cos\alpha\sin(\alpha + \beta)}{g\cos^2\beta}$, greatest $\frac{u^2}{g(1 - \sin\beta)}$ when $\alpha = \frac{\pi}{4} - \frac{\beta}{2}$ (measured from the horizontal, on the downhill side).
+- Time of flight at the greatest range up the plane: $\alpha - \beta = 45° - \frac{\beta}{2}$, so $T = \frac{2u\sin(45° - \beta/2)}{g\cos\beta}$. The particle strikes the plane at right angles when $\cot\beta = 2\tan(\alpha - \beta)$.
+
 ! check | Conditions added
 The inclined-plane results are for a projection up the plane, in the vertical plane through a line of greatest slope, with $\alpha > \beta$. In the river, the shortest time comes from heading straight across; if $v \leq u$ the boat cannot cross straight; for $v < u$ the least drift comes from heading upstream at $\sin^{-1}\frac{v}{u}$ to the perpendicular.
+
+! example | Question IP1 — the greatest ranges up and down a plane
+A particle is projected at $30$ m/s from the foot of a plane inclined at $30°$ ($g = 10$). Find the greatest range up the plane, the direction that gives it and the time of flight then; also the greatest range down the plane.
+**Solution.** Up: $R_{\max} = \frac{u^2}{g(1 + \sin\beta)} = \frac{900}{10 \cdot \frac{3}{2}} = \boxed{60\ \text{m}}$, at $\alpha = 45° + 15° = \boxed{60°}$ to the horizontal (bisecting the $60°$ between the plane and the vertical). Then $T = \frac{2u\sin(\alpha - \beta)}{g\cos\beta} = \frac{2 \cdot 30 \cdot \frac{1}{2}}{10 \cdot \frac{\sqrt{3}}{2}} = \boxed{2\sqrt{3}\ \text{s}}$. Down: $\frac{u^2}{g(1 - \sin\beta)} = \frac{900}{5} = \boxed{180\ \text{m}}$. Check with the range formula at $\alpha = 60°$: $\frac{2 \cdot 900 \cdot \frac{1}{2} \cdot \frac{1}{2}}{10 \cdot \frac{3}{4}} = 60$ ✓.
 
 ! example | Question RV1 — standard
 Rain falls vertically at $4$ m/s. A man walks at $3$ m/s. In which direction should he hold his umbrella?
 **Solution.** Velocity of rain relative to man $= \vec{v}_r - \vec{v}_m$: $4$ m/s down and $3$ m/s backwards, magnitude $\boxed{5\ \text{m/s}}$. Hold the umbrella tilted forward at $\tan^{-1}\frac{3}{4} \approx \boxed{37°}$ to the vertical.
+
+! addon | Relative velocity: the working
+- $\vec{v}_{AB} = \vec{v}_A - \vec{v}_B$ is the velocity $A$ seems to have to someone moving with $B$ (bring $B$ to rest by adding $-\vec{v}_B$ to everything). Reversed: $\vec{v}_A = \vec{v}_{AB} + \vec{v}_B$ recovers the true velocity from the apparent one.
+- Same line: same direction, relative speed $= $ difference; opposite directions, sum. At right angles: $\sqrt{v_A^2 + v_B^2}$, at $\tan^{-1}\frac{v_B}{v_A}$ to $A$'s direction, on the side away from $B$'s motion.
+- **Rain**: to a man walking at $v$ the rain's horizontal component is reduced by $v$. "Appears vertical at speed $v$" means the rain's horizontal component equals $v$ in the man's direction; "appears at $\phi$ to the vertical" gives $\tan\phi = \frac{\text{relative horizontal}}{\text{vertical}}$.
+- Units: $1$ km/h $= \frac{5}{18}$ m/s ($72$ km/h $= 20$ m/s, $54$ km/h $= 15$ m/s, $36$ km/h $= 10$ m/s).
+
+! example | Question RV2 — two bodies moving at right angles
+A car travels east at $40$ km/h and a train north at $30$ km/h. Find the velocity of the car relative to the train.
+**Solution.** $\vec{v}_{\text{car}} - \vec{v}_{\text{train}}$ is $40$ km/h east together with $30$ km/h south (the train's north velocity reversed): magnitude $\sqrt{40^2 + 30^2} = \boxed{50\ \text{km/h}}$, direction $\tan^{-1}\frac{3}{4} \approx 37°$ south of east. (The products and the sums $70$, $10$ offered as options are wrong: the velocities are perpendicular, so they combine by Pythagoras.)
+
+! example | Question RV3 — trains on parallel tracks
+Two trains run on parallel tracks at $90$ km/h and $54$ km/h. Find the velocity of the faster relative to the slower when they move (a) in the same direction, (b) in opposite directions, in m/s.
+**Solution.** (a) $90 - 54 = 36$ km/h $= 36 \times \frac{5}{18} = \boxed{10\ \text{m/s}}$. (b) $90 + 54 = 144$ km/h $= \boxed{40\ \text{m/s}}$.
+
+! example | Question RV4 — the true velocity of the rain
+To a man walking at $6$ km/h the rain appears to fall vertically at $8$ km/h. Find the true velocity of the rain.
+**Solution.** $\vec{v}_{\text{rain}} = \vec{v}_{\text{rain/man}} + \vec{v}_{\text{man}}$: $8$ km/h down together with $6$ km/h in the man's direction: speed $\sqrt{64 + 36} = \boxed{10\ \text{km/h}}$, at $\tan^{-1}\frac{6}{8} \approx 37°$ to the vertical, falling in the direction the man walks.
+
+! example | Question RV5 — the speed doubled
+A man walking at $5$ km/h finds the rain falling vertically; when he walks at $10$ km/h it meets him at $30°$ to the vertical. Find the true speed of the rain.
+**Solution.** Let the rain have the horizontal part $a$ (in the man's direction) and the vertical part $b$. At $5$ km/h the relative horizontal part $a - 5 = 0$, so $a = 5$. At $10$ km/h it is $a - 10 = -5$ (meeting him), and $\tan 30° = \frac{5}{b}$ gives $b = 5\sqrt{3}$. True speed $= \sqrt{25 + 75} = \boxed{10\ \text{km/h}}$.
 
 ## What it means
 
 - **Two motions at once**: horizontally nothing acts, so the speed stays $u\cos\theta$; vertically the motion is that of a ball thrown straight up with $u\sin\theta$. The time links them.
 - **Symmetry on level ground**: the climb to the top takes half the flight time, and the particle lands with the speed it was thrown with.
 - **Relative velocity**: subtract the observer's velocity. Rain seems to come from in front because you walk into it.
+- **$R = nH$ is one equation in $\tan\theta$**: both $R$ and $H$ carry $\frac{u^2}{g}$, so the ratio cancels the speed and leaves only the angle; once $\tan\theta$ is known, every other quantity follows from $\sin\theta$ and $\sin 2\theta$.
+- **Energy decides the speed, not the path**: at height $h$ the speed is $\sqrt{u^2 - 2gh}$ in whatever direction the projectile was thrown; that is why a packet dropped from a plane lands at $\sqrt{u^2 + 2gh}$.
 
 ! example | Example 1 — thrown horizontally
 A stone is thrown horizontally at $10$ m/s from the top of a cliff $20$ m high ($g = 10$). When and where does it land?
@@ -63,16 +181,32 @@ With speed $u$, how high does a projectile rise when it is thrown for the greate
 ? Angle for the greatest range on level ground? :: $45°$; the range is then $\frac{u^2}{g}$.
 ? Two angles giving the same range? :: $\theta$ and $90° - \theta$.
 ? Greatest range up a plane of inclination $\beta$? :: $\frac{u^2}{g(1 + \sin\beta)}$.
+? $R = nH$: the angle of projection? :: $\tan\theta = \frac{4}{n}$ (from $\frac{R}{H} = 4\cot\theta$).
+? Path $y = ax - bx^2$: range and greatest height? :: $\frac{a}{b}$ and $\frac{a^2}{4b}$.
+? Greatest height from the time of flight alone? :: $H = \frac{gT^2}{8}$.
+? Speed at the highest point, and at height $h$? :: $u\cos\theta$; $\sqrt{u^2 - 2gh}$.
+? Thrown horizontally with $u$ from height $h$: time, distance, landing speed? :: $\sqrt{\frac{2h}{g}}$, $u\sqrt{\frac{2h}{g}}$, $\sqrt{u^2 + 2gh}$.
+? Greatest height reachable on a wall at distance $d$? :: $\frac{u^2}{2g} - \frac{gd^2}{2u^2}$.
+? Direction for the greatest range up an inclined plane? :: Bisecting the angle between the plane and the vertical, $\alpha = 45° + \frac{\beta}{2}$; down the plane $\frac{u^2}{g(1 - \sin\beta)}$.
+? Velocity of $A$ relative to $B$; its size when they move at right angles? :: $\vec{v}_A - \vec{v}_B$; $\sqrt{v_A^2 + v_B^2}$.
 
 ! exam | What the exam asks
 - Time of flight, greatest height and range; the angle for a given range.
 - Complementary angles: $H_1 + H_2$, $R = 4\sqrt{H_1H_2}$.
 - Range on an inclined plane; relative velocity (rain, river, two moving bodies).
+- **The count**: $43$ questions in the app's papers ($22$ past, $16$ expected, $5$ Diamond), the most of any topic in the chapter; two or three per paper. **$R = nH$** is asked most ($8$): $R = H$ gives $\tan^{-1}4$ (UP TGT 2016, UP PGT 2021), $R = 4H$ gives $45°$ (GIC 2021, UP PGT 2026), $R = 2H$ then "find the range" (UP TGT 2021), $R = 3H$ then "find the time of flight" (UP TGT 2013), $R = 4\sqrt{3}H$ gives $30°$.
+- **Formula recall** ($10$): $H$, $T$, $R$, the trajectory (UP PGT 2026), $45°$ for the greatest range, complementary angles and $45° \pm \theta$ (UP PGT 2016), $R = 4\sqrt{H_1H_2}$. **Numericals** ($6$): $49$ m/s at $30°$ (UP TGT 2013, $\frac{245\sqrt{3}}{2}$ m), $20$ m/s at $15°$, the greatest range $196$ m then $T$ and $H$ (GIC 2015), $H$ from $T$ alone, $\frac{R}{T} = u\cos\theta$ (UP TGT 1999), the greatest range from the greatest vertical height (UP TGT 2021).
+- **Velocity** ($3$): at the top $u\cos\theta$ (UP TGT 2021), at half the greatest height (Diamond), perpendicular to the initial direction (UP TGT 2011). **Path $y = ax - bx^2$** ($2$, UP PGT 2016 twice). **Thrown horizontally from a height** ($5$): distance $u\sqrt{2h/g}$ (DSSSB 2021, GIC 2026), the height from the distance (GIC 2026), speed after $1$ s (UP PGT 2016), landing speed $\sqrt{u^2 + 2gh}$ (UP TGT 2021). **Walls** ($2$): just clearing one at the top (UP PGT 2021), the greatest height on one (GIC 2026). **Inclined plane** ($2$, PGT): the four results as a match-the-list, the time of flight at the greatest range (Diamond). **Relative velocity** ($5$, TGT): rain ($3$-$4$-$5$, the speed doubled), trains in the same direction in m/s, $\vec{v}_A - \vec{v}_B$ (UP TGT 2026), two bodies at right angles (Diamond).
+- Form: $g = 9.8$ with $49$, $98$, $196$, $980$; $g = 10$ with $20$ m/s and $40$ m/s; the answer options pair $\sin 2\theta$ with $\sin^2\theta$ and $\tan^{-1}4$ with $\tan^{-1}\frac{1}{4}$, $\tan^{-1}2$.
 
 ! recap | One-minute revision
 - $T = \frac{2u\sin\theta}{g}$, $H = \frac{u^2\sin^2\theta}{2g}$, $R = \frac{u^2\sin 2\theta}{g}$, $R = 4H\cot\theta$.
 - Path $y = x\tan\theta - \frac{gx^2}{2u^2\cos^2\theta}$.
 - Relative velocity $\vec{v}_A - \vec{v}_B$; river: shortest time $\frac{d}{v}$.
+- $R = nH \Rightarrow \tan\theta = \frac{4}{n}$; $H = \frac{gT^2}{8}$; $\frac{R}{T} = u\cos\theta$; $y = ax - bx^2$: $R = \frac{a}{b}$, $H = \frac{a^2}{4b}$; $R_{\max} = \frac{u^2}{g} = 2 \times$ the greatest vertical height.
+- Speed at the top $u\cos\theta$, at height $h$ $\sqrt{u^2 - 2gh}$; perpendicular to the start at $t = \frac{u}{g\sin\theta}$.
+- Horizontal throw from $h$: $t = \sqrt{\frac{2h}{g}}$, $x = ut$, landing $\sqrt{u^2 + 2gh}$. Wall at $d$: top height $\frac{u^2}{2g} - \frac{gd^2}{2u^2}$.
+- Inclined plane: $T = \frac{2u\sin(\alpha - \beta)}{g\cos\beta}$; greatest ranges $\frac{u^2}{g(1 \pm \sin\beta)}$ when the direction bisects the angle between the plane and the vertical.
 
 & UP TGT & PGT Mathematics: Compiled Notes, Examples & Shortcut Tricks, chapter 15 (the full PDF is linked on the subject page)
 & S. L. Loney, An Elementary Treatise on the Dynamics of a Particle and of Rigid Bodies, the chapter on projectiles

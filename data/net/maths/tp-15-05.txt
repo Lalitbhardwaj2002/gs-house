@@ -16,6 +16,16 @@
 ! check | Conditions added
 These formulas are for a **uniform** body (constant density); otherwise put the density into $dm$. In the arc formula $r_1 = \frac{dr}{d\theta}$. The area formulas take $y \geq 0$ (strips from the $x$-axis up to the curve). In the polar-sector formula the region is bounded by the curve $r = f(\theta)$ and two radii from the pole, and $\frac{2}{3}r$ is the distance of the CG of a thin triangle-like sector from the pole.
 
+! addon | Composite bodies, a part removed, variable density
+- **Body made of parts**: put the mass of each part at its own CG and take the weighted mean, $\bar{x} = \frac{\sum m_i x_i}{\sum m_i}$. Masses are proportional to **volumes** for solids of one material (similar solids: $m \propto r^3$), to **areas** for laminas of one sheet, to **lengths** for a uniform wire.
+- **Part removed** (a hole, a piece cut off): count it as a negative mass, $\bar{x} = \frac{m_1x_1 - m_2x_2}{m_1 - m_2}$ ($m_1$ the whole body, $m_2$ the part removed). Balance form: if $G$ is the CG of the whole, $G_1$ of the removed part and $G'$ of the remainder, then $G'$ lies on $G_1G$ produced beyond $G$ and $(m_1 - m_2)\,GG' = m_2\,GG_1$.
+- **Rod of varying density**: if the density is $\propto x^n$ ($x$ measured from one end), $\bar{x} = \frac{n + 1}{n + 2}\,l$ from that end ($n = 1$: $\frac{2l}{3}$; $n = 2$: $\frac{3l}{4}$; $n = 3$: $\frac{4l}{5}$).
+- **Triangle**: a uniform **lamina** has its CG at the centroid, $\frac{2}{3}$ of the way along each median from the vertex, $\left(\frac{\sum x_i}{3}, \frac{\sum y_i}{3}\right)$; so do three **equal particles** at the vertices. A uniform **wire** bent into a triangle has its CG at the **incentre of the triangle of mid-points** of the sides (each side is a weight $\propto$ its length at its mid-point); particles proportional to the opposite sides, placed at the vertices, have their CG at the incentre.
+- **Symmetric set with one piece missing**: $n - 1$ equal particles at the corners of a regular $n$-gon of circumradius $r$ have their CG at $\frac{r}{n - 1}$ from the centre, on the side away from the empty corner (the missing particle would balance the rest about the centre).
+
+! trick | The $\frac{n + 1}{n + 2}$ rule
+Whenever the mass per unit length along an axis is $\propto x^n$ (zero at $x = 0$), the CG is at $\frac{n + 1}{n + 2}$ of the length from that end. Rod with density $\propto x^3$: $\frac{4l}{5}$. Area under $y = kx^n$ from $0$ to $h$: $\bar{x} = \frac{n + 1}{n + 2}h$ (parabola $y^2 = 4ax$, $n = \frac{1}{2}$: $\frac{3h}{5}$; triangle, strips $\propto x$: $\frac{2h}{3}$ from the vertex). Solids measured from the vertex: cross-section $\propto x^2$ (cone) $\frac{3h}{4}$; cross-section $\propto x$ (paraboloid) and surface rings $\propto x$ (hollow cone) $\frac{2h}{3}$.
+
 ! example | Question CG1 — from the notes
 Find the CG of the arc of the astroid $x^{2/3} + y^{2/3} = a^{2/3}$ lying in the first quadrant.
 **Solution.**
@@ -57,6 +67,25 @@ from the centre.
 $$\begin{aligned} \bar{x} &= \frac{\int_0^a x\,\pi(a^2 - x^2)\,dx}{\frac{2}{3}\pi a^3} \\ &= \frac{\pi a^4/4}{2\pi a^3/3} = \boxed{\frac{3a}{8}} \end{aligned}$$
 from the centre.
 
+! example | Question CG6 — asked in UPPSC GIC 2021
+The centre of gravity of a rod of length $l$, whose linear mass density varies as the cube of the distance from one end, is at what distance from that end?
+**Solution.** Density $\lambda = kx^3$, so the element at $x$ has mass $dm = kx^3\,dx$ (not $k\,dx$: the body is not uniform).
+$$\begin{aligned} \bar{x} &= \frac{\int_0^l x \cdot kx^3\,dx}{\int_0^l kx^3\,dx} \\ &= \frac{l^5/5}{l^4/4} = \boxed{\frac{4l}{5}}. \end{aligned}$$
+By the rule, $\frac{n + 1}{n + 2}l$ with $n = 3$. The options $\frac{3l}{4}$ ($n = 2$) and $\frac{l}{5}$ (measured from the wrong end) are the traps.
+
+! example | Question CG7 — area under a curve
+Find the CG of the area bounded by $y = x^2$, the $x$-axis and the ordinate $x = 3$.
+**Solution.** Strips of height $y = x^2$, CG of each at height $\frac{y}{2}$. Area $= \int_0^3 x^2\,dx = 9$.
+$$\bar{x} = \frac{\int_0^3 x \cdot x^2\,dx}{9} = \frac{81/4}{9} = \boxed{\frac{9}{4}},$$
+$$\bar{y} = \frac{\int_0^3 \frac{1}{2}x^4\,dx}{9} = \frac{243/10}{9} = \boxed{\frac{27}{10}}.$$
+Check: $y = kx^n$ with $n = 2$ gives $\bar{x} = \frac{3}{4} \cdot 3 = \frac{9}{4}$.
+
+! example | Question CG8 — asked in UP PGT 2021
+The area between the line $y = x$, the $x$-axis and the ordinates $x = 0$, $x = 2$ is revolved about the $x$-axis. Find the CG of the solid generated.
+**Solution.** The solid is a cone with vertex $O$ and height $2$; its CG is on the axis, $\bar{y} = 0$. Discs $\pi y^2\,dx = \pi x^2\,dx$:
+$$\begin{aligned} \bar{x} &= \frac{\int_0^2 x \cdot \pi x^2\,dx}{\int_0^2 \pi x^2\,dx} \\ &= \frac{4\pi}{8\pi/3} = \frac{3}{2}. \end{aligned}$$
+So the CG is $\boxed{\left(\frac{3}{2}, 0\right)}$, i.e. $\frac{3}{4}$ of the height from the vertex. The option $\left(\frac{1}{2}, 0\right)$ is $\frac{h}{4}$ measured from the wrong end.
+
 ! note | Standard positions of CG — learn by heart
 | Body | Position of the CG |
 | Uniform rod | midpoint |
@@ -67,6 +96,56 @@ from the centre.
 | Solid cone / hollow cone | $\frac{h}{4}$ / $\frac{h}{3}$ from base |
 | Solid hemisphere / hollow hemisphere | $\frac{3a}{8}$ / $\frac{a}{2}$ from centre |
 
+! addon | More standard positions the papers use
+| Body | Position of the CG |
+| Solid cone / hollow cone (curved surface), height $h$ | $\frac{3h}{4}$ / $\frac{2h}{3}$ from the vertex |
+| Solid paraboloid of revolution, height $h$ | $\frac{2h}{3}$ from the vertex ($\frac{h}{3}$ from the base) |
+| Hemispherical shell (thin) | $\frac{a}{2}$ from the centre (rings of equal area $2\pi a\,dz$) |
+| Quadrant of a disc of radius $a$ | $\left(\frac{4a}{3\pi}, \frac{4a}{3\pi}\right)$: $\frac{4\sqrt{2}\,a}{3\pi}$ from the centre |
+| Quadrant of a circular wire | $\left(\frac{2a}{\pi}, \frac{2a}{\pi}\right)$: $\frac{2\sqrt{2}\,a}{\pi}$ from the centre |
+| Triangular wire frame | incentre of the triangle of the mid-points of the sides |
+| Three equal particles at the vertices of a triangle | centroid |
+| Area under $y^2 = 4ax$ from $x = 0$ to $x = h$ | $\bar{x} = \frac{3h}{5}$; upper half only: $\bar{y} = \frac{3}{4}\sqrt{ah}$ |
+| Rod with density $\propto x^n$ from one end | $\frac{n + 1}{n + 2}\,l$ from that end |
+| Solid cylinder, cuboid, sphere | middle of the axis / centre |
+
+! check | From the vertex or from the base? Arc or lamina?
+- Every cone value comes in two forms: $\frac{h}{4}$ from the base $= \frac{3h}{4}$ from the vertex (UP PGT 2016 offered "$\frac{h}{4}$ from the vertex" as a trap); hollow cone $\frac{h}{3}$ from the base $= \frac{2h}{3}$ from the vertex; paraboloid $\frac{2h}{3}$ from the vertex $= \frac{h}{3}$ from the base. Read where the distance is measured from before you choose.
+- Semicircular **wire** $\frac{2a}{\pi}$, semicircular **lamina** $\frac{4a}{3\pi}$, **hollow** hemisphere $\frac{a}{2}$, **solid** hemisphere $\frac{3a}{8}$: all four appear together as options (expected TGT paper). $\frac{a}{2}$ for the solid hemisphere and $\frac{2a}{3\pi}$ for the lamina are the usual wrong picks (UP TGT 2021 offered both).
+
+! trick | Hollow lies farther out
+A wire, shell or hollow surface has all its mass at the rim, so its CG is farther from the centre than the solid body of the same shape: $\frac{2a}{\pi} > \frac{4a}{3\pi}$, $\frac{a}{2} > \frac{3a}{8}$, hollow cone $\frac{h}{3} >$ solid cone $\frac{h}{4}$ from the base. The sector is $\frac{2}{3}$ of the arc ($\frac{2a\sin\alpha}{3\alpha}$ against $\frac{a\sin\alpha}{\alpha}$). Use this to reject options in a match-the-lists question.
+
+! example | Question CG9 — asked in UP PGT 2021 (also UP TGT 2011)
+Two uniform solid spheres of the same material, of radii $6$ cm and $3$ cm, are firmly joined. Find the distance of the CG of the whole body from the centre of the larger sphere.
+**Solution.** Masses are as the **cubes** of the radii: $6^3 : 3^3 = 8 : 1$. The spheres touch, so the centres are $6 + 3 = 9$ cm apart. Measuring from the larger centre,
+$$\bar{x} = \frac{8 \cdot 0 + 1 \cdot 9}{8 + 1} = \boxed{1\ \text{cm}}.$$
+Taking masses as $r^2$ ($4 : 1$, giving $1.8$ cm) or as $r$ ($2 : 1$, giving $3$ cm) is the trap.
+
+! example | Question CG10 — a cylinder on a hemisphere
+A solid cylinder of height $h$ and a solid hemisphere of the same radius $a$ and the same material are joined base to base. Find $h$ if the CG of the whole body lies on the common base.
+**Solution.**
+^ data/net/maths/fig/mech-cg-compound.svg | the cylinder's CG $G_1$ is $\frac{h}{2}$ above the common base, the hemisphere's $G_2$ is $\frac{3a}{8}$ below it; the CG $G$ of the whole lies on the base when the two moments balance
+Take moments about the common base. Cylinder: mass $\propto \pi a^2 h$, CG at $\frac{h}{2}$ above. Hemisphere: mass $\propto \frac{2}{3}\pi a^3$, CG at $\frac{3a}{8}$ below. For $G$ on the base the moments are equal:
+$$\pi a^2 h \cdot \frac{h}{2} = \frac{2}{3}\pi a^3 \cdot \frac{3a}{8} \Rightarrow \frac{h^2}{2} = \frac{a^2}{4},$$
+so $\boxed{h = \frac{a}{\sqrt{2}}}$. With a cone of height $h$ in place of the cylinder (mass $\frac{1}{3}\pi a^2 h$, CG $\frac{h}{4}$ above) the same balance gives $\frac{h^2}{12} = \frac{a^2}{4}$, $h = \sqrt{3}\,a$ (an expected-paper question).
+
+! example | Question CG11 — a wire triangle is not a lamina
+A uniform wire is bent into a triangle with sides $3$, $4$ and $5$. Find its CG, and compare with the CG of a lamina of the same shape.
+**Solution.** Put the right angle at $A(0, 0)$, $B(4, 0)$, $C(0, 3)$. Each side is a weight proportional to its length at its mid-point: $4$ at $(2, 0)$, $3$ at $\left(0, \frac{3}{2}\right)$, $5$ at $\left(2, \frac{3}{2}\right)$.
+$$\bar{x} = \frac{4 \cdot 2 + 3 \cdot 0 + 5 \cdot 2}{12} = \frac{3}{2},$$
+$$\bar{y} = \frac{4 \cdot 0 + 3 \cdot \frac{3}{2} + 5 \cdot \frac{3}{2}}{12} = 1.$$
+Wire: $\boxed{\left(\frac{3}{2}, 1\right)}$, the incentre of the triangle of mid-points. Lamina: the centroid $\boxed{\left(\frac{4}{3}, 1\right)}$. They differ (they coincide only for an equilateral triangle), so "centroid" is wrong for a wire frame.
+
+! example | Question CG12 — asked in UP TGT 2003
+$ABC$ is a uniform triangular lamina with CG $G$. The portion $GBC$ is removed; the CG of the remainder is $G'$. Find $GG'$ in terms of $AG$.
+**Solution.** Let $D$ be the mid-point of $BC$: $AG = 2\,GD$. Triangle $GBC$ has $\frac{1}{3}$ of the area (same base $BC$, one third of the height), and its centroid $G_1$ lies on $GD$ with $GG_1 = \frac{2}{3}GD = \frac{1}{3}AG$. The remainder has $\frac{2}{3}$ of the weight and its CG $G'$ lies on $G_1G$ produced beyond $G$ (towards $A$). Balancing about $G$:
+$$\begin{aligned} \frac{2}{3}W \cdot GG' &= \frac{1}{3}W \cdot GG_1 \\ \Rightarrow GG' &= \frac{1}{2} \cdot \frac{AG}{3} = \boxed{\frac{AG}{6}}. \end{aligned}$$
+
+! example | Question CG13 — a corner left empty
+Five equal particles are placed at five of the six corners of a regular hexagon of circumradius $r$. How far from the centre is their CG?
+**Solution.** With a sixth equal particle $w$ at the empty corner $A$ the CG would be the centre $O$. So the five together balance the one about $O$: $5w \cdot OG = w \cdot r$, $\boxed{OG = \frac{r}{5}}$, on the side of $O$ away from $A$. In general $n - 1$ particles at the corners of a regular $n$-gon: $OG = \frac{r}{n - 1}$ (UP PGT 2004).
+
 ## Stability of equilibrium
 
 ! addon | Stability of equilibrium (from the notes)
@@ -75,9 +154,20 @@ A body (radius of curvature $\rho_2$) rests on a fixed rough body ($\rho_1$), CG
 ! check | Conditions added
 These results are for two surfaces convex towards each other at the point of contact, rough enough for the upper body to roll without slipping. If the body rests inside a hollow (concave) fixed surface, $\rho_1$ is taken negative. At the borderline value of $h$ a closer test is needed. "Stable" means that after a small displacement the body returns.
 
+! check | Which radius is which
+A **flat** face has $\rho = \infty$, and $\frac{1}{\infty} = 0$ drops out of $\frac{1}{h} > \frac{1}{\rho_1} + \frac{1}{\rho_2}$: a body standing on its flat face on a fixed sphere of radius $R$ is stable iff $h < R$; a curved body on a plane is stable iff $h < \rho_2$. $h$ is always the height of the CG above the **point of contact**: for a solid hemisphere of radius $a$ it is $\frac{3a}{8}$ when it stands on its flat face and $a - \frac{3a}{8} = \frac{5a}{8}$ when it rests on its curved surface.
+
 ! example | Question St1 — standard
 A solid hemisphere rests on a horizontal plane with its curved surface in contact. Is the equilibrium stable?
 **Solution.** $\rho_2 = a$ (radius), plane: $\rho_1 = \infty$. CG is $\frac{3a}{8}$ from the centre, so its height above the point of contact is $h = a - \frac{3a}{8} = \frac{5a}{8} < a$. Hence **stable**.
+
+! example | Question St2 — asked in UP PGT 2021
+A solid hemisphere rests in equilibrium on a fixed sphere of equal radius $a$, its flat face on the sphere. Is the equilibrium stable, unstable or neutral?
+**Solution.** The flat face gives $\rho_2 = \infty$; the sphere gives $\rho_1 = a$. The CG of the hemisphere is $h = \frac{3a}{8}$ above the flat face, i.e. above the point of contact. Condition: $\frac{1}{h} > \frac{1}{\rho_1} + \frac{1}{\rho_2}$, i.e. $\frac{8}{3a} > \frac{1}{a} + 0$, which is true. So the equilibrium is **stable** (it would be stable for any $h < a$).
+
+! example | Question St3 — a cylinder standing on a sphere
+A solid cylinder of height $h$ stands with its flat base on the top of a fixed rough sphere of radius $R$. Show that the equilibrium is stable if $h < 2R$.
+**Solution.** $\rho_2 = \infty$ (flat base), $\rho_1 = R$, and the CG of the cylinder is at the middle of its axis, $h_{G} = \frac{h}{2}$ above the point of contact. Stable iff $\frac{1}{h_G} > \frac{1}{R}$, i.e. $\frac{h}{2} < R$: $\boxed{h < 2R}$. (A cone of height $h$ on its base would need $\frac{h}{4} < R$, a hemisphere on its flat face $\frac{3a}{8} < R$.)
 
 ## What it means
 
@@ -92,22 +182,44 @@ Masses of $1$, $2$ and $3$ kg are placed at $(0, 0)$, $(2, 0)$ and $(0, 3)$. Fin
 
 ! example | Example 2 — a disc with a hole
 From a uniform disc of radius $2a$ a disc of radius $a$, touching it internally, is cut out. Find the CG of the remainder.
+^ data/net/maths/fig/mech-cg-hole.svg | the disc of radius $2a$ (centre $O$) with the hole of radius $a$ (centre $C$) touching the rim; the remainder's CG $G$ is $\frac{a}{3}$ from $O$ on the side away from the hole
 **Solution.** Treat the hole as a negative mass. Areas $4\pi a^2$ (centre $O$) and $\pi a^2$ (centre at distance $a$). $\bar{x} = \frac{4\pi a^2 \cdot 0 - \pi a^2 \cdot a}{4\pi a^2 - \pi a^2} = -\frac{a}{3}$: the CG is $\boxed{\frac{a}{3}}$ from $O$, on the side away from the hole.
+Balance form: remainder $3\pi a^2$ at $G'$, hole $\pi a^2$ at $C$ with $OC = a$, so $3\pi a^2 \cdot OG' = \pi a^2 \cdot a$, $OG' = \frac{a}{3}$. The same working with a hole of radius $\frac{a}{2}$ in a disc of radius $a$ gives $\frac{a}{6}$ (an expected-paper question).
 
 ? CG of a solid hemisphere of radius $a$? :: $\frac{3a}{8}$ from the centre.
 ? CG of a solid cone of height $h$? :: $\frac{h}{4}$ from the base ($\frac{3h}{4}$ from the vertex).
 ? CG of a semicircular lamina and of a semicircular arc? :: $\frac{4a}{3\pi}$ and $\frac{2a}{\pi}$ from the centre.
 ? A body with radius of curvature $\rho_2$ on a plane is stable if? :: $h < \rho_2$.
+? CG of a hemispherical shell and of a hollow cone? :: $\frac{a}{2}$ from the centre; $\frac{h}{3}$ from the base ($\frac{2h}{3}$ from the vertex).
+? CG of a circular arc of angle $2\alpha$ and of the sector? :: $\frac{a\sin\alpha}{\alpha}$ and $\frac{2a\sin\alpha}{3\alpha}$ from the centre.
+? Rod of length $l$ with density $\propto x^3$ from one end: CG? :: $\frac{4l}{5}$ from that end ($\frac{n + 1}{n + 2}l$ for density $\propto x^n$).
+? Solid paraboloid of revolution of height $h$: CG? :: $\frac{2h}{3}$ from the vertex.
+? Two solid spheres of one material, radii $6$ and $3$ cm, joined: CG from the larger centre? :: $1$ cm (masses $8 : 1$, centres $9$ cm apart).
+? CG of a uniform triangular lamina and of a triangular wire frame? :: centroid; incentre of the triangle of mid-points.
+? A part is removed from a body: where is the new CG? :: on $G_1G$ produced beyond $G$, with (remaining mass) $\times GG'$ = (removed mass) $\times GG_1$.
+? $n - 1$ equal particles at the corners of a regular $n$-gon of circumradius $r$: CG? :: $\frac{r}{n - 1}$ from the centre, away from the empty corner.
+? A hemisphere stands on its flat face on a sphere of radius $a$: stable? :: Yes: $h = \frac{3a}{8} < a$ (flat face $\rho = \infty$).
 
 ! exam | What the exam asks
 - The table of standard positions (cones, hemispheres, arcs, sectors).
 - CG of an arc or an area by integration (astroid, cardioid, parabola).
 - Stability of a body resting on a plane or on another body.
+- Counted on this topic: $23$ questions, $9$ from past papers (UP TGT 2016, 2021, 2026; UP PGT 2016, 2021; GIC 2021), $10$ in the expected papers, $4$ in the sealed papers. One or two questions in every TGT and PGT paper.
+- **A table value** (about $14$ of $23$): solid hemisphere $\frac{3a}{8}$ (UP TGT 2021), semicircular lamina $\frac{4a}{3\pi}$ (UP TGT 2016, 2021), cone $\frac{h}{4}$ from the base / $\frac{3h}{4}$ from the vertex (UP PGT 2016), hemispherical shell $\frac{a}{2}$, semicircular wire $\frac{2a}{\pi}$, hollow cone $\frac{h}{3}$, arc $\frac{a\sin\alpha}{\alpha}$ and sector, paraboloid $\frac{2h}{3}$, quadrant $\frac{4\sqrt{2}\,a}{3\pi}$. Increasingly as **match the lists** (four bodies against four distances) — one wrong pair spoils the answer.
+- **Composite or remainder bodies** (5): two spheres of radii $6$ and $3$ cm (UP TGT 2011 and UP PGT 2021, both $1$ cm), a disc with a hole, a triangle with $GBC$ removed (UP TGT 2003), $n - 1$ particles on a polygon (UP PGT 2004), a cone and hemisphere balanced on the common base.
+- **Integration** (3): rod with density $\propto x^3$ (GIC 2021), a solid of revolution that is a cone (UP PGT 2021), area under a parabola to $x = h$.
+- **Triangle**: lamina $\to$ centroid (UP TGT 2026), wire frame $\to$ incentre of the mid-point triangle.
+- **Stability**: once, hemisphere with its flat face on a sphere (UP PGT 2021), answered by $\frac{1}{h} > \frac{1}{\rho_1} + \frac{1}{\rho_2}$.
+- **Traps**: from the vertex or from the base; wire or lamina; masses as $r^3$, not $r^2$; the wrong end of the rod; "$\frac{a}{2}$" for a solid hemisphere.
 
 ! recap | One-minute revision
 - $\bar{x} = \frac{\sum mx}{\sum m}$; arc: weight $ds$; area: strip $y\,dx$ with CG at $\frac{y}{2}$; solid: $\pi y^2\,dx$.
 - Hemisphere $\frac{3a}{8}$, cone $\frac{h}{4}$ from the base, semicircle $\frac{4a}{3\pi}$, arc $\frac{2a}{\pi}$.
 - Stable on a plane iff $h < \rho_2$; in general $\frac{1}{h} > \frac{1}{\rho_1} + \frac{1}{\rho_2}$.
+- Shell $\frac{a}{2}$, hollow cone $\frac{h}{3}$ from the base, paraboloid $\frac{2h}{3}$ from the vertex, arc $\frac{a\sin\alpha}{\alpha}$, sector $\frac{2a\sin\alpha}{3\alpha}$, quadrant $\left(\frac{4a}{3\pi}, \frac{4a}{3\pi}\right)$; hollow lies farther out than solid.
+- Parts: masses $\propto r^3$ (solids), areas, lengths; hole $= $ negative mass; (remaining) $\times GG' = $ (removed) $\times GG_1$.
+- Density or strip $\propto x^n$: CG at $\frac{n + 1}{n + 2}$ of the length; triangle lamina centroid, wire incentre of the mid-point triangle; $n - 1$ particles on a regular $n$-gon: $\frac{r}{n - 1}$.
+- Flat face: $\rho = \infty$; on a sphere of radius $R$ stable iff $h < R$.
 
 & UP TGT & PGT Mathematics: Compiled Notes, Examples & Shortcut Tricks, chapter 15 (the full PDF is linked on the subject page)
 & S. L. Loney, The Elements of Statics and Dynamics, Part I (Statics), the chapters on the centre of gravity and on stable and unstable equilibrium

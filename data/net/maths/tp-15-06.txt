@@ -18,6 +18,18 @@
 ! check | Conditions added
 $w$ is the weight per unit length of the chain and $\psi$ the angle of the tangent at $P$ with the horizontal. $y$ is measured from the directrix, a line at the depth $c = \frac{T_0}{w}$ below the lowest point (not from the ground); $x$ is measured from the vertical through the lowest point.
 
+! addon | More relations and properties the papers use
+- **The tension triangle**: $T\cos\psi = T_0$ and $T\sin\psi = W$ ($W = ws$, the weight of the arc $AP$), so $T^2 = T_0^2 + W^2$, i.e. $T^2 - T_0^2 = W^2$ (GIC 2021). Also $T - T_0 = w(y - c)$: the tension grows by the weight of a length equal to the height above the vertex.
+- **Exponential forms**: $y + s = c\,e^{x/c}$, $y - s = c\,e^{-x/c}$ (add and subtract $y = c\cosh\frac{x}{c}$, $s = c\sinh\frac{x}{c}$); $\sec\psi + \tan\psi = e^{x/c}$ (the same relation, since $y = c\sec\psi$, $s = c\tan\psi$); $\tanh\frac{x}{c} = \frac{s}{y} = \sin\psi$, $\frac{c}{y} = \cos\psi$.
+- **Geometry at a point** $P$ (figure): let $M$ be the foot of the ordinate of $P$ on the directrix and $MN$ the perpendicular from $M$ to the tangent at $P$. Then $MN = y\cos\psi = c$ and $PN = y\sin\psi = s$: the tangent cuts off, from $P$, a length equal to the arc $AP$. The normal at $P$ meets the directrix at $Q$ with $PQ = y\sec\psi = c\sec^2\psi = \rho$ (UP PGT 2021); the centre of curvature is on the other side of $P$ at the same distance $\rho$.
+- **Chain hung from two points at the same level**, span $2a$, length $2l$, sag $k$: $l = c\sinh\frac{a}{c}$, $c + k = c\cosh\frac{a}{c}$, $(c + k)^2 = c^2 + l^2$ so $c = \frac{l^2 - k^2}{2k}$ and $k = \sqrt{c^2 + l^2} - c$; tension at a support $T = w(c + k) = w\sqrt{c^2 + l^2}$; the tension at the lowest point $T_0 = wc$ fixes $c$ when it is given as "the weight of $c$ metres of chain".
+- **Tightly stretched chain** (sag small compared with the span): $y \approx c + \frac{x^2}{2c}$, a parabola; with span $2a$ and sag $k$, $c \approx \frac{a^2}{2k}$, $T_0 \approx \frac{wa^2}{2k}$ and the length $2l \approx 2a + \frac{4k^2}{3a}$.
+
+^ data/net/maths/fig/mech-catenary-normal.svg | at $P$ the normal meets the directrix at $Q$ with $PQ = \rho$; $M$ is the foot of the ordinate, and the perpendicular $MN$ from $M$ to the tangent has $MN = c$, $PN = s$
+
+! check | Which relations are wrong
+The board's favourite question is "which relation is **not** true". Keep these straight: $s = c\tan\psi$, not $c\sin\psi$ (GIC 2021); $\sec\psi + \tan\psi = e^{x/c}$, not $e^{y/c}$ (UP PGT 2016); $y^2 = c^2 + s^2$, not $c^2 + x^2$; $y = c\cosh\frac{x}{c}$, not $c\sec x$, $c\sinh\frac{x}{c}$ or $c\tanh\frac{x}{c}$ (UP PGT 2016, 2021). The parabolic form $y \approx c + \frac{x^2}{2c}$ is an approximation for a tight chain only, never an answer to "the Cartesian equation of the catenary".
+
 ! example | Question Ca1 — standard
 A uniform chain of length $2l$ hangs between two points at the same level, and the sag at the middle is $k$. Prove that the parameter is $c = \frac{l^2 - k^2}{2k}$ and find the tension at a point of support.
 **Solution.** At a point of support $s = l$ and $y = c + k$. Using $y^2 = c^2 + s^2$: $(c + k)^2 = c^2 + l^2 \Rightarrow 2ck + k^2 = l^2 \Rightarrow \boxed{c = \frac{l^2 - k^2}{2k}}$. Tension there $T = wy = w(c + k) = \boxed{\frac{w(l^2 + k^2)}{2k}}$.
@@ -26,8 +38,29 @@ A uniform chain of length $2l$ hangs between two points at the same level, and t
 A chain of length $2l$ hangs with its ends at the same level, span $2a$. Show that $l = c\sinh\frac{a}{c}$ and find the tension at the ends in terms of $w$, $c$ and $l$.
 **Solution.** At an end $x = a$, $s = l$ and $s = c\sinh\frac{x}{c} \Rightarrow l = c\sinh\frac{a}{c}$. Tension at the ends $T = wy = wc\cosh\frac{a}{c} = \boxed{w\sqrt{c^2 + l^2}}$ (since $y^2 = c^2 + s^2$).
 
+! example | Question Ca3 — asked in UPPSC GIC 2021
+If $T$ is the tension at any point $P$ of a common catenary, $T_0$ the tension at the lowest point $A$ and $W$ the weight of the arc $AP$, find the relation between $T$, $T_0$ and $W$.
+**Solution.** The arc $AP$ is in equilibrium under three forces: $T_0$ horizontal at $A$, $W$ vertical through its CG, and $T$ along the tangent at $P$ at angle $\psi$ to the horizontal. Resolving: $T\cos\psi = T_0$, $T\sin\psi = W$. Squaring and adding, $\boxed{T^2 = T_0^2 + W^2}$, i.e. $T^2 - T_0^2 = W^2$. In terms of the chain: $T = wy$, $T_0 = wc$, $W = ws$, and the relation is $y^2 = c^2 + s^2$ again. The options $T_0 = T + W$ and $T_0^2 = T^2 + W^2$ make the lowest-point tension the largest, which it never is.
+
+! example | Question Ca4 — asked in UP PGT 2021
+The normal at a point $P$ of a common catenary meets the directrix at $Q$, and $\rho$ is the radius of curvature at $P$. Show that $PQ = \rho$.
+**Solution.** $P$ is at height $y = c\sec\psi$ above the directrix and the normal makes the angle $\psi$ with the vertical (the tangent makes $\psi$ with the horizontal). So $PQ\cos\psi = y$, $PQ = y\sec\psi = c\sec^2\psi$. And $\rho = \frac{ds}{d\psi} = \frac{d}{d\psi}(c\tan\psi) = c\sec^2\psi$. Hence $\boxed{PQ = \rho}$. The options $c\sec\psi$ ($= y$, the ordinate) and $c\tan\psi$ ($= s$) are the lengths of other segments in the figure.
+
+! example | Question Ca5 — the lowest tension given as a length of chain
+A uniform chain hangs from two pegs at the same level, each half of it $15$ m long. The horizontal pull at its lowest point is the weight of $8$ m of the chain. How far below the pegs is the lowest point, what is the pull on a peg, and how far apart are the pegs?
+**Solution.** $T_0 = wc = 8w \Rightarrow c = 8$ m. At a peg $s = 15$ m, so
+$$y = \sqrt{c^2 + s^2} = \sqrt{64 + 225} = 17\ \text{m}.$$
+The lowest point is $y - c = \boxed{9\ \text{m}}$ below the pegs (the sag); the pull on a peg is $T = wy = \boxed{17w}$, the weight of $17$ m of chain. At a peg $x = c\log\frac{y + s}{c} = 8\log\frac{32}{8} = 8\log 4 \approx 11.09$ m, so the pegs are $2x = 16\log 4 \approx \boxed{22.2\ \text{m}}$ apart. Check: $c = \frac{l^2 - k^2}{2k} = \frac{225 - 81}{18} = 8$.
+
+! example | Question Ca6 — tension at the ends in terms of the lowest tension
+A chain hangs so that the tension at either end is twice the tension at the lowest point. Find the inclination of the chain at the ends, the sag and the length in terms of $c$.
+**Solution.** $T = wy$, $T_0 = wc$, so $y = 2c$ at the ends. Then $\sec\psi = \frac{y}{c} = 2$, $\boxed{\psi = 60^\circ}$. Sag $= y - c = \boxed{c}$. Half-length $s = c\tan\psi = c\sqrt{3}$, so the length is $\boxed{2\sqrt{3}\,c}$. (Tension $n$ times $T_0$: $\sec\psi = n$, sag $(n - 1)c$, length $2c\sqrt{n^2 - 1}$.)
+
 ! trick | Shortcut / time-saver
 Tension at any point = weight of a length of chain equal to the height of that point above the directrix ($T = wy$). Horizontal component of tension is the same everywhere ($wc$).
+
+! trick | The 3-4-5 of the catenary
+$c$, $s$, $y$ are the sides of a right triangle ($y^2 = c^2 + s^2$) with $\psi$ opposite $s$: $\cos\psi = \frac{c}{y}$, $\sin\psi = \frac{s}{y}$, $\tan\psi = \frac{s}{c}$. Given any two of $c$, $s$, $y$, $\psi$, $T$, the rest follow without any $\cosh$; $x$ alone needs the log, $x = c\log\frac{y + s}{c}$, and $y + s = ce^{x/c}$, $y - s = \frac{c^2}{y + s}$ turn a given $x$ into $y$ and $s$.
 
 ## What it means
 
@@ -43,20 +76,49 @@ A chain with parameter $c = 10$ m and weight $w$ per metre hangs freely. At a po
 A chain $20$ m long hangs between two points at the same level with a sag of $4$ m. Find the parameter and the span.
 **Solution.** $l = 10$, $k = 4$: $c = \frac{100 - 16}{8} = \boxed{10.5\ \text{m}}$. At an end $y = c + k = 14.5$ and $s = 10$, so $x = c\log\frac{y + s}{c} = 10.5\log\frac{24.5}{10.5} = 10.5\log\frac{7}{3} \approx 8.90$ m. Span $2x \approx \boxed{17.8\ \text{m}}$.
 
+! example | Example 3 — from the horizontal distance to the point
+For a catenary with $c = 4$ m, the point $P$ is at horizontal distance $x = 4\log 2$ m from the lowest point. Find $y$, $s$, $\psi$ and the tension at $P$.
+**Solution.** $e^{x/c} = e^{\log 2} = 2$, so $y + s = ce^{x/c} = 8$ and $y - s = ce^{-x/c} = 2$. Hence $\boxed{y = 5\ \text{m}}$, $\boxed{s = 3\ \text{m}}$ (check: $25 = 16 + 9$). $\tan\psi = \frac{s}{c} = \boxed{\frac{3}{4}}$ and $T = wy = \boxed{5w}$. Directly: $y = 4\cosh(\log 2) = 4 \cdot \frac{2 + \frac{1}{2}}{2} = 5$, $s = 4\sinh(\log 2) = 4 \cdot \frac{2 - \frac{1}{2}}{2} = 3$.
+
+! example | Example 4 — radius of curvature and the normal
+On a catenary with $c = 4$ m the tangent at $P$ makes $60^\circ$ with the horizontal. Find $\rho$ at $P$, the height of $P$ above the directrix, the arc $AP$, the tension and the length of the normal from $P$ to the directrix.
+**Solution.** $\rho = c\sec^2\psi = 4 \cdot 4 = \boxed{16\ \text{m}}$. $y = c\sec\psi = \boxed{8\ \text{m}}$, $s = c\tan\psi = 4\sqrt{3} \approx 6.93$ m, $T = wy = \boxed{8w}$. The normal from $P$ to the directrix is $PQ = \rho = 16$ m (also $y\sec\psi = 8 \cdot 2 = 16$). Check with $\rho = \frac{y^2}{c} = \frac{64}{4} = 16$.
+
+! example | Example 5 — a tight telegraph wire
+A wire is stretched between two posts $100$ m apart at the same level with a sag of $1$ m. Estimate $c$, the tension at the lowest point and the length of the wire.
+**Solution.** $a = 50$, $k = 1$. $c \approx \frac{a^2}{2k} = \frac{2500}{2} = \boxed{1250\ \text{m}}$ (the exact value from $k = c\cosh\frac{a}{c} - c$ is $1250.17$ m). $T_0 = wc \approx \boxed{1250w}$, the weight of $1250$ m of wire, far more than the weight of the wire itself. Length $2l \approx 2a + \frac{4k^2}{3a}$, i.e. $100 + \frac{4}{150} \approx \boxed{100.03\ \text{m}}$ — a tight wire is only a few centimetres longer than its span.
+
 ? Cartesian and intrinsic equations of the catenary? :: $y = c\cosh\frac{x}{c}$ and $s = c\tan\psi$.
 ? Tension at a point at height $y$ above the directrix? :: $T = wy$.
 ? Tension at the lowest point? :: $T_0 = wc$, the horizontal part of the tension everywhere.
 ? Relation between $y$, $s$ and $c$? :: $y^2 = c^2 + s^2$.
+? Relation between $T$, $T_0$ and the weight $W$ of the arc $AP$? :: $T^2 = T_0^2 + W^2$ (from $T\cos\psi = T_0$, $T\sin\psi = W$).
+? $y + s$ in terms of $x$? :: $y + s = ce^{x/c}$; also $\sec\psi + \tan\psi = e^{x/c}$.
+? The normal at $P$ meets the directrix at $Q$: $PQ = $? :: $\rho = c\sec^2\psi$, the radius of curvature at $P$.
+? Perpendicular from the foot of the ordinate to the tangent? :: Its length is $c$; the tangent from $P$ to that foot is $s$.
+? Which of $s = c\sin\psi$, $s = c\tan\psi$, $s = c\sinh\frac{x}{c}$ is wrong? :: $s = c\sin\psi$.
+? Sag of a chain of length $2l$ with parameter $c$? :: $k = \sqrt{c^2 + l^2} - c$.
+? Tight chain, span $2a$, sag $k$: $c$ and $T_0$? :: $c \approx \frac{a^2}{2k}$, $T_0 \approx \frac{wa^2}{2k}$.
 
 ! exam | What the exam asks
 - The equations of the catenary and the relations $y^2 = c^2 + s^2$, $T = wy$.
 - The parameter from the length and the sag; the tension at the supports.
 - The radius of curvature $\rho = c\sec^2\psi$.
+- Counted on this topic: $10$ questions, $6$ from past papers (UP PGT 2016 two, UP PGT 2021 two, GIC 2021 two), $2$ in the expected papers, $2$ in the sealed papers. A PGT favourite (one or two every PGT paper); in TGT it appears as a one-line formula.
+- **The relations themselves** (6 of 10): the Cartesian equation (UP PGT 2016, 2021), "which relation is not true" (UP PGT 2016, GIC 2021), $y^2 = c^2 + s^2$, $T = wy$.
+- **The tension triangle** $T^2 - T_0^2 = W^2$ (GIC 2021, repeated in an expected paper).
+- **A property**: the normal from $P$ to the directrix equals $\rho$ (UP PGT 2021).
+- **A numerical chain**: length and $T_0$ given as a weight of chain, find the sag (sealed paper; Ca5 is the same type).
+- Rarely: the parameter from length and sag (Ca1), the tension at the supports, the tight-wire approximation.
+- **Traps**: $\sin\psi$ for $\tan\psi$; $e^{y/c}$ for $e^{x/c}$; $x^2$ for $s^2$; $y$ measured from the ground instead of the directrix; the sag is $y - c$, not $y$.
 
 ! recap | One-minute revision
 - $y = c\cosh\frac{x}{c}$, $s = c\sinh\frac{x}{c} = c\tan\psi$, $y = c\sec\psi$.
 - $T = wy$, $T\cos\psi = wc$, $T\sin\psi = ws$.
 - Sag $k$, length $2l$: $c = \frac{l^2 - k^2}{2k}$.
+- $T^2 = T_0^2 + W^2$; $y^2 = c^2 + s^2$; $y \pm s = ce^{\pm x/c}$; $\sec\psi + \tan\psi = e^{x/c}$.
+- $\rho = c\sec^2\psi = \frac{y^2}{c}$ = the normal $PQ$ to the directrix; perpendicular from the foot of the ordinate to the tangent $= c$, tangent to that foot $= s$.
+- Sag $k = \sqrt{c^2 + l^2} - c$; tight chain $c \approx \frac{a^2}{2k}$, $y \approx c + \frac{x^2}{2c}$.
 
 & UP TGT & PGT Mathematics: Compiled Notes, Examples & Shortcut Tricks, chapter 15 (the full PDF is linked on the subject page)
 & S. L. Loney, The Elements of Statics and Dynamics, Part I (Statics), the chapter on the common catenary

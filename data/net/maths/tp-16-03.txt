@@ -16,6 +16,18 @@ $P(E_i)$ = prior probabilities, $P(E_i|A)$ = posterior probabilities.
 
 ! check | Conditions added
 Each $P(E_i) > 0$ (so that $P(A|E_i)$ is defined), and Bayes' theorem needs $P(A) > 0$. The $E_i$ must be mutually exclusive **and** exhaustive: every outcome lies in exactly one of them.
+! addon | Reading the question: total probability or Bayes?
+- "A bag is chosen at random and a ball is drawn; find the probability that it is white" — the **forward** question: total probability, $P(W) = \sum P(E_i)P(W|E_i)$.
+- "… the ball drawn **is found to be** white; find the probability that it came from Bag II" — the **reverse** question: Bayes, the wanted branch over the sum of the branches. "Is found to be", "turns out to be", "given that it is" signal Bayes.
+- Standard settings: two or three bags of different composition (chosen with equal probability unless the question says otherwise); machines or suppliers with percentage shares and defective rates; students by hostel or by sex with a trait; a coin picked from fair and biased coins; the man who speaks the truth $3$ times in $4$ and reports a six (BY6, asked again in UPPSC GIC 2026); a test for a rare disease.
+- **Transfer problems**: a ball moved from one bag to another before the draw gives a two-case partition — the moved ball was of the first colour or of the second.
+- With equal priors the factor $P(E_i)$ cancels: compare the likelihoods $P(A|E_i)$ directly. With bags of different sizes the fractions have different denominators; counting balls across the bags is wrong (Example 5).
+
+! check | Traps the questions set
+- The priors must add to $1$: "guesses $\frac{1}{3}$, copies $\frac{1}{6}$" leaves $\frac{1}{2}$ for "knows"; shares $25\%$, $35\%$, $40\%$ add to $100\%$ — check before using them.
+- The denominator of Bayes is the **whole** total probability: every branch ending in $A$, including a branch with probability $0$ (the car in BY5) and the "healthy but positive" branch of a medical test.
+- The answer is the probability of a **cause**, $P(E_i|A)$, not the given $P(A|E_i)$; the posteriors of all the causes add to $1$ — a quick check of the arithmetic.
+- Equal priors do not mean equal bag sizes: with $\frac{1}{2}$ for each bag the answer is a ratio of the two red **fractions**, not of the two red **counts** (the shortcut in BY1 works only because both bags hold $8$ balls).
 
 ! trick | Shortcut / time-saver — Tree method
 Multiply along each branch, add all branches ending in $A$ (= total probability). Bayes = (the branch you want) $\div$ (sum of all branches). Or imagine $1000$ cases and count.
@@ -79,21 +91,62 @@ Use $1000$ cases to solve Question BY1.
 ! example | Example 2 — two urns, total probability
 Urn I has 3 white and 2 black balls, urn II has 2 white and 3 black. A coin decides the urn (head: urn I). Find the probability of drawing a white ball.
 **Solution.** $P(W) = \frac{1}{2} \cdot \frac{3}{5} + \frac{1}{2} \cdot \frac{2}{5} = \boxed{\frac{1}{2}}$.
+## From the question papers
+
+! example | Example 3 — total probability, two bags of different sizes
+Bag I contains $2$ white and $4$ black balls, Bag II contains $5$ white and $3$ black balls. One bag is chosen at random and a ball is drawn from it. Find the probability that the ball is white.
+**Solution.**
+$$\begin{aligned} P(W) &= \tfrac{1}{2} \cdot \tfrac{2}{6} + \tfrac{1}{2} \cdot \tfrac{5}{8} \\ &= \tfrac{1}{6} + \tfrac{5}{16} = \tfrac{8 + 15}{48} = \boxed{\tfrac{23}{48}}. \end{aligned}$$
+
+! example | Example 4 — a ball is transferred
+Bag A has $3$ red and $2$ black balls, Bag B has $2$ red and $3$ black. One ball is moved at random from A to B, and then a ball is drawn from B. Find the probability that it is red.
+**Solution.** Partition by the moved ball. Red moved ($\frac{3}{5}$): B then has $3$ red of $6$. Black moved ($\frac{2}{5}$): B has $2$ red of $6$.
+$$P(R) = \frac{3}{5} \cdot \frac{3}{6} + \frac{2}{5} \cdot \frac{2}{6} = \frac{9 + 4}{30} = \boxed{\frac{13}{30}}.$$
+
+! example | Example 5 — Bayes with bags of different sizes
+Bag I contains $2$ red and $3$ black balls; Bag II contains $4$ red and $5$ black balls. A bag is chosen at random and a ball drawn from it is found to be red. Find the probability that it came from Bag I.
+**Solution.** $P(R|\text{I}) = \frac{2}{5}$, $P(R|\text{II}) = \frac{4}{9}$; the equal priors cancel.
+$$P(\text{I}|R) = \frac{\frac{2}{5}}{\frac{2}{5} + \frac{4}{9}} = \frac{18}{18 + 20} = \boxed{\frac{9}{19}}$$
+Counting balls ($2$ red of the $6$ red) would give $\frac{1}{3}$: wrong, because the bags are of different sizes.
+
+! example | Example 6 — a trait in two groups
+In a class $40\%$ of the students are boys and $60\%$ are girls. $25\%$ of the boys and $10\%$ of the girls wear glasses. A student chosen at random wears glasses. Find the probability that the student is a girl.
+**Solution.**
+$$\begin{aligned} P(G|S) &= \frac{0.6 \times 0.1}{0.4 \times 0.25 + 0.6 \times 0.1} \\ &= \frac{0.06}{0.10 + 0.06} = \frac{6}{16} = \boxed{\frac{3}{8}}. \end{aligned}$$
+By $1000$ cases: $100$ boys and $60$ girls wear glasses, $\frac{60}{160} = \frac{3}{8}$.
+
+! example | Example 7 — which coin was tossed?
+A box contains three coins: one with two heads, one biased with $P(\text{head}) = \frac{3}{4}$, and one fair. A coin is picked at random and tossed; it shows a head. Find the probability that it was the two-headed coin.
+**Solution.** Priors $\frac{1}{3}$ each; $P(H|E_1) = 1$, $P(H|E_2) = \frac{3}{4}$, $P(H|E_3) = \frac{1}{2}$.
+$$P(E_1|H) = \frac{1}{1 + \frac{3}{4} + \frac{1}{2}} = \frac{1}{9/4} = \boxed{\frac{4}{9}}$$
+(By total probability $P(H) = \frac{1}{3} \cdot \frac{9}{4} = \frac{3}{4}$.)
+
+! example | Example 8 — three suppliers (percentages)
+Three suppliers A, B and C provide $50\%$, $30\%$ and $20\%$ of a shop's items, of which $2\%$, $3\%$ and $5\%$ respectively are defective. An item picked at random is defective. Find the probability that it came from C.
+**Solution.**
+$$\begin{aligned} P(D) &= 0.5 \times 0.02 + 0.3 \times 0.03 \\ &\quad + 0.2 \times 0.05 \\ &= 0.010 + 0.009 + 0.010 = 0.029. \end{aligned}$$
+$P(C|D) = \frac{0.010}{0.029} = \boxed{\frac{10}{29}}$; also $P(A|D) = \frac{10}{29}$ and $P(B|D) = \frac{9}{29}$, and the three add to $1$ ✓.
 
 ? Theorem of total probability? :: $P(A) = \sum P(E_i)P(A|E_i)$ for a partition $E_1, \ldots, E_n$.
 ? Bayes' theorem? :: $P(E_i|A) = \frac{P(E_i)P(A|E_i)}{\sum_j P(E_j)P(A|E_j)}$.
 ? Prior and posterior probabilities? :: $P(E_i)$ before the event $A$ is known; $P(E_i|A)$ after.
 ? Bayes by the tree method? :: The wanted branch divided by the sum of the branches ending in $A$.
+? "Is found to be red": which theorem? :: Bayes, the reverse question; "find the probability that it is red" is total probability.
+? With equal priors Bayes reduces to? :: The wanted likelihood over the sum of the likelihoods, $\frac{P(A|E_i)}{\sum_j P(A|E_j)}$.
+? A check on a Bayes answer? :: The posteriors of all the causes add to $1$.
 
 ! exam | What the exam asks
-- Bags and balls; machines and defective items; insurance and accidents.
-- Truth-telling and guessing problems.
+- Bags and balls; machines and defective items; insurance and accidents. Two bags of different sizes, "found to be red — from Bag II?" is the standard PGT form (expected paper), as is "by the theorem of total probability, the probability that the ball is white".
+- Truth-telling and guessing problems. The die and the truth-teller ($\frac{3}{8}$, BY6) was asked word for word in UPPSC GIC 2026.
 - Medical tests (false positives).
+- A ball transferred between bags; a coin picked from fair and biased coins; a trait in two groups. PGT only (PGT Unit 1, "total probability"); about one question in a PGT paper, none so far in the UP TGT papers.
 
 ! recap | One-minute revision
 - Partition $E_1, \ldots, E_n$: $P(A) = \sum P(E_i)P(A|E_i)$.
 - $P(E_i|A) = \frac{P(E_i)P(A|E_i)}{P(A)}$.
 - Tree: multiply along branches, add the branches ending in $A$.
+- Forward ("the probability that it is red") $\to$ total probability; reverse ("found to be red; from which bag?") $\to$ Bayes.
+- Equal priors cancel; the posteriors add to $1$; the denominator takes every branch.
 
 & UP TGT & PGT Mathematics: Compiled Notes, Examples & Shortcut Tricks, chapter 16 (the full PDF is linked on the subject page)
 & R. S. Aggarwal, Senior Secondary School Mathematics for Class 12, the chapter on Bayes' theorem

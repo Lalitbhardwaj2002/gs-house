@@ -16,6 +16,28 @@ $a_t$ changes only the speed; $a_n$ changes only the direction. $a = \sqrt{a_t^2
 ! check | A condition added
 $a_n$ points towards the centre of curvature (the concave side of the path) and $\rho$ is the radius of curvature at the point; $\psi$ is the angle of the tangent with a fixed direction.
 
+! addon | Where the components come from, and the radius of curvature
+- Velocity: $\vec{v} = v\,\hat{t}$ with $v = \dot{s}$, where $\hat{t}$ is the unit tangent; there is no normal velocity.
+- The tangent turns with its angle $\psi$: $\frac{d\hat{t}}{dt} = \dot{\psi}\,\hat{n}$ ($\hat{n}$ the unit normal towards the concave side) and $\dot{\psi} = \frac{d\psi}{ds}\frac{ds}{dt} = \frac{v}{\rho}$, because $\rho = \frac{ds}{d\psi}$. Hence
+$$\vec{a} = \frac{dv}{dt}\,\hat{t} + \frac{v^2}{\rho}\,\hat{n}.$$
+- **From Cartesian motion** $x(t)$, $y(t)$: $v = \sqrt{\dot{x}^2 + \dot{y}^2}$ and
+$$a_t = \frac{\dot{x}\ddot{x} + \dot{y}\ddot{y}}{v}, \qquad a_n = \frac{\lvert \dot{x}\ddot{y} - \dot{y}\ddot{x} \rvert}{v};$$
+in vectors $a_t = \frac{\vec{v}\cdot\vec{a}}{v}$ and $a_n = \frac{\lvert \vec{v}\times\vec{a} \rvert}{v}$. The radius of curvature of the path follows from the motion:
+$$\rho = \frac{v^2}{a_n} = \frac{v^3}{\lvert \dot{x}\ddot{y} - \dot{y}\ddot{x} \rvert}.$$
+- **Circle of radius $r$** with angular velocity $\omega$ and angular acceleration $\alpha = \dot{\omega}$: $v = r\omega$, $a_t = r\alpha$, $a_n = r\omega^2$, $a = r\sqrt{\alpha^2 + \omega^4}$; the acceleration makes with the tangent the angle $\beta$ given by $\tan\beta = \frac{a_n}{a_t} = \frac{\omega^2}{\alpha}$.
+- **Under gravity alone** (a projectile): the only acceleration is $g$ downwards, so where the velocity is inclined at $\psi$ to the horizontal, $a_t = -g\sin\psi$, $a_n = g\cos\psi$ and $\rho = \frac{v^2}{g\cos\psi}$.
+^ data/net/maths/fig/mech-circle-components.svg | on a circle: $a_t = r\alpha$ along the tangent, $a_n = r\omega^2$ towards the centre, resultant $a$ at the angle $\beta$ with the tangent
+
+! trick | Shortcut / time-saver
+- On a circle the numbers are usually a Pythagorean triple: $a_t$ and $a_n = \frac{v^2}{r}$ are at right angles, so $a = \sqrt{a_t^2 + a_n^2}$ ($6, 8 \to 10$; $5, 12 \to 13$; $15, 20 \to 25$). Whether the speed is increasing or decreasing changes the sign of $a_t$, not the size of $a$.
+- Constant speed $\Rightarrow$ the acceleration is wholly normal, $\frac{v^2}{\rho}$; straight line $\Rightarrow$ wholly tangential; uniform circular motion $\Rightarrow$ $\frac{v^2}{r}$ towards the centre and nothing else.
+- $\rho$ from the motion: $\rho = \frac{v^2}{a_n}$. For a projectile this gives at once $\rho = \frac{u^2\cos^2\alpha}{g}$ at the highest point ($v = u\cos\alpha$, $a_n = g$) and $\rho = \frac{u^2}{g\cos\alpha}$ at the point of projection.
+
+! check | The options the board sets against the right one
+- $v\frac{dv}{ds}$ carries the factor $v$ (chain rule: $\frac{dv}{dt} = \frac{dv}{ds}\frac{ds}{dt}$); $\frac{dv}{ds}$ alone is not an acceleration.
+- $\frac{v}{\rho}$ and $v^2\rho$ have the wrong dimensions; only $\frac{v^2}{\rho}$ is an acceleration (velocity squared over a length).
+- The tangential acceleration is not "zero at every point": it vanishes only while the speed is constant. The normal acceleration vanishes only on a straight line ($\rho = \infty$) or where $v = 0$, and it is never directed towards the convex side of the path.
+
 ! example | Question TN1 — standard
 A particle moves on a circle of radius $2$ m with speed $v = 3t$ m/s. Find its acceleration at $t = 2$ s.
 **Solution.** $a_t = \frac{dv}{dt} = 3$; at $t = 2$, $v = 6$, $a_n = \frac{v^2}{r} = \frac{36}{2} = 18$. $a = \sqrt{9 + 324} = \sqrt{333} \approx \boxed{18.2\ \text{m/s}^2}$, making $\tan^{-1} 6$ with the tangent.
@@ -34,18 +56,68 @@ A car goes round a bend of radius $50$ m at $20$ m/s and slows down at $3$ m/s$^
 A particle moves along a curve with constant speed. Show that its acceleration is along the normal.
 **Solution.** $v$ constant $\Rightarrow a_t = \frac{dv}{dt} = 0$, so $\vec{a}$ has only the normal part $\frac{v^2}{\rho}$: it is at right angles to the velocity.
 
+! example | Example 3 — size and direction of the acceleration on a circle
+A particle moves on a circle of radius $5$ m. At an instant its speed is $10$ m/s and is decreasing at the rate of $15$ m/s$^2$. Find the magnitude of its acceleration at that instant and the angle it makes with the tangent.
+**Solution.** $a_n = \frac{v^2}{r} = \frac{100}{5} = 20$ m/s$^2$ towards the centre; $a_t = -15$ m/s$^2$ (along the tangent, against the motion). The two are at right angles, so
+$$a = \sqrt{15^2 + 20^2} = \boxed{25\ \text{m/s}^2},$$
+and $\tan\beta = \frac{a_n}{\lvert a_t \rvert} = \frac{20}{15} = \frac{4}{3}$: the acceleration makes $\boxed{\beta = \tan^{-1}\frac{4}{3} \approx 53°}$ with the tangent line, leaning backwards because the particle is slowing down.
+
+! example | Example 4 — radius of curvature of a projectile's path
+A projectile is thrown with speed $20$ m/s at $60°$ to the horizontal ($g = 10$ m/s$^2$). Find the radius of curvature of its path at the highest point and at the point of projection.
+**Solution.** The only acceleration is $g$ downwards, so $a_n = g\cos\psi$ where $\psi$ is the inclination of the velocity, and $\rho = \frac{v^2}{a_n}$.
+At the highest point $\psi = 0$, $v = u\cos\alpha = 20 \cdot \frac{1}{2} = 10$ m/s, $a_n = g = 10$:
+$$\rho = \frac{v^2}{g} = \frac{100}{10} = \boxed{10\ \text{m}} \quad \left(= \frac{u^2\cos^2\alpha}{g}\right).$$
+At the point of projection $\psi = 60°$, $v = 20$, $a_n = g\cos 60° = 5$:
+$$\rho = \frac{400}{5} = \boxed{80\ \text{m}} \quad \left(= \frac{u^2}{g\cos\alpha}\right).$$
+The path is sharpest at the top, where the whole of $g$ is normal to it.
+
+! example | Example 5 — constant angular acceleration from rest
+A particle starts from rest on a circle of radius $3$ m and moves with constant angular acceleration $4$ rad/s$^2$. After what time, and after turning through what angle, does its acceleration make $45°$ with the tangent? Find the acceleration at that instant.
+**Solution.** $\omega = \alpha t = 4t$; $a_t = r\alpha = 12$ m/s$^2$ (constant) and $a_n = r\omega^2 = 3 \cdot 16t^2 = 48t^2$. The angle with the tangent is $45°$ when $a_n = a_t$: $48t^2 = 12$, $t = \boxed{\frac{1}{2}\ \text{s}}$. The angle turned by then is $\theta = \frac{1}{2}\alpha t^2 = \frac{1}{2} \cdot 4 \cdot \frac{1}{4} = \boxed{\frac{1}{2}\ \text{rad}}$, and $a = \sqrt{12^2 + 12^2} = \boxed{12\sqrt{2} \approx 17\ \text{m/s}^2}$. In general $a_n = a_t$ when $r\alpha^2t^2 = r\alpha$, i.e. $\alpha t^2 = 1$ and $\theta = \frac{1}{2}\alpha t^2 = \frac{1}{2}$ radian, whatever the radius and the angular acceleration.
+
+! example | Example 6 — tangential and normal accelerations always equal
+A particle moves on a circle of radius $a$ so that its tangential and normal accelerations are always equal. Its speed is $v_0$ at $s = 0$, $t = 0$. Find the speed after describing an arc $s$, and after a time $t$.
+**Solution.** $a_t = a_n$ gives $v\frac{dv}{ds} = \frac{v^2}{a}$, i.e. $\frac{dv}{v} = \frac{ds}{a}$, so $\log\frac{v}{v_0} = \frac{s}{a}$ and $\boxed{v = v_0e^{s/a}}$.
+In time: $\frac{dv}{dt} = \frac{v^2}{a}$, i.e. $\frac{dv}{v^2} = \frac{dt}{a}$, so $\frac{1}{v_0} - \frac{1}{v} = \frac{t}{a}$ and
+$$\boxed{v = \frac{av_0}{a - v_0t}} \qquad \left(t < \frac{a}{v_0}\right):$$
+the speed grows without bound as $t$ approaches $\frac{a}{v_0}$.
+
+! example | Example 7 — constant speed on a parabola
+A particle moves with constant speed $v$ along the parabola $y^2 = 4ax$. Find its acceleration at the vertex.
+**Solution.** Constant speed, so the acceleration is wholly normal: $\frac{v^2}{\rho}$. With the parameter $\lambda$, $x = a\lambda^2$, $y = 2a\lambda$ (the formula for $\rho$ holds for any parameter):
+$$\begin{aligned} \rho &= \frac{(x'^2 + y'^2)^{3/2}}{\lvert x'y'' - y'x'' \rvert} \\ &= \frac{(4a^2\lambda^2 + 4a^2)^{3/2}}{\lvert 2a\lambda \cdot 0 - 2a \cdot 2a \rvert} = 2a(1 + \lambda^2)^{3/2}, \end{aligned}$$
+so and at the vertex ($\lambda = 0$) $\rho = 2a$, the semi-latus rectum. The acceleration there is $\boxed{\frac{v^2}{2a}}$, along the axis towards the focus.
+
+! example | Example 8 — components from the Cartesian equations of motion
+The coordinates of a moving point at time $t$ are $x = t^2$, $y = \frac{t^3}{3}$. Find the tangential and normal components of its acceleration and the radius of curvature of its path at $t = 1$.
+**Solution.** $\dot{x} = 2t$, $\dot{y} = t^2$, $\ddot{x} = 2$, $\ddot{y} = 2t$; at $t = 1$: $\dot{x} = 2$, $\dot{y} = 1$, $\ddot{x} = 2$, $\ddot{y} = 2$, $v = \sqrt{5}$.
+$$a_t = \frac{\dot{x}\ddot{x} + \dot{y}\ddot{y}}{v} = \frac{4 + 2}{\sqrt{5}} = \boxed{\frac{6}{\sqrt{5}}},$$
+$$a_n = \frac{\lvert \dot{x}\ddot{y} - \dot{y}\ddot{x} \rvert}{v} = \frac{\lvert 4 - 2 \rvert}{\sqrt{5}} = \boxed{\frac{2}{\sqrt{5}}}.$$
+Check: $a_t^2 + a_n^2 = \frac{36 + 4}{5} = 8 = \ddot{x}^2 + \ddot{y}^2$. Radius of curvature $\rho = \frac{v^2}{a_n} = \frac{5}{2/\sqrt{5}} = \boxed{\frac{5\sqrt{5}}{2}}$.
+
 ? Tangential acceleration? :: $\frac{dv}{dt} = v\frac{dv}{ds}$.
 ? Normal acceleration? :: $\frac{v^2}{\rho}$, towards the centre of curvature.
 ? Normal acceleration in uniform circular motion? :: $\frac{v^2}{r} = r\omega^2$.
 ? Normal acceleration on a straight line? :: $0$ ($\rho = \infty$).
+? Radius of curvature from the motion? :: $\rho = \frac{v^2}{a_n} = \frac{v^3}{\lvert \dot{x}\ddot{y} - \dot{y}\ddot{x} \rvert}$.
+? Circle with angular velocity $\omega$ and angular acceleration $\alpha$? :: $a_t = r\alpha$, $a_n = r\omega^2$, $a = r\sqrt{\alpha^2 + \omega^4}$, $\tan\beta = \frac{\omega^2}{\alpha}$ with the tangent.
+? Radius of curvature of a projectile's path at the highest point? :: $\frac{u^2\cos^2\alpha}{g}$ (and $\frac{u^2}{g\cos\alpha}$ at the start; in general $\frac{v^2}{g\cos\psi}$).
+? From rest with constant angular acceleration, when is the acceleration at $45°$ to the tangent? :: When $\alpha t^2 = 1$, after turning through $\frac{1}{2}$ radian.
+? Tangential and normal accelerations always equal on a circle of radius $a$? :: $v = v_0e^{s/a}$, $v = \frac{av_0}{a - v_0t}$.
+? Which is not an acceleration: $\frac{v}{\rho}$, $\frac{v^2}{\rho}$, $v\frac{dv}{ds}$? :: $\frac{v}{\rho}$ (wrong dimensions); $\frac{dv}{ds}$ is not one either.
 
 ! exam | What the exam asks
 - The size and direction of the acceleration on a circle with changing speed.
 - $a_n = \frac{v^2}{\rho}$ with the radius of curvature of a given curve.
+- **The measured pattern. Recall of a component** (two of the three questions on this topic, TGT and PGT): the normal component $\frac{v^2}{\rho}$ against $\frac{v}{\rho}$, $v^2\rho$ and $\frac{dv}{dt}$; the tangential component $v\frac{dv}{ds}$ against $\frac{dv}{ds}$ and "zero at every point".
+- **The size of the acceleration on a circle with changing speed** (TGT): $\sqrt{a_t^2 + a_n^2}$ with $a_n = \frac{v^2}{r}$ and a Pythagorean triple.
+- Expect also the textbook companions: $a_n = \frac{v^2}{\rho}$ with the radius of curvature of a given curve (the projectile at its highest point, the parabola at its vertex), $a_t = r\alpha$ and $a_n = r\omega^2$ on a circle, and the direction of the acceleration ($\tan\beta = \frac{a_n}{a_t}$).
 
 ! recap | One-minute revision
 - $a_t = \frac{dv}{dt}$, $a_n = \frac{v^2}{\rho}$; $a = \sqrt{a_t^2 + a_n^2}$.
 - Circle: $a_n = \frac{v^2}{r} = r\omega^2$.
+- $\rho = \frac{v^2}{a_n} = \frac{v^3}{\lvert \dot{x}\ddot{y} - \dot{y}\ddot{x} \rvert}$; projectile: $\rho = \frac{v^2}{g\cos\psi}$, $\frac{u^2\cos^2\alpha}{g}$ at the top.
+- Circle with angular acceleration: $a_t = r\alpha$, $a_n = r\omega^2$, $\tan\beta = \frac{\omega^2}{\alpha}$; constant speed $\Rightarrow$ only $\frac{v^2}{\rho}$.
 
 & UP TGT & PGT Mathematics: Compiled Notes, Examples & Shortcut Tricks, chapter 15 (the full PDF is linked on the subject page)
 & S. L. Loney, An Elementary Treatise on the Dynamics of a Particle and of Rigid Bodies, the chapter on motion in two dimensions (tangential and normal components)

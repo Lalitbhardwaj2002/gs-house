@@ -10,6 +10,8 @@
 - **Coulomb's laws**: (i) opposes the tendency of motion; (ii) $F_L \propto$ normal reaction $N$; (iii) independent of the area of contact; (iv) $F_k < F_L$.
 - **Coefficient of friction** $\mu = \frac{F_L}{N}$ (no unit). **Angle of friction** $\lambda$: angle between the resultant reaction and the normal, $\tan\lambda = \mu$.
 - On an inclined plane: $N = W\cos\theta$, $F_L = \mu W\cos\theta$. **Angle of repose** (steepest angle at which a body rests) = angle of friction.
+- **Total reaction** $S = \sqrt{N^2 + F^2}$; at the limit $S = N\sec\lambda$, leaning $\lambda$ from the normal. **Cone of friction**: the total reaction can only lie within the cone of semi-vertical angle $\lambda$ about the normal, so a body rests exactly when the resultant of the other forces on it lies within this cone.
+- **Does it slide?** On a plane at $\alpha$ the body rests by itself when $\tan\alpha \leq \mu$ ($\alpha \leq \lambda$); the friction then acting is $W\sin\alpha$, which is less than $\mu W\cos\alpha$ unless $\alpha = \lambda$.
 ^ data/net/maths/fig/mech-incline.svg | about to slide down: $W\sin\theta = \mu W\cos\theta \Rightarrow \tan\theta = \mu$
 
 ! check | Conditions added
@@ -23,6 +25,14 @@ A body of mass $10$ kg rests on a rough horizontal table, $\mu = 0.3$. Find the 
 A body is just on the point of sliding down a rough plane inclined at $30°$. Find $\mu$ and the angle of friction.
 **Solution.** Along the plane: $W\sin 30° = \mu W\cos 30° \Rightarrow \mu = \tan 30° = \boxed{\frac{1}{\sqrt{3}}}$; angle of friction = angle of repose = $\boxed{30°}$.
 
+! example | Example 3 — friction is not always $\mu N$
+A body of mass $5$ kg rests on a rough horizontal floor, $\mu = 0.4$, and is pushed horizontally with $15$ N. Does it move, and what friction acts? ($g = 9.8$)
+**Solution.** $N = 49$ N, limiting friction $\mu N = 19.6$ N. The push, $15$ N, is less than $19.6$ N, so the body stays at rest and the friction is just what is needed to balance the push: $\boxed{F = 15\ \text{N}}$, not $19.6$ N.
+
+! example | Example 4 — does it slide? the friction on a slope
+A body of weight $40$ N lies on a rough plane inclined at $30°$, $\mu = 0.75$. Show that it rests, and find the friction acting.
+**Solution.** It slides only if $\tan\alpha > \mu$: here $\tan 30° \approx 0.577 < 0.75$, so it rests ($\lambda = \tan^{-1} 0.75 \approx 36.9° > 30°$). Along the plane the friction balances the component of the weight: $\boxed{F = 40\sin 30° = 20\ \text{N}}$, up the plane. The limiting value, $\mu N = 0.75 \times 40\cos 30° = 15\sqrt{3} \approx 26$ N, is not reached.
+
 ! example | Question Fr3 — standard (ladder)
 A uniform ladder rests against a smooth vertical wall with its foot on rough ground ($\mu$). Show that it is on the point of slipping when $\tan\theta = \frac{1}{2\mu}$, $\theta$ being the inclination of the ladder to the ground.
 **Solution.**
@@ -32,6 +42,28 @@ $$\begin{aligned} R \cdot 2l\sin\theta &= W \cdot l\cos\theta \\ \Rightarrow \mu
 
 ! check | A condition added
 The ladder rests whenever $\tan\theta \geq \frac{1}{2\mu}$, that is when it is at least as steep as the slipping position; flatter than that, it slips.
+
+! addon | Ladder variations
+- **Both surfaces rough** (ground $\mu$, wall $\mu'$), both frictions limiting at the slipping position:
+$$\tan\theta = \frac{1 - \mu\mu'}{2\mu}$$
+($\mu' = 0$ gives $\frac{1}{2\mu}$ back; a rough wall lets the ladder stand flatter).
+- **A load or a man** on the ladder: the normal reaction at the foot is the total weight, the friction there is at most $\mu \times$ total weight, and it equals the wall's push $R$; moments about the foot then give how far up the man can go (Example 6).
+- **Which friction is limiting?** With two rough contacts and the ladder *about* to slip, both are; with the ladder merely *at rest* only the inequalities $F \leq \mu N$ hold and the problem has a range of answers.
+
+! example | Example 5 — ladder with both the wall and the ground rough
+A uniform ladder rests against a rough vertical wall ($\mu'$) with its foot on rough ground ($\mu$). Show that it is about to slip when $\tan\theta = \frac{1 - \mu\mu'}{2\mu}$, and find $\theta$ when $\mu = \mu' = \frac{1}{2}$.
+**Solution.** At the foot: $N$ up and $\mu N$ towards the wall; at the top: $R$ from the wall and $\mu' R$ up the wall (both frictions limiting). Vertically $N + \mu' R = W$; horizontally $\mu N = R$; so $N = \frac{W}{1 + \mu\mu'}$ and $R = \frac{\mu W}{1 + \mu\mu'}$. Moments about the foot (length $2l$):
+$$R \cdot 2l\sin\theta + \mu' R \cdot 2l\cos\theta = Wl\cos\theta$$
+$$\Rightarrow 2\mu(\tan\theta + \mu') = 1 + \mu\mu'$$
+$$\Rightarrow \boxed{\tan\theta = \frac{1 - \mu\mu'}{2\mu}}$$
+With $\mu = \mu' = \frac{1}{2}$: $\tan\theta = \frac{1 - \frac{1}{4}}{1} = \frac{3}{4}$, $\boxed{\theta = \tan^{-1}\frac{3}{4} \approx 37°}$ (a smooth wall would need $\tan\theta = 1$, $45°$).
+
+! example | Example 6 — how far can a man climb?
+A uniform ladder $5$ m long and weighing $60$ N rests against a smooth wall with its foot $3$ m from the wall on rough ground, $\mu = \frac{1}{2}$. How far up the ladder can a man of weight $120$ N climb before it slips?
+**Solution.** The top is $4$ m up the wall ($3$-$4$-$5$). At the limit $N = 60 + 120 = 180$ N and the friction at the foot is $\mu N = 90$ N $= R$, the wall's push. Moments about the foot, with the man $x$ m up the ladder (horizontal distance $\frac{3x}{5}$ from the foot; the ladder's weight at $1.5$ m):
+$$90 \times 4 = 60 \times 1.5 + 120 \times \tfrac{3x}{5}$$
+$$\Rightarrow 360 = 90 + 72x \Rightarrow \boxed{x = 3.75\ \text{m}}$$
+(three quarters of the way up). A heavier man or a smaller $\mu$ brings the slipping point lower.
 
 ## What it means
 
@@ -49,20 +81,67 @@ with $\lambda = 30°$. It is least when $\phi = \lambda$: $\boxed{P = 50\ \text{
 Find the least force parallel to a rough plane of inclination $30°$, $\mu = \frac{1}{\sqrt{3}}$, that will drag a body of weight $10$ N up it.
 **Solution.** Up the plane the force must overcome $W\sin\theta$ and the limiting friction $\mu W\cos\theta$, which now acts down the plane: $P = W(\sin\theta + \mu\cos\theta) = 10\left(\frac{1}{2} + \frac{1}{2}\right) = \boxed{10\ \text{N}}$.
 
+! addon | Forces on a rough inclined plane (the standard set)
+Plane at $\alpha$, angle of friction $\lambda$ ($\mu = \tan\lambda$), weight $W$, force $P$ at the angle $\theta$ to the plane, measured away from the plane.
+^ data/net/maths/fig/mech-incline-pull.svg | a body pulled up a rough plane at $\alpha$ by $P$ at $\theta$ to the plane: the friction $\mu N$ acts down the plane
+- **About to move up** (friction $\mu N$ down the plane): $P\cos\theta = W\sin\alpha + \mu(W\cos\alpha - P\sin\theta)$; with $\mu = \tan\lambda$ and multiplying by $\cos\lambda$,
+$$P = \frac{W\sin(\alpha + \lambda)}{\cos(\theta - \lambda)}.$$
+Least when $\theta = \lambda$: $P_{\min} = W\sin(\alpha + \lambda)$ (GIC $2026$). Along the plane ($\theta = 0$): $P = \frac{W\sin(\alpha + \lambda)}{\cos\lambda} = W(\sin\alpha + \mu\cos\alpha)$. Horizontal ($\theta = -\alpha$): $P = W\tan(\alpha + \lambda)$; no horizontal force can push the body up when $\alpha + \lambda \geq 90°$.
+- **About to slide down**, the force just holding it ($\alpha > \lambda$; friction up the plane):
+$$P = \frac{W\sin(\alpha - \lambda)}{\cos(\theta + \lambda)},$$
+least $W\sin(\alpha - \lambda)$ at $\theta = -\lambda$ (tilted into the plane); along the plane $W(\sin\alpha - \mu\cos\alpha)$; horizontal $W\tan(\alpha - \lambda)$. If $\alpha \leq \lambda$ no force is needed.
+- **Between the two values** the body rests with friction below its limit. On a horizontal plane ($\alpha = 0$) the first formula is Example 1: least pull $W\sin\lambda$ at $\theta = \lambda$. On a smooth plane ($\lambda = 0$) it is page 15.2: $\frac{W\sin\alpha}{\cos\theta}$.
+
+! trick | Shortcut / time-saver — $\mu$ into $\lambda$
+Replace $\mu$ by $\tan\lambda$ and multiply the equation through by $\cos\lambda$: every rough-plane formula turns into a sine or tangent of $\alpha \pm \lambda$. Moving up: $+\lambda$; held from sliding down: $-\lambda$; least force: drop the cosine in the denominator; horizontal force: a tangent. The least force is always applied at the angle of friction to the surface.
+
+! example | Question Fr4 — asked in GIC 2026
+If $\alpha$ is the inclination of a rough plane, $\lambda$ the angle of friction and $w$ the weight of a body, the least force required to pull the body up the plane is (A) $w\sin(\alpha - \lambda)$ (B) $w\sin\lambda$ (C) $w\sin\alpha$ (D) $w\sin(\alpha + \lambda)$.
+**Solution.** A pull $P$ at $\theta$ to the plane with the body about to move up: along and normal to the plane, $P\cos\theta = w\sin\alpha + \mu N$ and $N = w\cos\alpha - P\sin\theta$. With $\mu = \tan\lambda$, multiplying by $\cos\lambda$:
+$$P\cos(\theta - \lambda) = w\sin(\alpha + \lambda)$$
+$P$ is least when $\cos(\theta - \lambda) = 1$, i.e. $\theta = \lambda$: $\boxed{P_{\min} = w\sin(\alpha + \lambda)}$, option (D). ($w\sin\lambda$ is the horizontal-plane answer, $w\sin\alpha$ the smooth-plane one, $w\sin(\alpha - \lambda)$ the least force that *holds* the body.)
+
+! example | Example 7 — the same body, three ways of pulling it up
+For the body of Example 2 ($W = 10$ N, plane at $30°$, $\mu = \frac{1}{\sqrt{3}}$, so $\lambda = 30°$) find the least force that drags it up, and the horizontal force that does it.
+**Solution.** Least force: $W\sin(\alpha + \lambda) = 10\sin 60°$, i.e. $\boxed{5\sqrt{3} \approx 8.66\ \text{N}}$, applied at $\lambda = 30°$ above the plane. Horizontal force: $W\tan(\alpha + \lambda) = 10\tan 60°$, i.e. $\boxed{10\sqrt{3} \approx 17.3\ \text{N}}$. Along the plane (Example 2): $\frac{10\sin 60°}{\cos 30°} = 10$ N, between the two. Since $\alpha = \lambda$ the body is at its angle of repose: no force is needed to hold it.
+
+! example | Example 8 — holding a body on a steep rough plane
+A body of weight $20$ N is on a rough plane inclined at $60°$, $\mu = \frac{1}{\sqrt{3}}$ ($\lambda = 30°$). Find the force along the plane that just prevents it sliding down, the force along the plane that just drags it up, and the least force that drags it up.
+**Solution.** Just holding ($\alpha > \lambda$, friction up the plane):
+$$\begin{aligned} P &= W(\sin\alpha - \mu\cos\alpha) \\ &= 20\left(\tfrac{\sqrt{3}}{2} - \tfrac{1}{2\sqrt{3}}\right) = \boxed{\tfrac{20}{\sqrt{3}} \approx 11.5\ \text{N}} \end{aligned}$$
+by the formula, $\frac{20\sin 30°}{\cos 30°}$, the same. Dragging up along the plane: $P = W(\sin\alpha + \mu\cos\alpha)$, which is $\boxed{\frac{40}{\sqrt{3}} \approx 23.1\ \text{N}}$. Least force up: $W\sin(\alpha + \lambda) = 20\sin 90° = \boxed{20\ \text{N}}$, at $30°$ to the plane. Here $\alpha + \lambda = 90°$: a horizontal push, $W\tan 90°$, can never move the body up, it only presses it into the plane. Any force along the plane between $11.5$ N and $23.1$ N keeps the body at rest.
+
+! check | The traps in friction questions
+- $\mu N$ is the **greatest** friction, not the friction: a push below $\mu N$ is balanced by an equal friction, and a body on a slope gentler than $\lambda$ feels $W\sin\alpha$ only.
+- Up the plane the friction acts **down** the plane and $P$ carries $\sin(\alpha + \lambda)$; holding a body from sliding, friction acts **up** and $P$ carries $\sin(\alpha - \lambda)$. Mixing the signs gives the wrong option.
+- "Least force" means the direction is free: the answer has no cosine in it ($W\sin\lambda$, $W\sin(\alpha + \lambda)$). "Force along the plane" or "horizontal force" keeps the $\cos\lambda$ or turns into a tangent.
+- The ladder's $\tan\theta = \frac{1}{2\mu}$ has $\theta$ with the **ground**; with the vertical it is $\tan\theta' = 2\mu$. A rough wall gives $\frac{1 - \mu\mu'}{2\mu}$, smaller: the ladder can stand flatter.
+- Mass or weight: $N = mg$ needs $g$; a weight given in newton is used as it is.
+
 ? Coefficient of friction? :: $\mu = \frac{F_L}{N}$, a pure number.
 ? The angle of friction $\lambda$ and $\mu$? :: $\tan\lambda = \mu$.
 ? Angle of repose? :: The steepest slope on which a body rests; it equals the angle of friction.
 ? Least force to move a weight $W$ on a rough horizontal plane? :: $W\sin\lambda$, applied at the angle $\lambda$ above the horizontal.
+? Least force to drag $W$ up a rough plane at $\alpha$? :: $W\sin(\alpha + \lambda)$, at the angle $\lambda$ to the plane.
+? Force along the plane to drag $W$ up, and to just hold it? :: $W(\sin\alpha + \mu\cos\alpha)$ up; $W(\sin\alpha - \mu\cos\alpha)$ to hold (when $\alpha > \lambda$).
+? Horizontal force that pushes $W$ up a rough plane? :: $W\tan(\alpha + \lambda)$; impossible when $\alpha + \lambda \geq 90°$.
+? Ladder with the wall and the ground both rough: slips when? :: $\tan\theta = \frac{1 - \mu\mu'}{2\mu}$ ($\theta$ with the ground).
+? A body on a plane at $\alpha < \lambda$: the friction acting? :: $W\sin\alpha$, less than $\mu W\cos\alpha$.
+? Total reaction at the limit, and the cone of friction? :: $N\sec\lambda$ at $\lambda$ to the normal; the reaction lies within the cone of semi-vertical angle $\lambda$.
+? A push smaller than $\mu N$ on a body at rest: the friction? :: Equal to the push.
 
 ! exam | What the exam asks
-- Limiting friction on a level or inclined plane; $\mu$ from the angle of repose.
-- The ladder against a wall; the least force to move a body.
-- Coulomb's laws as statements.
+- Only one question on friction in the solved papers (GIC $2026$: the least force to pull a body up a rough plane, $w\sin(\alpha + \lambda)$), none in the expected or sealed papers. Friction enters the syllabus through "general conditions of equilibrium" (TGT) and "equilibrium under coplanar forces" (PGT), as a reaction with a limit.
+- What a setter takes from the standard list: $F \leq \mu N$ and the limiting case; $\tan\lambda = \mu$ and the angle of repose; the least force on a horizontal plane ($W\sin\lambda$) and up an incline ($W\sin(\alpha + \lambda)$); forces along the plane, $W(\sin\alpha \pm \mu\cos\alpha)$; the ladder ($\tan\theta = \frac{1}{2\mu}$, and $\frac{1 - \mu\mu'}{2\mu}$ with a rough wall); Coulomb's laws as statements; the cone of friction.
+- The form: a formula to recognise with $\alpha \pm \lambda$ in it, or a two-line calculation with $\mu = \frac{1}{\sqrt{3}}$ and a $30°$ or $60°$ plane.
 
 ! recap | One-minute revision
 - $F \leq \mu N$; $F = \mu N$ at the point of moving.
 - $\tan\lambda = \mu$; angle of repose $= \lambda$.
 - Ladder (smooth wall, rough ground): slips when $\tan\theta = \frac{1}{2\mu}$.
+- Rough incline, force at $\theta$ to the plane: up, $P = \frac{W\sin(\alpha + \lambda)}{\cos(\theta - \lambda)}$, least $W\sin(\alpha + \lambda)$; holding, $P = \frac{W\sin(\alpha - \lambda)}{\cos(\theta + \lambda)}$; along the plane $W(\sin\alpha \pm \mu\cos\alpha)$; horizontal $W\tan(\alpha \pm \lambda)$.
+- Friction is what is needed, up to $\mu N$; a body rests on a slope by itself when $\tan\alpha \leq \mu$.
+- Ladder, both rough: $\tan\theta = \frac{1 - \mu\mu'}{2\mu}$; a man climbing: $N$ = total weight, $R = \mu N$, moments about the foot.
 
 & UP TGT & PGT Mathematics: Compiled Notes, Examples & Shortcut Tricks, chapter 15 (the full PDF is linked on the subject page)
 & S. L. Loney, The Elements of Statics and Dynamics, Part I (Statics), the chapter on friction

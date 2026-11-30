@@ -8,6 +8,8 @@
 ! note | Three forces in equilibrium
 - Three forces in equilibrium are coplanar and concurrent (or all parallel), and $\vec{F}_1 + \vec{F}_2 + \vec{F}_3 = \vec{0}$.
 - **Triangle of forces**: if three forces acting at a point can be represented in magnitude and direction by the sides of a triangle taken in order, they are in equilibrium (e.g. $3, 4, 5$ N). **Polygon of forces**: same for more than three forces.
+- **Why concurrent or parallel** (asked as a statement, UP PGT $2016$, UP TGT $2021$): if two of the three forces meet at a point, the moments about that point of those two vanish, so the moment of the third vanishes too and it passes through the same point; if two are parallel, the third must be parallel to balance them. "They must meet in a point" alone is wrong: the option is "either meet in a point or are parallel".
+- **Sides of a polygon added in order** give the closing side: for a hexagon $\vec{AB} + \vec{BC} + \vec{CD} + \vec{DE} + \vec{EF} = \vec{AF}$ (not $\vec{FA}$); add $\vec{FA}$ and the sum is $\vec{0}$, the polygon of forces. In vector form the triangle of forces reads $\vec{P} + \vec{Q} + \vec{R} = \vec{0}$ (UP PGT $2026$).
 ^ data/net/maths/fig/mech-lami.svg | $\alpha$ is the angle between $F_2$ and $F_3$, $\beta$ between $F_3$ and $F_1$, $\gamma$ between $F_1$ and $F_2$
 **Lami's theorem.** If three forces acting at a point are in equilibrium, each is proportional to the sine of the angle between the other two:
 $$\frac{F_1}{\sin\alpha} = \frac{F_2}{\sin\beta} = \frac{F_3}{\sin\gamma}$$
@@ -46,6 +48,46 @@ For a weight $W$ hung by two strings making angles $\alpha$, $\beta$ with the *v
 ! check | Conditions added
 Lami's theorem is for exactly three forces, acting at one point and in equilibrium; each angle is measured between two forces drawn away from that point. In the shortcut $T_1$ is the tension of the string at the angle $\alpha$ to the vertical and $T_2$ that of the string at $\beta$, with $0 < \alpha + \beta < 180°$.
 
+! addon | The standard three-force settings at a particle
+- **Angles at a knot.** Strings at $\alpha$ and $\beta$ to the vertical on opposite sides make $\alpha + \beta$ with each other; the string at $\alpha$ makes $180° - \alpha$ with the weight. Strings at $\alpha$, $\beta$ to the *horizontal* make $90° + \alpha$, $90° + \beta$ with the weight and $180° - \alpha - \beta$ with each other (Question L1).
+- **Given one tension, find the weight**: write the Lami ratio once,
+$$\frac{T_1}{\sin(180° - \beta)} = \frac{T_2}{\sin(180° - \alpha)} = \frac{W}{\sin(\alpha + \beta)}$$
+and read off the rest from the known one (Example 7).
+- **A weight pulled aside by a horizontal force** $P$, string at $\theta$ to the vertical: $T\cos\theta = W$, $T\sin\theta = P$, so
+$$P = W\tan\theta,\quad T = W\sec\theta.$$
+- **A particle on a smooth plane** of inclination $\alpha$ (reaction $R$ normal to the plane): held by a force along the plane, $P = W\sin\alpha$, $R = W\cos\alpha$; by a horizontal force, $P = W\tan\alpha$, $R = W\sec\alpha$; by a string at $\theta$ to the plane, resolving along the plane removes $R$:
+$$T = \frac{W\sin\alpha}{\cos\theta},\quad R = W\cos\alpha - T\sin\theta.$$
+- **Smooth contacts** push along the common normal; for a sphere the normal passes through its centre, so every reaction on a smooth sphere, and a string holding it, points at the centre.
+
+! example | Example 4 — the ratio of three forces from their angles
+Three forces $P$, $Q$, $R$ at a point are in equilibrium; the angle between $P$ and $Q$ is $135°$ and between $Q$ and $R$ is $135°$. Find $P : Q : R$.
+**Solution.** The angle between $R$ and $P$ is $360° - 135° - 135° = 90°$. Lami, each force over the sine of the angle between the other two:
+$$\frac{P}{\sin 135°} = \frac{Q}{\sin 90°} = \frac{R}{\sin 135°}$$
+$$\boxed{P : Q : R = 1 : \sqrt{2} : 1}$$
+(UP TGT $2011$: angles $150°$ between $P, Q$ and $120°$ between $Q, R$, so $90°$ between $R, P$, giving $P : Q : R = \frac{\sqrt{3}}{2} : 1 : \frac{1}{2} = \sqrt{3} : 2 : 1$.)
+
+! example | Example 5 — a weight pulled aside by a horizontal force
+A particle of weight $24$ N hangs by a string and is held with the string at $30°$ to the vertical by a horizontal force $P$. Find $P$ and the tension.
+**Solution.** Vertically $T\cos 30° = 24$, horizontally $T\sin 30° = P$. So $T = 24\sec 30° = \boxed{16\sqrt{3}\ \text{N}}$ and $P = 24\tan 30° = \boxed{8\sqrt{3}\ \text{N}}$. (Lami: $P$ is opposite the $150°$ angle between $T$ and $W$, and $W$ opposite the $120°$ angle between $P$ and $T$, so $\frac{P}{\sin 150°} = \frac{24}{\sin 120°}$, the same.)
+
+! example | Example 6 — a particle on a smooth inclined plane
+A particle of weight $12$ N rests on a smooth plane inclined at $30°$, held by a string pulling up the slope at $30°$ to the plane. Find the tension and the reaction of the plane.
+**Solution.** Resolve along the plane, where $R$ has no part: $T\cos 30° = 12\sin 30° = 6$, so $T = \frac{6}{\sqrt{3}/2} = \boxed{4\sqrt{3}\ \text{N}}$. Normal to the plane: $R + T\sin 30° = 12\cos 30°$, so $R = 6\sqrt{3} - 2\sqrt{3} = \boxed{4\sqrt{3}\ \text{N}}$ (positive: the particle stays on the plane). With a force **parallel** to the plane instead, $T = W\sin\alpha = 6$ N and $R = W\cos\alpha = 6\sqrt{3}$ N; with a **horizontal** force, $P = W\tan\alpha = 4\sqrt{3}$ N and $R = W\sec\alpha = 8\sqrt{3}$ N.
+
+! example | Example 7 — one tension given, find the weight
+A weight hangs by two strings inclined at $45°$ and $60°$ to the vertical. The tension in the string at $45°$ is $6\sqrt{2}$ N. Find the weight and the other tension.
+**Solution.** Angles at the knot: between the strings, $45° + 60° = 105°$; between the $45°$ string and $W$, $180° - 45° = 135°$; between the $60°$ string and $W$, $120°$. Lami ($T_1$ is opposite the $120°$ angle):
+$$\frac{T_1}{\sin 120°} = \frac{T_2}{\sin 135°} = \frac{W}{\sin 105°}$$
+The common value is $k = \frac{6\sqrt{2}}{\sqrt{3}/2} = 4\sqrt{6}$. So $T_2 = 4\sqrt{6} \cdot \frac{1}{\sqrt{2}} = \boxed{4\sqrt{3}\ \text{N}}$ and, with $\sin 105° = \frac{\sqrt{6} + \sqrt{2}}{4}$,
+$$W = \sqrt{6}(\sqrt{6} + \sqrt{2}) = \boxed{6 + 2\sqrt{3} \approx 9.46\ \text{N}}$$
+Check vertically: $6\sqrt{2}\cos 45° + 4\sqrt{3}\cos 60° = 6 + 2\sqrt{3}$ ✓; horizontally $6\sqrt{2}\sin 45° = 4\sqrt{3}\sin 60° = 6$ ✓.
+
+! check | Traps at the knot
+- Lami pairs each force with the sine of the angle between the **other two**: $\frac{P}{\sin\alpha}$ with $\alpha$ opposite $P$. The option $\frac{P}{\sin\gamma} = \frac{Q}{\sin\alpha} = \cdots$ (shifted) and the one with cosines are the traps.
+- "At $30°$ to the vertical" and "at $30°$ to the horizontal" are different knots: the first string makes $150°$ with the weight, the second $120°$.
+- When the strings are perpendicular, $\sin(\alpha + \beta) = 1$ and each tension is $W \times$ the cosine of its own angle with the vertical (Question L3, Example 2): the tension in the string at $30°$ to the vertical is $W\cos 30°$, not $W\sin 30°$.
+- On a smooth incline the reaction must come out positive; if $R = W\cos\alpha - T\sin\theta < 0$ the particle leaves the plane and the data are inconsistent.
+
 ## What it means
 
 - **Lami from the triangle**: the three forces drawn head to tail close up into a triangle. Its angle opposite the side $F_1$ is $180° - \alpha$, so the sine rule gives $\frac{F_1}{\sin(180° - \alpha)} = \cdots$, and $\sin(180° - \alpha) = \sin\alpha$.
@@ -60,10 +102,51 @@ Solve Question L1 by resolving horizontally and vertically.
 A lamp of weight $20$ N hangs from two wires making $30°$ and $60°$ with the vertical. Find the tensions.
 **Solution.** $\alpha = 30°$, $\beta = 60°$, $\sin(\alpha + \beta) = 1$: $T_1 = 20\sin 60° = \boxed{10\sqrt{3}\ \text{N}}$ (the wire at $30°$), $T_2 = 20\sin 30° = \boxed{10\ \text{N}}$. The wire nearer the vertical carries more.
 
+! addon | Three forces on a rigid body: concurrency, then Lami or moments
+- If three non-parallel coplanar forces keep a **rigid body** at rest they meet in one point $O$. Two lines are usually known (the weight: vertical through $G$; a smooth surface: along the normal, through the centre of a sphere; a string: along itself; a smooth peg: perpendicular to the rod), and the third force, a hinge reaction say, must pass through their meeting point, which fixes its direction. Then apply Lami at $O$, or take moments about the hinge, where the unknown reaction has no moment.
+- **Sphere between two smooth planes** at $\alpha$ and $\beta$ to the horizontal, meeting below it: the reactions are normal to the planes, so they make $\alpha$ and $\beta$ with the vertical, and
+$$R_\alpha = \frac{W\sin\beta}{\sin(\alpha + \beta)},\quad R_\beta = \frac{W\sin\alpha}{\sin(\alpha + \beta)}$$
+(the plane nearer the horizontal carries more).
+- **Sphere of radius $r$ against a smooth wall**, hung by a string of length $l$ from a point of its surface to the wall: the string points at the centre, $\sin\theta = \frac{r}{l + r}$ ($\theta$ its angle with the wall), and
+$$T = \frac{W(l + r)}{\sqrt{l^2 + 2lr}},\quad R = \frac{Wr}{\sqrt{l^2 + 2lr}}.$$
+- **Uniform rod $AB$ hinged at $A$**, held horizontal by a string from $B$ making $\theta$ with the rod: moments about $A$ give $T = \frac{W}{2\sin\theta}$ ($T = W$ when $\theta = 30°$); the hinge reaction has parts $T\cos\theta$ (horizontal) and $W - T\sin\theta$ (vertical).
+- **Beam of length $2a$ on a smooth peg** at distance $b$ from a smooth vertical wall, its lower end on the wall: $b = a\sin^3\theta$, $\theta$ being the angle with the vertical.
+- **Uniform rod on two smooth planes** at $\alpha$ and $\beta$: $2\tan\theta = \cot\beta - \cot\alpha$ (Example 3 below, by the trigonometrical theorem).
+
+! example | Example 8 — a sphere between two smooth planes
+A smooth sphere of weight $20$ N rests between two smooth planes inclined at $30°$ and $60°$ to the horizontal, meeting in a horizontal line below it. Find the reactions.
+**Solution.**
+^ data/net/maths/fig/mech-sphere-planes.svg | the reactions $R_1$ (plane at $\alpha$) and $R_2$ (plane at $\beta$) are normal to the planes and pass through the centre, where the weight also acts
+The reactions pass through the centre and make $30°$ ($R_1$) and $60°$ ($R_2$) with the vertical, on opposite sides. Angles: between $R_1$ and $R_2$, $90°$; between $R_2$ and $W$, $180° - 60° = 120°$; between $R_1$ and $W$, $150°$. Lami:
+$$\frac{R_1}{\sin 120°} = \frac{R_2}{\sin 150°} = \frac{20}{\sin 90°}$$
+$R_1 = 20\sin 120° = \boxed{10\sqrt{3}\ \text{N}}$ (the plane at $30°$) and $R_2 = 20\sin 150° = \boxed{10\ \text{N}}$. Check vertically: $10\sqrt{3}\cos 30° + 10\cos 60° = 20$ ✓.
+
+! example | Example 9 — a sphere hung against a smooth wall
+A smooth sphere of radius $3$ cm and weight $20$ N hangs against a smooth vertical wall by a string $2$ cm long joining a point of its surface to a point $A$ of the wall. Find the tension and the reaction of the wall.
+**Solution.** The weight (through the centre $O$) and the wall's reaction (normal to the wall, through $O$) meet at $O$, so the string also points at $O$: $AO = 2 + 3 = 5$ cm, and if $\theta$ is its angle with the wall, $\sin\theta = \frac{3}{5}$, $\cos\theta = \frac{4}{5}$. Vertically $T\cos\theta = 20$: $\boxed{T = 25\ \text{N}}$; horizontally $R = T\sin\theta = \boxed{15\ \text{N}}$. By the formula,
+$$T = \frac{W(l + r)}{\sqrt{l^2 + 2lr}} = \frac{20 \cdot 5}{\sqrt{4 + 12}} = 25.$$
+
+! example | Example 10 — a hinged rod held by a string
+A uniform rod $AB$ of weight $30\sqrt{3}$ N is hinged at $A$ to a vertical wall and held horizontal by a string from $B$ to a point $C$ of the wall above $A$, with $\angle ABC = 60°$. Find the tension and the reaction at the hinge.
+**Solution.**
+^ data/net/maths/fig/mech-rod-string.svg | the weight at $G$, the tension along $BC$ and the hinge reaction meet at $O$, vertically above $G$
+Moments about $A$ (the unknown reaction has none): $T \cdot AB\sin 60° = W \cdot \frac{AB}{2}$, so $T = \frac{W}{2\sin 60°} = \frac{30\sqrt{3}}{\sqrt{3}} = \boxed{30\ \text{N}}$. Hinge reaction: horizontal part $T\cos 60° = 15$ N (away from the wall), vertical part $W - T\sin 60° = 30\sqrt{3} - 15\sqrt{3} = 15\sqrt{3}$ N upwards; $R = \sqrt{225 + 675} = \boxed{30\ \text{N}}$ at $60°$ to the horizontal, through the point $O$ where the string meets the vertical through $G$. (Lami at $O$: $T$ and $R$ are each at $150°$ to $W$ and at $60°$ to each other, so $\frac{T}{\sin 150°} = \frac{R}{\sin 150°} = \frac{W}{\sin 60°}$.) With $\angle ABC = 30°$ the three forces make $120°$ with one another and $T = R = W$ (expected paper).
+
+! example | Question L4 — asked in GIC 2021
+A uniform beam of length $2a$ rests against a smooth vertical wall upon a smooth peg at a distance $b$ from the wall, its lower end on the wall. Find the inclination of the beam to the vertical.
+**Solution.**
+^ data/net/maths/fig/mech-peg.svg | the lower end $A$ on the wall, the peg $P$ at distance $b$ from the wall; $R$ horizontal, $S$ perpendicular to the beam, $W$ at the middle point $G$
+Let $\theta$ be the angle with the vertical. The peg is at $AP = \frac{b}{\sin\theta}$ along the beam; its reaction $S$ is perpendicular to the beam (so at $\theta$ to the horizontal), the wall's reaction $R$ is horizontal. Vertically: $S\sin\theta = W$. Moments about $A$: $S \cdot \frac{b}{\sin\theta} = W \cdot a\sin\theta$. Putting $S = \frac{W}{\sin\theta}$ in the second, $\frac{Wb}{\sin^2\theta} = Wa\sin\theta$:
+$$\sin^3\theta = \frac{b}{a},\quad \boxed{\theta = \sin^{-1}\left(\frac{b}{a}\right)^{1/3}}$$
+(The three forces meet at a point above the peg; $R = S\cos\theta = W\cot\theta$.)
+
 ! addon | The trigonometrical theorem (TGT syllabus)
 If $D$ divides the side $BC$ of a triangle $ABC$ so that $BD : DC = m : n$, and $\angle ADC = \theta$, $\angle BAD = \alpha$, $\angle DAC = \beta$, then
 $$\begin{aligned} &(m + n)\cot\theta \\ &= m\cot\alpha - n\cot\beta \\ &= n\cot B - m\cot C. \end{aligned}$$
 Use in statics: when three forces keep a rod $AB$ at rest, they meet at a point $O$ and the weight acts along the vertical $OG$; apply the theorem to the triangle $OAB$ with $G$ in place of $D$.
+
+! check | The two forms of the trigonometrical theorem
+In $(m + n)\cot\theta = m\cot\alpha - n\cot\beta$ the part $m = BD$ next to $B$ goes with $\alpha = \angle BAD$, also next to $B$; in the form with the base angles the pairing is crossed, $n\cot B - m\cot C$. The options $m\cot B - n\cot C$ and $m\cot C - n\cot B$ are the traps (one expected paper asks the first form, a sealed paper the second). Check with the isosceles case $m = n$, $\alpha = \beta$: $\theta = 90°$ and both sides vanish. Proof of the second form: with $p$ the height from $A$, $BD = p(\cot B - \cot\theta)$ and $DC = p(\cot C + \cot\theta)$; put $BD : DC = m : n$ and clear. For the rod on two planes the answer is $2\tan\theta = \cot\beta - \cot\alpha$ with $\alpha > \beta$: the end on the steeper plane is the higher one.
 
 ! example | Example 3 — a rod on two smooth planes
 A uniform rod rests with its ends $A$, $B$ on two smooth planes inclined at $30°$ and $60°$ to the horizontal, the rod lying in a vertical plane at right angles to the line in which the planes meet. Find the inclination of the rod to the horizontal.
@@ -77,17 +160,29 @@ So $\tan\phi = \frac{1}{\sqrt{3}}$, $\boxed{\phi = 30°}$; the end on the steepe
 ? Forces $3$, $4$, $5$ N in equilibrium: the angle between the $3$ N and $4$ N forces? :: $90°$ (their triangle of forces is right-angled).
 ? Weight on two strings: which string has the larger tension? :: The one nearer the vertical.
 ? The trigonometrical theorem? :: With $BD : DC = m : n$, $\angle ADC = \theta$, $\angle BAD = \alpha$, $\angle DAC = \beta$: $(m + n)\cot\theta = m\cot\alpha - n\cot\beta$, and also $= n\cot B - m\cot C$.
+? Three coplanar forces keep a rigid body at rest: their lines of action? :: Either meet in a point or are all parallel.
+? Forces $\vec{AB}, \vec{BC}, \vec{CD}, \vec{DE}, \vec{EF}$ along the sides of a hexagon: the resultant? :: $\vec{AF}$ (adding $\vec{FA}$ closes the polygon: equilibrium).
+? Angles $135°$ between $P, Q$ and $135°$ between $Q, R$, in equilibrium: $P : Q : R$? :: $1 : \sqrt{2} : 1$.
+? Weight $W$ held aside by a horizontal force, string at $\theta$ to the vertical: $P$ and $T$? :: $P = W\tan\theta$, $T = W\sec\theta$.
+? Particle on a smooth plane at $\alpha$ held by a string at $\theta$ to the plane: $T$? :: $\frac{W\sin\alpha}{\cos\theta}$ (resolve along the plane).
+? Sphere between smooth planes at $\alpha$ and $\beta$: the reaction of the plane at $\alpha$? :: $\frac{W\sin\beta}{\sin(\alpha + \beta)}$.
+? Rod hinged at $A$, held horizontal by a string from $B$ at $\theta$ to the rod: $T$? :: $\frac{W}{2\sin\theta}$; $T = W$ at $\theta = 30°$.
+? Beam of length $2a$ on a peg at distance $b$ from a smooth wall: its angle $\theta$ with the vertical? :: $\sin^3\theta = \frac{b}{a}$.
 
 ! exam | What the exam asks
-- Tensions in two strings holding a weight (Lami, or by resolving).
-- Whether given forces and angles can be in equilibrium.
-- The triangle and polygon of forces.
-- The trigonometrical theorem for a rod held by three forces.
+- Measured on $23$ questions ($8$ past: UP TGT $2013$, $2016$, $2021$, $2026$, UP PGT $2016$, $2026$, GIC $2021$; $10$ expected, one of them UP TGT $2011$; $5$ sealed): one question in nearly every TGT paper, usually a statement.
+- **Statements by name** ($10$ of $23$): Lami's theorem recognised from its wording or formula (TGT $2013$, $2016$, $2026$); "three forces in equilibrium meet in a point or are parallel" (PGT $2016$, TGT $2021$, sealed); the triangle of forces "taken in order", $\vec{P} + \vec{Q} + \vec{R} = \vec{0}$ (PGT $2026$, TGT $2026$); the polygon of forces, five sides of a hexagon adding to $\vec{AF}$.
+- **A particle at a knot** ($6$ of $23$): the ratio of three forces from two angles (TGT $2011$); a weight on two strings at given angles to the vertical, or with one tension given (sealed, twice); the $3$-$4$-$5$ string (sealed, as Question L3); a horizontal force holding a weight aside; a particle on a smooth incline held by a string at an angle to the plane (sealed).
+- **Three forces on a rigid body** ($5$ of $23$, PGT level): the hinged rod on a string, the sphere between two planes, the sphere on a string against a wall, the rod on two smooth planes, the beam on a peg (GIC $2021$).
+- **The trigonometrical theorem** ($2$ of $23$): the formula itself, in either form.
 
 ! recap | One-minute revision
 - Three forces in equilibrium: coplanar, concurrent (or parallel), sum $\vec{0}$.
 - Lami: $F_1 : F_2 : F_3 = \sin\alpha : \sin\beta : \sin\gamma$; the angles add up to $360°$.
 - Weight $W$ on strings at $\alpha$, $\beta$ to the vertical: $T_1 = \frac{W\sin\beta}{\sin(\alpha + \beta)}$.
+- Horizontal force holding a weight aside: $P = W\tan\theta$, $T = W\sec\theta$. Smooth incline: resolve along the plane, $T = \frac{W\sin\alpha}{\cos\theta}$.
+- Rigid body under three forces: find the meeting point, then Lami or moments about the hinge. Sphere between planes: $R_\alpha = \frac{W\sin\beta}{\sin(\alpha + \beta)}$; hinged rod: $T = \frac{W}{2\sin\theta}$; peg: $b = a\sin^3\theta$; rod on two planes: $2\tan\theta = \cot\beta - \cot\alpha$.
+- Polygon: $\vec{AB} + \vec{BC} + \cdots + \vec{EF} = \vec{AF}$; trigonometrical theorem $(m + n)\cot\theta = m\cot\alpha - n\cot\beta$, also $= n\cot B - m\cot C$.
 
 & UP TGT & PGT Mathematics: Compiled Notes, Examples & Shortcut Tricks, chapter 15 (the full PDF is linked on the subject page)
 & S. L. Loney, The Elements of Statics and Dynamics, Part I (Statics), the chapters on the composition and resolution of forces

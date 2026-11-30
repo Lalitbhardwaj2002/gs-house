@@ -8,6 +8,7 @@
 ! note | Statics and Dynamics (GIC notebook)
 - **Mechanics** = **Statics** (bodies at rest under forces) + **Dynamics** (bodies in motion).
 - **Force**: a push or pull; vector; unit newton, $1\ \text{N} = 1\ \text{kg m/s}^2$.
+- **Units in the papers**: the board also uses the gravitational unit kilogram-weight, $1\ \text{kg-wt} = g\ \text{N} \approx 9.8\ \text{N}$ (and the CGS dyne, $1\ \text{N} = 10^5$ dyne). A force given in kg-wt is used as it is; convert only when the answer is wanted in newton.
 - **Equilibrium**: net force $\sum\vec{F} = \vec{0}$ and net moment $\sum M = 0$.
 - **Concurrent forces**: lines of action meet in one point (e.g. a weight hung by two strings).
 ^ data/net/maths/fig/mech-parallelogram.svg | forces $P$ and $Q$ at angle $\theta$; the diagonal $R$ makes the angle $\alpha$ with $P$
@@ -37,6 +38,72 @@ $$\begin{aligned} \tan\alpha &= \frac{5\sin 60°}{3 + 5\cos 60°} \\ &= \frac{5\
 ! trick | Shortcut / time-saver
 The resultant always lies between $\lvert P - Q \rvert$ and $P + Q$. If the resultant of $P$ and $Q$ is perpendicular to $P$, then $P + Q\cos\theta = 0$. If $R = P = Q$ the angle is $120°$.
 
+! addon | Resolving along two given lines; the component theorem
+- **Two given directions.** A force $F$ can be resolved along two lines making angles $\alpha$ and $\beta$ with it on opposite sides (sine rule in the triangle of forces):
+$$P = \frac{F\sin\beta}{\sin(\alpha + \beta)},\quad Q = \frac{F\sin\alpha}{\sin(\alpha + \beta)}$$
+($P$ along the line at $\alpha$, $Q$ along the line at $\beta$). Perpendicular lines ($\alpha + \beta = 90°$) give back $F\cos\alpha$ and $F\sin\alpha$, the usual components (asked in UP TGT $2026$ as "components along directions at $\theta$ and $90° - \theta$ to $F$").
+- **Component theorem.** The resolved part of the resultant in any direction equals the sum of the resolved parts of the forces. Along $P$: $P + Q\cos\theta$; perpendicular to $P$: $Q\sin\theta$ (these two components of $R$ are where $\tan\alpha$ comes from).
+- **Resolved part of $F$** along a line at angle $\phi$ to it: $F\cos\phi$, at most $F$ (along the force) and $0$ across it. Horizontal and vertical resolved parts $X$, $Y$ give $R = \sqrt{X^2 + Y^2}$ at $\tan^{-1}\frac{Y}{X}$ to the horizontal.
+^ data/net/maths/fig/mech-resolve-two.svg | $F$ resolved along two lines at $\alpha$ and $\beta$ to it: $OP$ and $OQ$ are the components, and the parallelogram closes at the head of $F$
+
+! example | Example 4 — components along two given lines
+A force of $12$ N is resolved into two components along lines making $30°$ and $60°$ with it on opposite sides. Find the components.
+**Solution.** $\alpha = 30°$, $\beta = 60°$, $\sin(\alpha + \beta) = \sin 90° = 1$. Along the $30°$ line: $P = 12\sin 60° = \boxed{6\sqrt{3}\ \text{N}}$; along the $60°$ line: $Q = 12\sin 30° = \boxed{6\ \text{N}}$. Check: along $F$, $6\sqrt{3}\cos 30° + 6\cos 60° = 9 + 3 = 12$ ✓; across $F$, $6\sqrt{3}\sin 30° - 6\sin 60° = 0$ ✓.
+
+! example | Question F4 — asked in UP TGT 2013
+Two forces $P$ and $Q$ act at a particle at an angle $\theta$, with resultant $R$. If the resolved part of $R$ in the direction of $P$ is $2P$, then (A) $P = Q\,\text{cosec}\,\theta$ (B) $P = Q\sin\theta$ (C) $P = Q\tan\theta$ (D) $P = Q\cos\theta$.
+**Solution.** By the component theorem the resolved part of $R$ along $P$ is $P + Q\cos\theta$. So $P + Q\cos\theta = 2P \Rightarrow \boxed{P = Q\cos\theta}$, option (D).
+
+! example | Example 5 — a resolved part given in kg-weight
+A force acts at $60°$ to the horizontal and its vertical resolved part is $6\sqrt{3}$ kg-wt. Find the force, in kg-wt and in newton ($g = 9.8$).
+**Solution.** $F\sin 60° = 6\sqrt{3}$, so
+$$F \cdot \tfrac{\sqrt{3}}{2} = 6\sqrt{3} \Rightarrow \boxed{F = 12\ \text{kg-wt}}$$
+that is $12 \times 9.8 = \boxed{117.6\ \text{N}}$. (UP TGT $2013$ asked the same with a horizontal resolved part of $10\sqrt{3}$ kg-wt at $30°$: $F\cos 30° = 10\sqrt{3}$, $F = 20$ kg-wt.)
+
+! addon | Reversing or doubling a force; the greatest and least resultant
+- **Reversing $Q$** turns $\theta$ into $180° - \theta$: $R'^2 = P^2 + Q^2 - 2PQ\cos\theta$. Hence
+$$R^2 + R'^2 = 2(P^2 + Q^2),$$
+$$R^2 - R'^2 = 4PQ\cos\theta.$$
+- $\lvert \vec{P} + \vec{Q} \rvert = \lvert \vec{P} - \vec{Q} \rvert$ exactly when $\vec{P} \perp \vec{Q}$ (then both equal $\sqrt{P^2 + Q^2}$).
+- **$\vec{R} \perp \vec{R}'$**, where $\vec{R}'$ is the resultant after $\vec{P}$ is reversed, exactly when $P = Q$: $(\vec{Q} + \vec{P}) \cdot (\vec{Q} - \vec{P}) = Q^2 - P^2$ (the diagonals of a parallelogram are perpendicular only for a rhombus).
+- **The resultant bisects the angle** between $P$ and $Q$ only when $P = Q$: resolve perpendicular to $R$, $P\sin\frac{\theta}{2} = Q\sin\frac{\theta}{2}$.
+- **Greatest and least resultant** $G = P + Q$ and $L = \lvert P - Q \rvert$ give back the forces $\frac{G + L}{2}$ and $\frac{G - L}{2}$; at an angle $\alpha$ their resultant is
+$$R^2 = G^2\cos^2\tfrac{\alpha}{2} + L^2\sin^2\tfrac{\alpha}{2}.$$
+- **$R \perp P$**: $Q\cos\theta = -P$, so $R = Q\sin\theta = \sqrt{Q^2 - P^2}$, $\theta = \cos^{-1}\left(-\frac{P}{Q}\right)$ (obtuse; needs $Q > P$) and $\tan\theta = -\frac{R}{P}$.
+
+! example | Question F6 — asked in UP TGT 2010 and 2016
+The resultant of two forces $P$ and $Q$ is $R$. If $Q$ is doubled, $R$ is doubled; if instead $Q$ is reversed, $R$ is again doubled. Find $P : Q : R$.
+**Solution.** With $c = \cos\theta$:
+$$\begin{aligned} R^2 &= P^2 + Q^2 + 2PQc, \\ 4R^2 &= P^2 + 4Q^2 + 4PQc, \\ 4R^2 &= P^2 + Q^2 - 2PQc. \end{aligned}$$
+First $+$ third: $5R^2 = 2P^2 + 2Q^2$. First $-$ third: $2PQc = -\frac{3}{2}R^2$; then the second gives $P^2 + 4Q^2 = 7R^2$. Solving, $Q^2 = \frac{3}{2}R^2$ and $P^2 = R^2$:
+$$\boxed{P : Q : R = \sqrt{2} : \sqrt{3} : \sqrt{2}}$$
+i.e. $\frac{P}{\sqrt{2}} = \frac{Q}{\sqrt{3}} = \frac{R}{\sqrt{2}}$ (the $2010$ paper wrote the ratio as $\sqrt{2} : \sqrt{3} : x$ and asked for $x = \sqrt{2}$). Here $\cos\theta = -\frac{\sqrt{6}}{4}$: the angle is obtuse.
+
+! example | Question F7 — asked in UP TGT 2021
+The greatest resultant that two forces can have is $P$ and the least is $Q$. Find their resultant when they act at an angle $\alpha$.
+**Solution.** The forces are $F_1 = \frac{P + Q}{2}$ and $F_2 = \frac{P - Q}{2}$.
+$$\begin{aligned} R^2 &= F_1^2 + F_2^2 + 2F_1F_2\cos\alpha \\ &= \frac{P^2 + Q^2}{2} + \frac{P^2 - Q^2}{2}\cos\alpha \\ &= P^2\cos^2\tfrac{\alpha}{2} + Q^2\sin^2\tfrac{\alpha}{2} \end{aligned}$$
+using $\cos\alpha = 2\cos^2\frac{\alpha}{2} - 1 = 1 - 2\sin^2\frac{\alpha}{2}$. So
+$$\boxed{R = \sqrt{P^2\cos^2\tfrac{\alpha}{2} + Q^2\sin^2\tfrac{\alpha}{2}}}$$
+Check: $\alpha = 0$ gives $P$, $\alpha = 180°$ gives $Q$.
+
+! example | Question F8 — asked in UP PGT 2016
+The resultant of $\vec{P}$ and $\vec{Q}$ is $\vec{R}$. If $\vec{P}$ is reversed, $\vec{Q}$ staying the same, the new resultant is $\vec{R}'$. If $\vec{R} \perp \vec{R}'$, find $\lvert \vec{P} \rvert : \lvert \vec{Q} \rvert$.
+**Solution.** $\vec{R} = \vec{Q} + \vec{P}$ and $\vec{R}' = \vec{Q} - \vec{P}$, so $\vec{R} \cdot \vec{R}' = Q^2 - P^2 = 0$: $\boxed{P : Q = 1 : 1}$. (Trap: $\lvert \vec{R} \rvert = \lvert \vec{R}' \rvert$ would mean $\vec{P} \perp \vec{Q}$; here the two resultants are perpendicular, which means $P = Q$.)
+
+! example | Example 6 — resultant perpendicular to one force
+The resultant of two forces $P$ and $Q$ is at right angles to $P$ and equal to half of $Q$. Find the angle between the forces and $P : Q : R$.
+**Solution.** Along $P$: $P + Q\cos\theta = 0$. Perpendicular to $P$: $R = Q\sin\theta = \frac{Q}{2}$, so $\sin\theta = \frac{1}{2}$ with $\cos\theta < 0$: $\boxed{\theta = 150°}$. Then $P = -Q\cos 150° = \frac{\sqrt{3}}{2}Q$, and
+$$\boxed{P : Q : R = \sqrt{3} : 2 : 1}$$
+(Check: $R^2 = Q^2 - P^2 = Q^2 - \frac{3}{4}Q^2 = \frac{Q^2}{4}$ ✓.)
+
+! check | The traps in the two-force questions
+- $R \perp P$ gives $\cos\theta = -\frac{P}{Q}$, a **negative** cosine: the angle is obtuse, $\cos^{-1}\left(-\frac{P}{Q}\right)$, never $\cos^{-1}\frac{P}{Q}$ (UP PGT $2026$ offered both).
+- "$Q$ doubled, $Q$ reversed" ends with $R = P$, not $R = Q$: the ratio is $\sqrt{2} : \sqrt{3} : \sqrt{2}$, and the option $\sqrt{3} : \sqrt{2} : \sqrt{2}$ is the trap.
+- "Greatest $P$, least $Q$": the forces are $\frac{P \pm Q}{2}$, not $P$ and $Q$, and the answer has half-angles, $\cos^2\frac{\alpha}{2}$ and $\sin^2\frac{\alpha}{2}$; the option with $\cos^2\alpha$ is wrong.
+- $\lvert \vec{P} + \vec{Q} \rvert = \lvert \vec{P} - \vec{Q} \rvert$ means $\vec{P} \perp \vec{Q}$; $\vec{R} \perp \vec{R}'$ means $P = Q$. Do not mix the two.
+- A force given in kg-weight is a force; multiply by $g$ only when the answer is wanted in newton.
+
 ## What it means
 
 - **Why a plus sign**: the diagonal $R$ is the third side of a triangle with sides $P$ and $Q$ and the angle $180° - \theta$ between them. The cosine rule gives $R^2 = P^2 + Q^2 - 2PQ\cos(180° - \theta)$, and $\cos(180° - \theta) = -\cos\theta$.
@@ -55,20 +122,63 @@ Forces of $5$ N and $3$ N have a resultant of $7$ N. Find the angle between them
 The resultant of forces $5$ N and $10$ N is perpendicular to the $5$ N force. Find the angle between the forces and the resultant.
 **Solution.** $P + Q\cos\theta = 0$: $5 + 10\cos\theta = 0 \Rightarrow \cos\theta = -\frac{1}{2} \Rightarrow \boxed{\theta = 120°}$. $R^2 = 25 + 100 - 50 = 75$, so $\boxed{R = 5\sqrt{3}\ \text{N}}$. (Check: $R$, $P$ and $Q$ form a right triangle, $R^2 = Q^2 - P^2$.)
 
+! addon | Forces along the sides of a polygon; forces at the centre of a regular polygon
+- Equal forces along the sides of a closed polygon **taken in order** ($AB$, $BC$, $CA$) have zero resultant (triangle or polygon of forces). With unequal forces take the smallest away from every side first: what is left is a smaller problem.
+- Fix the directions by angles: for an equilateral triangle $AB$ at $0°$, $BC$ at $120°$, $CA$ at $240°$; for a square $AB$ at $0°$, $BC$ at $90°$, $CD$ at $180°$, $DA$ at $270°$. Forces along opposite sides of a square are opposite: $X = F_{AB} - F_{CD}$, $Y = F_{BC} - F_{DA}$.
+- At the centre $O$ of a regular polygon, forces along the radii $OA_k$: forces along opposite radii cancel (even number of sides); two equal forces $120°$ apart have a resultant equal to each of them along their bisector; $n$ equal forces along the $n$ radii are in equilibrium.
+^ data/net/maths/fig/mech-triangle-sides.svg | forces $P$, $2P$, $3P$ along $AB$, $BC$, $CA$ taken in order; taking $P$ away round the triangle leaves $P$ along $BC$ and $2P$ along $CA$
+
+! example | Question F9 — asked in UP TGT 2021 and 2026
+Forces $P$, $2P$ and $3P$ act along the sides $AB$, $BC$, $CA$ of an equilateral triangle $ABC$, taken in order. Find the magnitude of the resultant.
+**Solution.** Forces $P$, $P$, $P$ along $AB$, $BC$, $CA$ are in equilibrium (triangle of forces) and can be removed. Left: $P$ along $BC$ and $2P$ along $CA$, at $120°$ to each other:
+$$\begin{aligned} R^2 &= P^2 + 4P^2 + 2 \cdot P \cdot 2P\cos 120° \\ &= 5P^2 - 2P^2 = 3P^2 \end{aligned}$$
+$$\boxed{R = P\sqrt{3}}$$
+(By components with $AB$ at $0°$: $X = P - P - \frac{3P}{2} = -\frac{3P}{2}$, $Y = \sqrt{3}P - \frac{3\sqrt{3}}{2}P = -\frac{\sqrt{3}}{2}P$, and $R^2 = \frac{9P^2}{4} + \frac{3P^2}{4} = 3P^2$ ✓.)
+
+! example | Example 7 — forces along the sides of a square
+Forces of $8$, $2$, $2$ and $10$ N act along the sides $AB$, $BC$, $CD$ and $DA$ of a square $ABCD$, taken in order. Find the resultant.
+**Solution.** Along $AB$: $X = 8 - 2 = 6$ N (the force along $CD$ is opposite to $AB$). Along $BC$: $Y = 2 - 10 = -8$ N, i.e. $8$ N in the direction $DA$. $R = \sqrt{36 + 64} = \boxed{10\ \text{N}}$, making $\tan^{-1}\frac{4}{3} \approx 53°$ with $AB$ on the side towards which $DA$ points. (Where its line of action is, is a question of moments: page 15.3.)
+
+! example | Example 8 — forces at the centre of a regular hexagon
+Forces of $1, 3, 5, 7, 9, 11$ N act at the centre $O$ of a regular hexagon $A_1A_2 \ldots A_6$ along $OA_1, OA_2, \ldots, OA_6$. Find the resultant.
+**Solution.** $OA_4$, $OA_5$, $OA_6$ are opposite to $OA_1$, $OA_2$, $OA_3$, so the pairs reduce to $7 - 1 = 6$, $9 - 3 = 6$, $11 - 5 = 6$ N along $OA_4$, $OA_5$, $OA_6$, which are $60°$ apart. The outer two, $6$ N each at $120°$, give $6$ N along the middle one, $OA_5$; add the middle force: $\boxed{R = 12\ \text{N}}$ along $OA_5$. (Resolving along $OA_5$: $6\cos 60° + 6 + 6\cos 60° = 12$; across it: $6\sin 60° - 6\sin 60° = 0$.)
+
+! example | Example 9 — forces along the compass directions
+Forces of $8$ N east, $6$ N north, $2$ N west and $14$ N south act on a particle. Find the resultant.
+**Solution.** East–west: $X = 8 - 2 = 6$ N east. North–south: $Y = 6 - 14 = -8$ N, i.e. $8$ N south. $R = \sqrt{6^2 + 8^2} = \boxed{10\ \text{N}}$, at $\tan^{-1}\frac{4}{3} \approx 53°$ south of east.
+
+! trick | Shortcut / time-saver — closed polygons and symmetric stars
+Round a closed polygon, subtract the smallest force from every side first. At the centre of a regular polygon, cancel opposite radii first; equal forces $60°$ apart add to $2F\cos 30° = F\sqrt{3}$ and $120°$ apart to $F$. In a "greatest and least" question write the forces as half the sum and half the difference at once.
+
 ? Resultant of $P$ and $Q$ at angle $\theta$? :: $R = \sqrt{P^2 + Q^2 + 2PQ\cos\theta}$.
 ? Resultant of two equal forces $P$ at angle $\theta$? :: $2P\cos\frac{\theta}{2}$.
 ? Least and greatest resultant of $P$ and $Q$? :: $\lvert P - Q \rvert$ and $P + Q$.
 ? Two equal forces whose resultant equals each of them: the angle? :: $120°$.
+? Components of $F$ along two lines at $\alpha$ and $\beta$ to it, on opposite sides? :: $\frac{F\sin\beta}{\sin(\alpha + \beta)}$ along the $\alpha$-line and $\frac{F\sin\alpha}{\sin(\alpha + \beta)}$ along the $\beta$-line.
+? Resolved part of $F$ along a line at angle $\phi$ to it? :: $F\cos\phi$.
+? Horizontal and vertical resolved parts $X$ and $Y$: the resultant? :: $\sqrt{X^2 + Y^2}$, at $\tan^{-1}\frac{Y}{X}$ to the horizontal.
+? $\lvert \vec{P} + \vec{Q} \rvert = \lvert \vec{P} - \vec{Q} \rvert$: the angle between them? :: $90°$.
+? $\vec{P}$ reversed makes the new resultant perpendicular to the old one: $P : Q$? :: $1 : 1$.
+? Resultant at right angles to $P$: the angle between the forces? :: $\cos^{-1}\left(-\frac{P}{Q}\right)$, obtuse; then $R = \sqrt{Q^2 - P^2}$.
+? Greatest resultant $P$, least $Q$, forces at angle $\alpha$: the resultant? :: $\sqrt{P^2\cos^2\frac{\alpha}{2} + Q^2\sin^2\frac{\alpha}{2}}$.
+? Forces $P$, $2P$, $3P$ along the sides of an equilateral triangle in order: the resultant? :: $P\sqrt{3}$.
+? The resultant bisects the angle between the forces: what follows? :: $P = Q$.
+? $1$ kg-wt in newton? :: $g \approx 9.8$ N.
 
 ! exam | What the exam asks
-- Resultant of two forces and its direction; the angle from the resultant.
-- Components of a force; the resultant of several forces by components.
-- The special cases: equal forces, a resultant perpendicular to one force.
+- Measured on $23$ questions ($11$ past, UP TGT / PGT $2013$–$2026$; $10$ expected; $2$ sealed): about one question from this page in every TGT paper and in most PGT papers.
+- **Two forces** ($13$ of $23$): the formula for $R$ or for $\tan\alpha$ (recognition); $\lvert \vec{P} + \vec{Q} \rvert = \lvert \vec{P} - \vec{Q} \rvert$ (TGT $2016$); "$Q$ doubled, $Q$ reversed" (TGT $2010$, $2016$); $\vec{R} \perp \vec{R}'$ when $\vec{P}$ is reversed (PGT $2016$); the greatest-and-least resultant (TGT $2021$); $R \perp P$ (PGT $2026$, and a sealed paper with $R = P$); the resultant bisecting the angle; equal forces at $120°$.
+- **Resolved parts** ($5$ of $23$): $F\cos\theta$ and $F\sin\theta$ along perpendicular lines (TGT $2026$); a part given in kg-weight (TGT $2013$); $\sqrt{X^2 + Y^2}$ (TGT $2013$); the resolved part of $R$ along $P$ (TGT $2013$); components along two given lines.
+- **Several forces** ($5$ of $23$): $P, 2P, 3P$ along the sides of an equilateral triangle (TGT $2021$ and $2026$, the same question twice); along the sides of a square (sealed); at the centre of a regular hexagon; along compass directions.
+- The form: a one-line formula to recognise, or a two-line calculation with clean surds ($\sqrt{2}$, $\sqrt{3}$); the trap is the sign of a cosine or a half-angle.
 
 ! recap | One-minute revision
 - $R^2 = P^2 + Q^2 + 2PQ\cos\theta$; $\tan\alpha = \frac{Q\sin\theta}{P + Q\cos\theta}$.
 - Equal forces: $R = 2P\cos\frac{\theta}{2}$; $R \perp P \iff P + Q\cos\theta = 0$.
 - Components: $R_x = \sum F\cos\theta$, $R_y = \sum F\sin\theta$.
+- Two lines at $\alpha$, $\beta$: components $\frac{F\sin\beta}{\sin(\alpha + \beta)}$ and $\frac{F\sin\alpha}{\sin(\alpha + \beta)}$; the resolved part of $R$ is the sum of the resolved parts.
+- Reversing $Q$: $R'^2 = P^2 + Q^2 - 2PQ\cos\theta$, $R^2 + R'^2 = 2(P^2 + Q^2)$; $\lvert \vec{P} + \vec{Q} \rvert = \lvert \vec{P} - \vec{Q} \rvert \iff \vec{P} \perp \vec{Q}$; $\vec{R} \perp \vec{R}' \iff P = Q$.
+- Greatest $G$, least $L$, angle $\alpha$: $R^2 = G^2\cos^2\frac{\alpha}{2} + L^2\sin^2\frac{\alpha}{2}$. Equal forces round a closed polygon in order: resultant $0$.
 
 & UP TGT & PGT Mathematics: Compiled Notes, Examples & Shortcut Tricks, chapter 15 (the full PDF is linked on the subject page)
 & S. L. Loney, The Elements of Statics and Dynamics, Part I (Statics), the chapters on the composition and resolution of forces
