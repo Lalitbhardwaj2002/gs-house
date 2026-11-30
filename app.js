@@ -277,6 +277,11 @@ const T = {
     progress: 'Your progress', lastQuizzes: (n, avg, best) => `Last ${n} quiz${n === 1 ? '' : 'zes'} · average ${avg}% · best ${best}%`,
     byUnitRecent: 'By unit (recent quizzes)',
     keysHint: 'Keyboard: A–D or 1–4 to answer · Enter for the next question', keysPause: ' · P to pause',
+    examKeys: 'Keyboard: A–D or 1–4 to answer · ← → to move', back: 'Back', nextShort: 'Next', clearAnswer: 'Clear answer',
+    examWait: 'Choose an answer, or move on and come back to it. Solutions come after you submit.',
+    examSaved: 'Answer saved. You can change it until you submit; solutions come after Submit.',
+    palette: 'All questions', answeredOf: (a, n) => `${a} of ${n} answered`,
+    examSubmitNote: 'Unanswered questions count as skipped. After this the answers cannot be changed, and the solutions open.',
     sideWait: 'The explanation appears here once you answer.',
     bookCardTitle: 'Ghatna Chakra GK',
     netTitle: 'NET / JRF corner', netRibbon: 'Opening soon',
@@ -360,6 +365,11 @@ const T = {
     progress: 'आपकी प्रगति', lastQuizzes: (n, avg, best) => `पिछली ${n} प्रश्नोत्तरी · औसत ${avg}% · सर्वश्रेष्ठ ${best}%`,
     byUnitRecent: 'इकाई अनुसार (हाल की प्रश्नोत्तरी)',
     keysHint: 'कीबोर्ड: उत्तर के लिए A–D या 1–4 · अगले प्रश्न के लिए Enter', keysPause: ' · रोकने के लिए P',
+    examKeys: 'कीबोर्ड: उत्तर के लिए A–D या 1–4 · आगे-पीछे के लिए ← →', back: 'पिछला', nextShort: 'अगला', clearAnswer: 'उत्तर हटाएँ',
+    examWait: 'उत्तर चुनें, या आगे बढ़कर बाद में लौटें। हल सबमिट के बाद दिखेंगे।',
+    examSaved: 'उत्तर सहेजा गया। सबमिट करने तक इसे बदल सकते हैं; हल सबमिट के बाद दिखेंगे।',
+    palette: 'सभी प्रश्न', answeredOf: (a, n) => `${n} में से ${a} हल`,
+    examSubmitNote: 'बिना उत्तर वाले प्रश्न छोड़े हुए गिने जाएँगे। इसके बाद उत्तर नहीं बदलेंगे और हल खुल जाएँगे।',
     sideWait: 'उत्तर देते ही व्याख्या यहाँ दिखेगी।',
     bookCardTitle: 'घटना चक्र सामान्य ज्ञान',
     netTitle: 'नेट / जेआरएफ कॉर्नर', netRibbon: 'शीघ्र खुल रहा है',
@@ -665,14 +675,32 @@ function handleAction(pid, msg, conn = null) {
       return;
     }
     case 'start':
-      if (fromHost && s.phase === 'lobby') startQuiz(s.mq ? s.mq.qids : null);
+      if (fromHost && s.phase === 'lobby') {
+        if (s.mq && s.mq.exam) s.examNext = true;   // "Play again" of a mock is a mock again
+        startQuiz(s.mq ? s.mq.qids : null);
+      }
       return;
     case 'answer':
       recordAnswer(pid, msg);
       return;
     case 'next':
-      if (fromHost && s.phase === 'question' && !s.paused) nextRound();
+      if (fromHost && s.phase === 'question' && !s.paused) { if (s.exam) gotoRound(s.round + 1); else nextRound(); }
       return;
+    // Exam mode (a mock played alone): go to any question, and set, change or clear an answer until Submit.
+    case 'goto':
+      if (fromHost && s.exam && s.phase === 'question' && !s.paused) gotoRound(msg.round);
+      return;
+    case 'exam-answer': {
+      if (!s.exam || s.phase !== 'question' || s.paused) return;
+      const r = msg.round;
+      if (!Number.isInteger(r) || r < 1 || r > s.total) return;
+      const book = host.answers[r] = host.answers[r] || {};
+      if (msg.choice === null) delete book[pid];
+      else if (Number.isInteger(msg.choice) && msg.choice >= 0 && msg.choice <= 3) book[pid] = { choice: msg.choice, ms: Math.max(0, Math.min(Number(msg.ms) || 0, 15 * 60 * 1000)) };
+      else return;
+      hostChanged();
+      return;
+    }
     case 'pause':
       if (fromHost && s.phase === 'question' && !s.paused) pauseQuiz();
       return;
@@ -714,7 +742,7 @@ function handleAction(pid, msg, conn = null) {
 
 function backToLobby(s) {
   s.players = s.players.filter((p) => p.connected);
-  Object.assign(s, { phase: 'lobby', round: 0, total: 0, qids: [], reports: {}, locked: false, paused: false, pauseLeft: 0, planned: 0, clockEndsAt: 0, clockLeft: 0, timeUp: false });
+  Object.assign(s, { phase: 'lobby', round: 0, total: 0, qids: [], reports: {}, locked: false, paused: false, pauseLeft: 0, planned: 0, clockEndsAt: 0, clockLeft: 0, timeUp: false, exam: false });
   clearTimeout(host.clockTimer);
   host.answers = {};
 }
@@ -772,6 +800,10 @@ async function startQuiz(only = null) {
     toast(t('noQs'));
     return;
   }
+  // Exam mode: a maths or GK mock played alone (owner's request, 30 November 2026). Back and Next move freely,
+  // an answer can be changed until Submit, and the marks and solutions come after Submit.
+  s.exam = !!(s.solo && s.examNext);
+  s.examNext = false;
   if (net && net.solo) stats.event('quiz-solo', 'Solo quiz started');
   else stats.event('quiz-room', `Room quiz started (${s.players.length} players)`);
   s.qids = qids;
@@ -826,6 +858,34 @@ function nextRound() {
   if (s.settings.timer) host.timer = setTimeout(lockRound, s.settings.timer * 1000);
   hostChanged();
   sendQuestion();
+}
+
+// Exam mode: show question r without marking anything; the answers already given stay as they are.
+function gotoRound(r) {
+  const s = host.state;
+  if (!Number.isInteger(r) || r < 1 || r > s.total || r === s.round) return;
+  s.round = r;
+  host.answers[r] = host.answers[r] || {};
+  hostChanged();
+  sendQuestion();
+}
+
+// Exam mode is marked only when the test ends: every answer as last chosen, the rest skipped.
+function gradeExam() {
+  const s = host.state;
+  for (const p of s.players) {
+    Object.assign(p, blankStats());
+    for (let r = 1; r <= s.total; r++) {
+      const a = (host.answers[r] || {})[p.id];
+      const q = findQuestion(s.qids[r - 1]);
+      if (!a || !q) { p.skipped += 1; p.streak = 0; continue; }
+      a.correct = a.choice === q.answer;
+      p.timeMs += a.ms || 0;
+      if (a.correct) { p.correct += 1; p.score += 1; p.streak += 1; p.bestStreak = Math.max(p.bestStreak, p.streak); }
+      else { p.wrong += 1; p.score -= s.settings.negative; p.streak = 0; }
+    }
+    p.score = Math.round(p.score * 100) / 100;
+  }
 }
 
 function sendQuestion(only = null) {
@@ -913,6 +973,7 @@ function resumeQuiz() {
 function submitQuiz() {
   const s = host.state;
   clearTimeout(host.timer);
+  if (s.exam) { s.paused = false; s.pauseLeft = 0; finishQuiz(); return; }   // every question of the paper counts
   const touched = s.locked || Object.keys(host.answers[s.round] || {}).length > 0;
   const keep = Math.max(1, touched ? s.round : s.round - 1);
   if (keep === s.round && !s.locked) {
@@ -934,6 +995,13 @@ function finishQuiz() {
   clearTimeout(host.timer);
   clearTimeout(host.clockTimer);
   s.phase = 'over';
+  if (s.exam) {
+    gradeExam();
+    // The answer sheet shows every question of the paper with its solution, also those never opened
+    // (exam mode is played alone, so this device is the host).
+    s.qids.forEach((qid, i) => { if (!local.questions[i + 1]) local.questions[i + 1] = findQuestion(qid); });
+    saveLocal();
+  }
   s.reports = Object.fromEntries(s.players.map((p) => [p.id, reportFor(p)]));
   rememberSeen(s.qids);
   hostChanged();
@@ -996,7 +1064,7 @@ function snapshot(now) {
   const s = host.state;
   return {
     type: 'state', code: s.code, solo: s.solo, phase: s.phase, hostId: s.hostId, settings: s.settings,
-    round: s.round, total: s.total, locked: s.locked, paused: !!s.paused, planned: s.planned || 0,
+    round: s.round, total: s.total, locked: s.locked, paused: !!s.paused, planned: s.planned || 0, exam: !!s.exam,
     timeLeft: s.phase !== 'question' || s.locked ? 0 : s.paused ? s.pauseLeft || 0 : s.endsAt ? Math.max(0, s.endsAt - now) : 0,
     clockLeft: s.phase !== 'question' ? 0 : s.paused ? s.clockLeft || 0 : s.clockEndsAt ? Math.max(0, s.clockEndsAt - now) : 0, timeUp: !!s.timeUp,
     players: s.players.map((p) => ({
@@ -1235,6 +1303,7 @@ function onFinished(st) {
   if (!rep) return;
   if (!net || net.role !== 'host') rememberSeen(Object.values(local.questions).map((q) => q.id));
   recordHistory(rep);
+  if (st.exam) for (const [r, m] of Object.entries(local.mine)) { const q = local.questions[r]; if (q && m) noteAnswer(q.id, m.choice === q.answer); }
   const acc = pct(rep.correct, rep.total);
   const bq = ui.bookQuiz;
   if (bq && !bq.practice && !st.planned) {   // a quiz submitted early does not set a chapter's best score
@@ -1253,7 +1322,7 @@ function render() {
   // Redraw when the phase, question, language or answer state changes. The question arrives in its
   // own message, sometimes just after the status update, so whether we have it is part of the key.
   const q = local.questions[v.round];
-  const qstate = v.phase === 'question' ? `${q ? q.id : 'waiting'}:${local.mine[v.round] ? 'a' : ''}${v.locked ? 'l' : ''}${v.paused ? 'p' : ''}` : '';
+  const qstate = v.phase === 'question' ? `${q ? q.id : 'waiting'}:${local.mine[v.round] ? `a${local.mine[v.round].choice}` : ''}${v.locked ? 'l' : ''}${v.paused ? 'p' : ''}` : '';
   const key = `${v.phase}:${v.round}:${amHost}:${lang}:${qlang}:${qstate}:${ui.sheet}`;
   if (ui.stageKey !== key) {
     ui.stageKey = key;
@@ -1438,12 +1507,13 @@ function questionHTML(v, amHost) {
   const sec = sectionById[section];
   const unit = sec ? unitById[sec.unit] : null;
   const mine = local.mine[v.round];
-  const done = !!mine || v.locked;
+  const exam = !!v.exam;   // exam mode: no marking until Submit; the chosen option is only highlighted
+  const done = !exam && (!!mine || v.locked);
   const isM = !!q.math;   // a maths question: English only, formulas typeset after drawing
   const second = (text) => (alt ? `<span class="alt" lang="${altLang}">${esc(text)}</span>` : '');
   const optText = (o) => (isM ? mtext(o) : esc(o));
   const options = body.options.map((o, i) => {
-    let cls = '';
+    let cls = exam && mine && mine.choice === i ? 'chosen' : '';
     if (done) {
       if (i === q.answer) cls = 'right';
       else if (mine && mine.choice === i) cls = 'wrong';
@@ -1488,12 +1558,22 @@ function questionHTML(v, amHost) {
         </div>
         <h1 class="q-text ${isM ? 'q-math' : ''}" lang="${ql === 'hi' && !isM ? 'hi' : 'en'}">${isM ? mtext(body.q) : esc(body.q)}${alt ? second(alt.q) : ''}</h1>
         <div class="opts" lang="${ql === 'hi' ? 'hi' : 'en'}">${options}</div>
-        ${done ? '' : `<p class="keys-hint">${t('keysHint')}${runs ? t('keysPause') : ''}</p>`}
+        ${done ? '' : `<p class="keys-hint">${t(exam ? 'examKeys' : 'keysHint')}${runs ? t('keysPause') : ''}</p>`}
       </div>
-      <div class="q-side" id="feedback">${done ? feedbackHTML(q, body, mine, ql) : `<p class="side-wait">${DIYA_SVG}${t('sideWait')}</p>`}</div>
+      <div class="q-side" id="feedback">${done ? feedbackHTML(q, body, mine, ql)
+        : exam ? `<p class="side-wait">${DIYA_SVG}${t(mine ? 'examSaved' : 'examWait')}</p>${mine ? `<button class="btn exam-clear" data-action="exam-clear">✕ ${t('clearAnswer')}</button>` : ''}`
+          : `<p class="side-wait">${DIYA_SVG}${t('sideWait')}</p>`}</div>
     </section>
+    ${exam ? paletteHTML(v) : ''}
     <div class="next-area sticky-bar" id="next-area"></div>
     ${board}`;
+}
+
+// Exam mode: every question of the test, the answered ones marked, to jump to any of them.
+function paletteHTML(v) {
+  const n = Object.keys(local.mine).filter((r) => Number(r) <= v.total).length;
+  const cells = Array.from({ length: v.total }, (_, i) => i + 1).map((r) => `<button class="${local.mine[r] ? 'on' : ''}${r === v.round ? ' cur' : ''}" data-action="exam-goto" data-r="${r}" aria-label="${t('qOf', r, v.total)}">${r}</button>`).join('');
+  return `<details class="card palette" data-keep="palette" ${ui.paletteOpen ? 'open' : ''}><summary>${t('palette')} · ${t('answeredOf', n, v.total)}</summary><div class="jump">${cells}</div></details>`;
 }
 
 // The star that saves a question for revision.
@@ -1775,7 +1855,11 @@ function updateRegions(v, amHost) {
     // In a maths mock played alone, Next is there from the start, so a question can be left and the
     // paper goes on, as in the exam (owner's request, 26 November 2026); it turns gold once answered.
     const mock = v.solo && v.settings && v.settings.mq;
-    if (v.solo) nextHTML = doneMe ? `<button class="btn primary big" data-action="next">${nextLabel}</button>`
+    if (v.exam) {
+      // Exam mode: Back and Next at all times; on the last question Submit takes the place of Next.
+      nextHTML = `<div class="exam-nav"><button class="btn big" data-action="exam-back" ${v.round <= 1 ? 'disabled' : ''}>← ${t('back')}</button>${last
+        ? `<button class="btn primary big" data-action="submit">🏁 ${t('submit')}</button>` : `<button class="btn primary big" data-action="next">${t('nextShort')} ➜</button>`}</div>`;
+    } else if (v.solo) nextHTML = doneMe ? `<button class="btn primary big" data-action="next">${nextLabel}</button>`
       : mock ? `<button class="btn big" data-action="next">${nextLabel}</button>` : '';
     else if (amHost) nextHTML = `${status}<button class="btn big ${everyone ? 'primary' : ''}" data-action="next">${nextLabel}</button>`;
     else nextHTML = doneMe ? `${status}<p class="muted center">${t('waitNext', esc(hostName(v)))}<span class="dots"></span></p>` : '';
@@ -2711,7 +2795,8 @@ function mqPick(pool, count) {
   return [...shuffle(pool.filter((id) => !seen.has(id))), ...shuffle(pool.filter((id) => seen.has(id)))].slice(0, count);
 }
 function applyMq(s, spec) {
-  s.mq = { qids: spec.qids, order: spec.order || '' };
+  s.mq = { qids: spec.qids, order: spec.order || '', exam: !!spec.exam };
+  s.examNext = !!spec.exam;   // a mock played alone runs in exam mode (startQuiz)
   Object.assign(s.settings, { timer: 0, clock: spec.clock || 0, negative: spec.negative, mq: { title: spec.title, n: spec.qids.length, note: spec.note || '', clock: spec.clock || 0 } });
 }
 // Starts a maths quiz alone, or opens a room for it: friends join with the code and the host starts.
@@ -3101,6 +3186,16 @@ const actions = {
   },
   pick(btn) {
     const v = ui.view;
+    if (v && v.exam && v.phase === 'question' && !v.paused) {   // exam mode: choose or change, no marking yet
+      const choice = Number(btn.dataset.i);
+      const ms = Date.now() - (local.shownAt[v.round] || Date.now());
+      local.mine[v.round] = { choice, ms };
+      saveLocal();
+      buzz(15);
+      act({ type: 'exam-answer', round: v.round, choice, ms });
+      render();
+      return;
+    }
     if (!v || v.phase !== 'question' || v.locked || v.paused || local.mine[v.round]) return;
     const choice = Number(btn.dataset.i);
     const q = local.questions[v.round];
@@ -3161,13 +3256,13 @@ const actions = {
   'mq-paper'(btn) {
     const p = ((mq.index || {}).papers || []).find((x) => x.id === btn.dataset.id);
     if (!p || (ui.mqRoom && !readName())) return;
-    startMq({ qids: p.ns.map((n) => mqId(p.id, n)), title: p.title, clock: mqClock(p.ns.length, p.kind === 'expected' ? 0 : p.minutes), negative: p.negative, order: 'paper', note: p.kind === 'expected' ? 'expected paper' : 'past paper' });
+    startMq({ qids: p.ns.map((n) => mqId(p.id, n)), title: p.title, clock: mqClock(p.ns.length, p.kind === 'expected' ? 0 : p.minutes), negative: p.negative, order: 'paper', note: p.kind === 'expected' ? 'expected paper' : 'past paper', exam: true });
   },
   'gk-set'(btn) {
     const x = (((gkm.index || {}).sets) || []).find((y) => y.id === btn.dataset.id);
     if (!x || (ui.mqRoom && !readName())) return;
     const qids = Array.from({ length: x.n }, (_, i) => `gkm/${x.id}-${String(i + 1).padStart(3, '0')}`);
-    startMq({ qids, title: x.title, clock: mqClock(x.n, x.minutes), negative: x.negative, order: 'paper', note: 'GK mock' });
+    startMq({ qids, title: x.title, clock: mqClock(x.n, x.minutes), negative: x.negative, order: 'paper', note: 'GK mock', exam: true });
   },
   // The card opens at the bottom of the page and the page stays where it is (owner's request, 29 November 2026).
   gem() { ui.gemOpen = !ui.gemOpen; showBook(book.route, true); },
@@ -3176,13 +3271,13 @@ const actions = {
     if (!s || (ui.mqRoom && !readName())) return;
     let p;
     try { p = await loadGem(btn.dataset.id || s.practice.level); } catch { toast(t('broken')); return; }
-    startMq({ qids: p.questions.map((q) => q.id), title: p.paper.title, clock: mqClock(p.questions.length, p.paper.minutes), negative: p.paper.negative, order: 'paper', note: 'diamond paper' });
+    startMq({ qids: p.questions.map((q) => q.id), title: p.paper.title, clock: mqClock(p.questions.length, p.paper.minutes), negative: p.paper.negative, order: 'paper', note: 'diamond paper', exam: true });
   },
   'mq-mixed'(btn) {
     const s = mqSubject();
     if (!s || (ui.mqRoom && !readName())) return;
     const qids = mqPick(mqPool(s.practice.level), Number(btn.dataset.n));
-    startMq({ qids, title: `Mixed mock · ${s.practice.level}`, clock: mqClock(qids.length), negative: 0 });
+    startMq({ qids, title: `Mixed mock · ${s.practice.level}`, clock: mqClock(qids.length), negative: 0, exam: true });
   },
   'mq-unit'(btn) {
     const s = mqSubject();
@@ -3220,13 +3315,23 @@ const actions = {
     act({ type: 'settings', sections: next });
   },
   start: () => act({ type: 'start' }),
-  next: () => act({ type: 'next' }),
+  next() { act({ type: 'next' }); if (ui.view && ui.view.exam) window.scrollTo(0, 0); },
+  'exam-back'() { const v = ui.view; if (v && v.exam && v.round > 1) { act({ type: 'goto', round: v.round - 1 }); window.scrollTo(0, 0); } },
+  'exam-goto'(btn) { act({ type: 'goto', round: Number(btn.dataset.r) }); window.scrollTo(0, 0); },
+  'exam-clear'() {
+    const v = ui.view;
+    if (!v || !v.exam || !local.mine[v.round]) return;
+    delete local.mine[v.round];
+    saveLocal();
+    act({ type: 'exam-answer', round: v.round, choice: null });
+    render();
+  },
   pause: () => act({ type: 'pause' }),
   resume: () => act({ type: 'resume' }),
   submit() {
     const v = ui.view;
     if (!v || v.phase !== 'question') return;
-    askConfirm({ title: t(v.solo ? 'submitAsk' : 'submitAskAll'), text: t('submitNote'), yes: t('submit'), no: t('keepPlaying') })
+    askConfirm({ title: t(v.solo ? 'submitAsk' : 'submitAskAll'), text: t(v.exam ? 'examSubmitNote' : 'submitNote'), yes: t('submit'), no: t('keepPlaying') })
       .then((ok) => { if (ok && ui.view && ui.view.phase === 'question') act({ type: 'submit' }); });
   },
   again: () => act({ type: 'again' }),
@@ -3316,6 +3421,7 @@ document.addEventListener('toggle', (e) => {
   if (el.dataset.keep === 'menu') ui.menuOpen = el.open;
   if (el.dataset.keep === 'notes' && prefs.notes !== el.open) setPref('notes', el.open);
   if (el.dataset.keep === 'netcard') netView.card = el.open;
+  if (el.dataset.keep === 'palette') ui.paletteOpen = el.open;
   if (el.dataset.keep === 'net') { if (el.open) openNetDoor(el.dataset.net); else netView.open.delete(el.dataset.net); }
 }, true);
 
@@ -3335,8 +3441,10 @@ document.addEventListener('keydown', (e) => {
     if (btn && !btn.disabled) { e.preventDefault(); actions.pick(btn); }
     return;
   }
+  if (v.exam && key === 'arrowleft') { e.preventDefault(); actions['exam-back'](); return; }
   if (key === 'enter' || key === 'n' || key === 'arrowright') {
     if (key === 'enter' && on && on.closest('button, a, summary')) return; // the focused control acts on Enter itself
+    if (v.exam) { if (v.round < v.total) { e.preventDefault(); actions.next(); } return; }
     // Only once this player has answered (or the question is closed), so a stray key cannot skip a question.
     const ready = local.mine[v.round] || v.locked;
     if (ready && document.querySelector('#next-area [data-action="next"]')) { e.preventDefault(); actions.next(); }
