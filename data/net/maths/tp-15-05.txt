@@ -71,10 +71,10 @@ from the centre.
 The centre of gravity of a rod of length $l$, whose linear mass density varies as the cube of the distance from one end, is at what distance from that end?
 **Solution.** Density $\lambda = kx^3$, so the element at $x$ has mass $dm = kx^3\,dx$ (not $k\,dx$: the body is not uniform).
 $$\begin{aligned} \bar{x} &= \frac{\int_0^l x \cdot kx^3\,dx}{\int_0^l kx^3\,dx} \\ &= \frac{l^5/5}{l^4/4} = \boxed{\frac{4l}{5}}. \end{aligned}$$
-By the rule, $\frac{n + 1}{n + 2}l$ with $n = 3$. The options $\frac{3l}{4}$ ($n = 2$) and $\frac{l}{5}$ (measured from the wrong end) are the traps.
+By the rule, $\frac{n + 1}{n + 2}l$ with $n = 3$. Of the paper's options, $\frac{3l}{4}$ is the answer for $n = 2$, $\frac{l}{4}$ is that value from the other end, and $\frac{3l}{5}$ is a guess; measured from the far end the right point is at $\frac{l}{5}$.
 
 ! example | Question CG7 — area under a curve
-Find the CG of the area bounded by $y = x^2$, the $x$-axis and the ordinate $x = 3$.
+Find the CG of the region between the curve $y = x^2$ and the $x$-axis, from $x = 0$ to $x = 3$.
 **Solution.** Strips of height $y = x^2$, CG of each at height $\frac{y}{2}$. Area $= \int_0^3 x^2\,dx = 9$.
 $$\bar{x} = \frac{\int_0^3 x \cdot x^2\,dx}{9} = \frac{81/4}{9} = \boxed{\frac{9}{4}},$$
 $$\bar{y} = \frac{\int_0^3 \frac{1}{2}x^4\,dx}{9} = \frac{243/10}{9} = \boxed{\frac{27}{10}}.$$
@@ -146,6 +146,18 @@ $$\begin{aligned} \frac{2}{3}W \cdot GG' &= \frac{1}{3}W \cdot GG_1 \\ \Rightarr
 Five equal particles are placed at five of the six corners of a regular hexagon of circumradius $r$. How far from the centre is their CG?
 **Solution.** With a sixth equal particle $w$ at the empty corner $A$ the CG would be the centre $O$. So the five together balance the one about $O$: $5w \cdot OG = w \cdot r$, $\boxed{OG = \frac{r}{5}}$, on the side of $O$ away from $A$. In general $n - 1$ particles at the corners of a regular $n$-gon: $OG = \frac{r}{n - 1}$ (UP PGT 2004).
 
+! example | Question CG14 — an arc and a shell (expected papers)
+How far from the centre is the CG of (i) a uniform wire bent into an arc of a circle of radius $a$ whose ends make the angle $2\alpha$ at the centre, (ii) a thin uniform bowl in the shape of a hemisphere of radius $a$ (a hemispherical shell)?
+**Solution.** (i) Take the axis of symmetry as the $x$-axis; the element at angle $\theta$ has length $a\,d\theta$ and $x = a\cos\theta$:
+$$\begin{aligned} \bar{x} &= \frac{\int_{-\alpha}^{\alpha} a\cos\theta \cdot a\,d\theta}{\int_{-\alpha}^{\alpha} a\,d\theta} \\ &= \frac{2a^2\sin\alpha}{2a\alpha} = \boxed{\frac{a\sin\alpha}{\alpha}}. \end{aligned}$$
+With $\alpha = \frac{\pi}{2}$ (a semicircle) this is $\frac{2a}{\pi}$; with $\alpha = \frac{\pi}{4}$ (a quadrant) it is $\frac{2\sqrt{2}\,a}{\pi}$.
+(ii) Cut the shell by planes perpendicular to its axis. The zone between heights $z$ and $z + dz$ has area $2\pi a\,dz$, the same for every $z$, so the mass is spread evenly along the axis from $0$ to $a$: $\bar{z} = \boxed{\frac{a}{2}}$, not the solid hemisphere's $\frac{3a}{8}$.
+
+! example | Question CG15 — match the lists (expected paper)
+Match each uniform body in List I with the distance of its CG from the stated point in List II. List I: a. the curved surface of a right circular cone of height $h$, from the centre of its base; b. a solid paraboloid of revolution of height $h$, from its vertex; c. a sector of a circle of radius $a$ and angle $2\alpha$, from the centre; d. a quadrant of a circular disc of radius $a$, from the centre. List II: I. $\frac{2h}{3}$; II. $\frac{4\sqrt{2}\,a}{3\pi}$; III. $\frac{h}{3}$; IV. $\frac{2a\sin\alpha}{3\alpha}$.
+**Solution.** a. The ring of the curved surface at distance $x$ from the vertex has area $\propto x\,dx$, so the CG is $\frac{2h}{3}$ from the vertex, i.e. $\frac{h}{3}$ from the base: III. b. The cross-section of $y^2 = 4kx$ at $x$ has area $\pi y^2 \propto x$, so the CG is $\frac{2h}{3}$ from the vertex: I. c. Each thin triangle of the sector has its CG at $\frac{2}{3}$ of the radius, so the sector's CG is $\frac{2}{3}$ of the arc's $\frac{a\sin\alpha}{\alpha}$: IV. d. The quadrant's CG is $\left(\frac{4a}{3\pi}, \frac{4a}{3\pi}\right)$, at $\sqrt{2} \cdot \frac{4a}{3\pi}$ from the centre: II.
+Answer: $\boxed{\text{a – III, b – I, c – IV, d – II}}$. Pairing a with $\frac{2h}{3}$ (the distance from the vertex) is the usual slip.
+
 ## Stability of equilibrium
 
 ! addon | Stability of equilibrium (from the notes)
@@ -184,7 +196,7 @@ Masses of $1$, $2$ and $3$ kg are placed at $(0, 0)$, $(2, 0)$ and $(0, 3)$. Fin
 From a uniform disc of radius $2a$ a disc of radius $a$, touching it internally, is cut out. Find the CG of the remainder.
 ^ data/net/maths/fig/mech-cg-hole.svg | the disc of radius $2a$ (centre $O$) with the hole of radius $a$ (centre $C$) touching the rim; the remainder's CG $G$ is $\frac{a}{3}$ from $O$ on the side away from the hole
 **Solution.** Treat the hole as a negative mass. Areas $4\pi a^2$ (centre $O$) and $\pi a^2$ (centre at distance $a$). $\bar{x} = \frac{4\pi a^2 \cdot 0 - \pi a^2 \cdot a}{4\pi a^2 - \pi a^2} = -\frac{a}{3}$: the CG is $\boxed{\frac{a}{3}}$ from $O$, on the side away from the hole.
-Balance form: remainder $3\pi a^2$ at $G'$, hole $\pi a^2$ at $C$ with $OC = a$, so $3\pi a^2 \cdot OG' = \pi a^2 \cdot a$, $OG' = \frac{a}{3}$. The same working with a hole of radius $\frac{a}{2}$ in a disc of radius $a$ gives $\frac{a}{6}$ (an expected-paper question).
+Balance form (the whole disc has its CG at $O$): remainder $3\pi a^2$ at $G$, hole $\pi a^2$ at $C$ with $OC = a$, so $3\pi a^2 \cdot OG = \pi a^2 \cdot a$, $OG = \frac{a}{3}$. The same working with a hole of radius $\frac{a}{2}$ in a disc of radius $a$ gives $\frac{a}{6}$ (an expected-paper question).
 
 ? CG of a solid hemisphere of radius $a$? :: $\frac{3a}{8}$ from the centre.
 ? CG of a solid cone of height $h$? :: $\frac{h}{4}$ from the base ($\frac{3h}{4}$ from the vertex).
@@ -204,9 +216,9 @@ Balance form: remainder $3\pi a^2$ at $G'$, hole $\pi a^2$ at $C$ with $OC = a$,
 - The table of standard positions (cones, hemispheres, arcs, sectors).
 - CG of an arc or an area by integration (astroid, cardioid, parabola).
 - Stability of a body resting on a plane or on another body.
-- Counted on this topic: $23$ questions, $9$ from past papers (UP TGT 2016, 2021, 2026; UP PGT 2016, 2021; GIC 2021), $10$ in the expected papers, $4$ in the sealed papers. One or two questions in every TGT and PGT paper.
-- **A table value** (about $14$ of $23$): solid hemisphere $\frac{3a}{8}$ (UP TGT 2021), semicircular lamina $\frac{4a}{3\pi}$ (UP TGT 2016, 2021), cone $\frac{h}{4}$ from the base / $\frac{3h}{4}$ from the vertex (UP PGT 2016), hemispherical shell $\frac{a}{2}$, semicircular wire $\frac{2a}{\pi}$, hollow cone $\frac{h}{3}$, arc $\frac{a\sin\alpha}{\alpha}$ and sector, paraboloid $\frac{2h}{3}$, quadrant $\frac{4\sqrt{2}\,a}{3\pi}$. Increasingly as **match the lists** (four bodies against four distances) — one wrong pair spoils the answer.
-- **Composite or remainder bodies** (5): two spheres of radii $6$ and $3$ cm (UP TGT 2011 and UP PGT 2021, both $1$ cm), a disc with a hole, a triangle with $GBC$ removed (UP TGT 2003), $n - 1$ particles on a polygon (UP PGT 2004), a cone and hemisphere balanced on the common base.
+- Counted on this topic: $23$ questions, $9$ from past papers (UP TGT 2016, 2021, 2026; UP PGT 2016, 2021; GIC 2021), $10$ in the expected papers, $4$ in the sealed papers. In the UP papers: one or two in UP TGT 2016, 2021 and 2026, one to three in UP PGT 2016 and 2021, one in GIC 2021; none in UP TGT 2013 or UP PGT 2026.
+- **A table value** ($11$ of $23$): solid hemisphere $\frac{3a}{8}$ (UP TGT 2021), semicircular lamina $\frac{4a}{3\pi}$ (UP TGT 2016, 2021), cone $\frac{h}{4}$ from the base / $\frac{3h}{4}$ from the vertex (UP PGT 2016), hemispherical shell $\frac{a}{2}$, semicircular wire $\frac{2a}{\pi}$, hollow cone $\frac{h}{3}$, arc $\frac{a\sin\alpha}{\alpha}$ and sector, paraboloid $\frac{2h}{3}$, quadrant $\frac{4\sqrt{2}\,a}{3\pi}$. Increasingly as **match the lists** (four bodies against four distances) — one wrong pair spoils the answer.
+- **Composite or remainder bodies** ($6$): two spheres of radii $6$ and $3$ cm (UP TGT 2011 and UP PGT 2021, both $1$ cm), a disc with a hole, a triangle with $GBC$ removed (UP TGT 2003), $n - 1$ particles on a polygon (UP PGT 2004), a cone and hemisphere balanced on the common base.
 - **Integration** (3): rod with density $\propto x^3$ (GIC 2021), a solid of revolution that is a cone (UP PGT 2021), area under a parabola to $x = h$.
 - **Triangle**: lamina $\to$ centroid (UP TGT 2026), wire frame $\to$ incentre of the mid-point triangle.
 - **Stability**: once, hemisphere with its flat face on a sphere (UP PGT 2021), answered by $\frac{1}{h} > \frac{1}{\rho_1} + \frac{1}{\rho_2}$.

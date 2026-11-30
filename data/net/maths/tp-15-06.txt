@@ -28,7 +28,7 @@ $w$ is the weight per unit length of the chain and $\psi$ the angle of the tange
 ^ data/net/maths/fig/mech-catenary-normal.svg | at $P$ the normal meets the directrix at $Q$ with $PQ = \rho$; $M$ is the foot of the ordinate, and the perpendicular $MN$ from $M$ to the tangent has $MN = c$, $PN = s$
 
 ! check | Which relations are wrong
-The board's favourite question is "which relation is **not** true". Keep these straight: $s = c\tan\psi$, not $c\sin\psi$ (GIC 2021); $\sec\psi + \tan\psi = e^{x/c}$, not $e^{y/c}$ (UP PGT 2016); $y^2 = c^2 + s^2$, not $c^2 + x^2$; $y = c\cosh\frac{x}{c}$, not $c\sec x$, $c\sinh\frac{x}{c}$ or $c\tanh\frac{x}{c}$ (UP PGT 2016, 2021). The parabolic form $y \approx c + \frac{x^2}{2c}$ is an approximation for a tight chain only, never an answer to "the Cartesian equation of the catenary".
+The board's favourite question is "which relation is **not** true". Keep these straight: $s = c\tan\psi$, not $c\sin\psi$ (GIC 2021); $\sec\psi + \tan\psi = e^{x/c}$, not $e^{y/c}$ (UP PGT 2016); $y^2 = c^2 + s^2$, not $c^2 + x^2$; $y = c\cosh\frac{x}{c}$, not $c\cos\frac{x}{c}$, $c\sec x$, $c\sinh\frac{x}{c}$ or $c\tanh\frac{x}{c}$ (UP PGT 2016, 2021). The parabolic form $y \approx c + \frac{x^2}{2c}$ is an approximation for a tight chain only, never an answer to "the Cartesian equation of the catenary".
 
 ! example | Question Ca1 — standard
 A uniform chain of length $2l$ hangs between two points at the same level, and the sag at the middle is $k$. Prove that the parameter is $c = \frac{l^2 - k^2}{2k}$ and find the tension at a point of support.
@@ -47,7 +47,7 @@ The normal at a point $P$ of a common catenary meets the directrix at $Q$, and $
 **Solution.** $P$ is at height $y = c\sec\psi$ above the directrix and the normal makes the angle $\psi$ with the vertical (the tangent makes $\psi$ with the horizontal). So $PQ\cos\psi = y$, $PQ = y\sec\psi = c\sec^2\psi$. And $\rho = \frac{ds}{d\psi} = \frac{d}{d\psi}(c\tan\psi) = c\sec^2\psi$. Hence $\boxed{PQ = \rho}$. The options $c\sec\psi$ ($= y$, the ordinate) and $c\tan\psi$ ($= s$) are the lengths of other segments in the figure.
 
 ! example | Question Ca5 — the lowest tension given as a length of chain
-A uniform chain hangs from two pegs at the same level, each half of it $15$ m long. The horizontal pull at its lowest point is the weight of $8$ m of the chain. How far below the pegs is the lowest point, what is the pull on a peg, and how far apart are the pegs?
+A chain weighing $w$ per metre is hung from two pegs on a level line, with $15$ m of it on each side of the lowest point. There the horizontal pull equals the weight of $8$ m of this chain. How far below the pegs is the lowest point, what is the pull on a peg, and how far apart are the pegs?
 **Solution.** $T_0 = wc = 8w \Rightarrow c = 8$ m. At a peg $s = 15$ m, so
 $$y = \sqrt{c^2 + s^2} = \sqrt{64 + 225} = 17\ \text{m}.$$
 The lowest point is $y - c = \boxed{9\ \text{m}}$ below the pegs (the sag); the pull on a peg is $T = wy = \boxed{17w}$, the weight of $17$ m of chain. At a peg $x = c\log\frac{y + s}{c} = 8\log\frac{32}{8} = 8\log 4 \approx 11.09$ m, so the pegs are $2x = 16\log 4 \approx \boxed{22.2\ \text{m}}$ apart. Check: $c = \frac{l^2 - k^2}{2k} = \frac{225 - 81}{18} = 8$.
@@ -95,7 +95,7 @@ A wire is stretched between two posts $100$ m apart at the same level with a sag
 ? Relation between $T$, $T_0$ and the weight $W$ of the arc $AP$? :: $T^2 = T_0^2 + W^2$ (from $T\cos\psi = T_0$, $T\sin\psi = W$).
 ? $y + s$ in terms of $x$? :: $y + s = ce^{x/c}$; also $\sec\psi + \tan\psi = e^{x/c}$.
 ? The normal at $P$ meets the directrix at $Q$: $PQ = $? :: $\rho = c\sec^2\psi$, the radius of curvature at $P$.
-? Perpendicular from the foot of the ordinate to the tangent? :: Its length is $c$; the tangent from $P$ to that foot is $s$.
+? Perpendicular from the foot of the ordinate to the tangent? :: Its length is $c$; the tangent from $P$ to the foot $N$ of this perpendicular has length $s$.
 ? Which of $s = c\sin\psi$, $s = c\tan\psi$, $s = c\sinh\frac{x}{c}$ is wrong? :: $s = c\sin\psi$.
 ? Sag of a chain of length $2l$ with parameter $c$? :: $k = \sqrt{c^2 + l^2} - c$.
 ? Tight chain, span $2a$, sag $k$: $c$ and $T_0$? :: $c \approx \frac{a^2}{2k}$, $T_0 \approx \frac{wa^2}{2k}$.
@@ -104,12 +104,12 @@ A wire is stretched between two posts $100$ m apart at the same level with a sag
 - The equations of the catenary and the relations $y^2 = c^2 + s^2$, $T = wy$.
 - The parameter from the length and the sag; the tension at the supports.
 - The radius of curvature $\rho = c\sec^2\psi$.
-- Counted on this topic: $10$ questions, $6$ from past papers (UP PGT 2016 two, UP PGT 2021 two, GIC 2021 two), $2$ in the expected papers, $2$ in the sealed papers. A PGT favourite (one or two every PGT paper); in TGT it appears as a one-line formula.
+- Counted on this topic: $10$ questions, $6$ from past papers (UP PGT 2016 two, UP PGT 2021 two, GIC 2021 two), $2$ in the expected papers, $2$ in the sealed papers. A PGT topic: two each in UP PGT 2016, UP PGT 2021 and GIC 2021, none in UP PGT 2026 or GIC 2026; no past TGT paper has asked it, and the expected TGT papers ask a one-line formula ($T = wy$).
 - **The relations themselves** (6 of 10): the Cartesian equation (UP PGT 2016, 2021), "which relation is not true" (UP PGT 2016, GIC 2021), $y^2 = c^2 + s^2$, $T = wy$.
 - **The tension triangle** $T^2 - T_0^2 = W^2$ (GIC 2021, repeated in an expected paper).
 - **A property**: the normal from $P$ to the directrix equals $\rho$ (UP PGT 2021).
-- **A numerical chain**: length and $T_0$ given as a weight of chain, find the sag (sealed paper; Ca5 is the same type).
-- Rarely: the parameter from length and sag (Ca1), the tension at the supports, the tight-wire approximation.
+- **A numerical chain**: length and $T_0$ given as a weight of chain, find the sag (Ca5).
+- Not asked in these papers yet: the parameter from length and sag (Ca1), the tension at the supports, the tight-wire approximation.
 - **Traps**: $\sin\psi$ for $\tan\psi$; $e^{y/c}$ for $e^{x/c}$; $x^2$ for $s^2$; $y$ measured from the ground instead of the directrix; the sag is $y - c$, not $y$.
 
 ! recap | One-minute revision
@@ -117,7 +117,7 @@ A wire is stretched between two posts $100$ m apart at the same level with a sag
 - $T = wy$, $T\cos\psi = wc$, $T\sin\psi = ws$.
 - Sag $k$, length $2l$: $c = \frac{l^2 - k^2}{2k}$.
 - $T^2 = T_0^2 + W^2$; $y^2 = c^2 + s^2$; $y \pm s = ce^{\pm x/c}$; $\sec\psi + \tan\psi = e^{x/c}$.
-- $\rho = c\sec^2\psi = \frac{y^2}{c}$ = the normal $PQ$ to the directrix; perpendicular from the foot of the ordinate to the tangent $= c$, tangent to that foot $= s$.
+- $\rho = c\sec^2\psi = \frac{y^2}{c}$ = the normal $PQ$ to the directrix; perpendicular $MN$ from the foot of the ordinate to the tangent $= c$, and $PN = s$.
 - Sag $k = \sqrt{c^2 + l^2} - c$; tight chain $c \approx \frac{a^2}{2k}$, $y \approx c + \frac{x^2}{2c}$.
 
 & UP TGT & PGT Mathematics: Compiled Notes, Examples & Shortcut Tricks, chapter 15 (the full PDF is linked on the subject page)

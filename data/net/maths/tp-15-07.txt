@@ -36,7 +36,7 @@ In $I = I_G + Md^2$ one of the two parallel axes must pass through $G$, the cent
 ^ data/net/maths/fig/mech-mi-rect.svg | the rectangle $2a \times 2b$: $\frac{Mb^2}{3}$ about the central line parallel to the side $2a$, $\frac{Ma^2}{3}$ about the line parallel to $2b$, $\frac{M(a^2 + b^2)}{3}$ about the perpendicular axis through the centre
 
 ! check | Read the length and the side before you look up the table
-- The table's rod has length $l$. A rod of length $2l$ (UP PGT 2026) about its mid-point gives $\frac{M(2l)^2}{12} = \frac{Ml^2}{3}$, and about an end $\frac{4Ml^2}{3}$; the option $\frac{Ml^2}{12}$ is the trap, and $\frac{Ml}{3}$ has the wrong dimensions.
+- The table's rod has length $l$. A rod of length $2l$ (UP PGT 2026) about its mid-point gives $\frac{M(2l)^2}{12} = \frac{Ml^2}{3}$, and about an end $\frac{4Ml^2}{3}$. Copying the table's $\frac{Ml^2}{12}$ is the slip; of the paper's options $\frac{Ml^2}{6}$ is wrong, and $\frac{Ml}{3}$, $\frac{Ml}{6}$ have the wrong dimensions.
 - For the rectangle $2a \times 2b$ the axis **parallel to the side $2a$** uses the other half-side: $\frac{Mb^2}{3}$; parallel to $2b$: $\frac{Ma^2}{3}$. The lamina behaves like a rod of length $2b$ (or $2a$) about its middle.
 - "About a tangent" needs the parallel axes theorem from the **diameter** (tangent in the plane) or from the **axis** (tangent perpendicular to the plane); the two tangents give different answers for a disc ($\frac{5}{4}Ma^2$, $\frac{3}{2}Ma^2$).
 
@@ -63,13 +63,13 @@ Find the MI of a rod of mass $m$ and length $2l$ about a line through its mid-po
 $$I = \int_{-l}^{l} \frac{m}{2l}x^2\,dx = \frac{m}{2l} \cdot \frac{2l^3}{3} = \boxed{\frac{ml^2}{3}}.$$
 This is $\frac{m(2l)^2}{12}$: the table's $\frac{Ml^2}{12}$ with $l$ replaced by the full length $2l$. About an end: $\frac{ml^2}{3} + ml^2 = \frac{4ml^2}{3}$.
 
-! example | Question MI4 — the rectangle about a central line
+! example | Question MI4 — the rectangle about a central line (expected paper)
 Find the MI of a uniform rectangular lamina of mass $M$ and sides $2a$, $2b$ about the line through its centre parallel to the side $2a$.
 **Solution.** Cut the lamina into strips parallel to the axis. The strip at distance $y$ from it ($-b \leq y \leq b$) has mass $\frac{M}{2b}\,dy$, every point of it at distance $y$:
 $$I = \int_{-b}^{b} \frac{M}{2b}y^2\,dy = \frac{M}{2b} \cdot \frac{2b^3}{3} = \boxed{\frac{Mb^2}{3}}.$$
 About the line parallel to $2b$: $\frac{Ma^2}{3}$; perpendicular axes then give $\frac{M(a^2 + b^2)}{3}$ about the normal through the centre (Example 3).
 
-! example | Question MI5 — a triangle about a side
+! example | Question MI5 — a triangle about a side (expected paper)
 Find the MI of a uniform triangular lamina of mass $M$ about one side, $h$ being the altitude on that side. Deduce the MI about the line through the opposite vertex parallel to that side.
 **Solution.** Strips parallel to the side at distance $y$ from it have length $\propto (h - y)$, so mass $\propto (h - y)\,dy$:
 $$\begin{aligned} I &= M\,\frac{\int_0^h y^2(h - y)\,dy}{\int_0^h (h - y)\,dy} \\ &= M\,\frac{h^4/12}{h^2/2} = \boxed{\frac{Mh^2}{6}}. \end{aligned}$$
@@ -81,7 +81,7 @@ Show by slicing into discs that the MI of a solid sphere (mass $M$, radius $a$, 
 $$\begin{aligned} I &= \int_{-a}^{a} \frac{1}{2}\rho\pi(a^2 - x^2)^2\,dx \\ &= \frac{\rho\pi}{2} \cdot \frac{16a^5}{15} = \frac{8\pi\rho a^5}{15} = \boxed{\frac{2}{5}Ma^2}. \end{aligned}$$
 Hollow sphere (thin shell) about a diameter: $\frac{2}{3}Ma^2$ by the sum rule (UP PGT 2021); the shell is larger because all its mass is at the full distance $a$.
 
-! example | Question MI7 — the solid cone about its axis
+! example | Question MI7 — the solid cone about its axis (expected paper)
 Find the MI of a uniform solid right circular cone of mass $M$, base radius $a$ and height $h$ about its axis.
 **Solution.** Density $\rho = \frac{3M}{\pi a^2 h}$. The disc at distance $x$ from the vertex has radius $r = \frac{ax}{h}$, mass $\rho\pi r^2\,dx$ and MI $\frac{1}{2}(\rho\pi r^2\,dx)r^2$:
 $$\begin{aligned} I &= \frac{\rho\pi}{2}\int_0^h \frac{a^4x^4}{h^4}\,dx = \frac{\rho\pi a^4 h}{10} \\ &= \frac{3M}{\pi a^2 h} \cdot \frac{\pi a^4 h}{10} = \boxed{\frac{3}{10}Ma^2}. \end{aligned}$$
@@ -140,7 +140,7 @@ A solid cylinder has mass $4$ kg, radius $3$ cm and length $6$ cm. Find its MI a
 - The table of standard moments of inertia.
 - A shift by the parallel axes theorem; a diameter from the perpendicular axis.
 - The radius of gyration; Routh's rule.
-- Counted on this topic: $9$ questions, $3$ from past papers (UP PGT 2021 two, UP PGT 2026 one), $5$ in the expected papers, $1$ in the sealed papers. One question in nearly every PGT paper; it is not in the TGT syllabus.
+- Counted on this topic: $9$ questions, $3$ from past papers (UP PGT 2021 two, UP PGT 2026 one), $5$ in the expected papers, $1$ in the sealed papers. Asked in UP PGT 2021 (two) and UP PGT 2026 (one), not in UP PGT 2016 or the GIC papers; it is not in the TGT syllabus.
 - **A table value** (5 of 9): ring about its axis $Ma^2$ (UP PGT 2021), hollow sphere $\frac{2}{3}Ma^2$ (UP PGT 2021), rod of length $2l$ about its middle $\frac{Ml^2}{3}$ (UP PGT 2026), cone about its axis $\frac{3}{10}Ma^2$, and a **match-the-lists** of ring, disc, solid sphere and shell.
 - **One parallel shift** (2): disc about a tangent $\frac{5}{4}Ma^2$, sphere about a tangent $\frac{7}{5}Ma^2$.
 - **By integration** (2): rectangle about a central line $\frac{Mb^2}{3}$, triangle about a side $\frac{Mh^2}{6}$.
