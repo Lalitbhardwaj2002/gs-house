@@ -926,3 +926,14 @@ body .card.gem-card, body[data-subject='maths'] .card.gem-card {
 .gem-row .gem-go { width: 100%; margin-top: 6px; }
 .gem-card .gem-go { background: linear-gradient(135deg, #f8e7a8 0%, #e9c75a 40%, #b8860b 100%); color: #1d1606; border-color: #8a6a12; }
 .gem-card .gem-go:hover { filter: brightness(1.06); }
+
+/* ---------- exam mode of a mock played alone (owner's request, 30 November 2026) ---------- */
+.opt.chosen { border-color: var(--saffron); background: var(--soft); box-shadow: inset 0 0 0 1px var(--saffron); }
+.opt.chosen .opt-letter { background: var(--gold-fill); color: var(--on-gold); }
+.exam-nav { display: flex; gap: 10px; }
+.exam-nav .btn { flex: 1 1 0; }
+.exam-clear { margin-top: 10px; }
+.palette summary { cursor: pointer; font-weight: 700; color: var(--head); }
+.palette .jump { margin-top: 12px; }
+.palette .jump button.on { background: var(--gold-fill); color: var(--on-gold); border-color: var(--saffron); }
+.palette .jump button.cur { outline: 2px solid var(--saffron); outline-offset: 2px; }
