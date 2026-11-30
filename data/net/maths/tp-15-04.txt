@@ -10,7 +10,7 @@
 - **Coulomb's laws**: (i) opposes the tendency of motion; (ii) $F_L \propto$ normal reaction $N$; (iii) independent of the area of contact; (iv) $F_k < F_L$.
 - **Coefficient of friction** $\mu = \frac{F_L}{N}$ (no unit). **Angle of friction** $\lambda$: angle between the resultant reaction and the normal, $\tan\lambda = \mu$.
 - On an inclined plane: $N = W\cos\theta$, $F_L = \mu W\cos\theta$. **Angle of repose** (steepest angle at which a body rests) = angle of friction.
-- **Total reaction** $S = \sqrt{N^2 + F^2}$; at the limit $S = N\sec\lambda$, leaning $\lambda$ from the normal. **Cone of friction**: the total reaction can only lie within the cone of semi-vertical angle $\lambda$ about the normal, so a body rests exactly when the resultant of the other forces on it lies within this cone.
+- **Total reaction** $S = \sqrt{N^2 + F^2}$; at the limit $S = N\sec\lambda$, leaning $\lambda$ from the normal. **Cone of friction**: the total reaction can only lie within the cone of semi-vertical angle $\lambda$ about the normal, so a body rests exactly when the resultant of the other forces on it presses it against the surface at an angle of at most $\lambda$ to the normal.
 - **Does it slide?** On a plane at $\alpha$ the body rests by itself when $\tan\alpha \leq \mu$ ($\alpha \leq \lambda$); the friction then acting is $W\sin\alpha$, which is less than $\mu W\cos\alpha$ unless $\alpha = \lambda$.
 ^ data/net/maths/fig/mech-incline.svg | about to slide down: $W\sin\theta = \mu W\cos\theta \Rightarrow \tan\theta = \mu$
 
@@ -86,7 +86,7 @@ Plane at $\alpha$, angle of friction $\lambda$ ($\mu = \tan\lambda$), weight $W$
 ^ data/net/maths/fig/mech-incline-pull.svg | a body pulled up a rough plane at $\alpha$ by $P$ at $\theta$ to the plane: the friction $\mu N$ acts down the plane
 - **About to move up** (friction $\mu N$ down the plane): $P\cos\theta = W\sin\alpha + \mu(W\cos\alpha - P\sin\theta)$; with $\mu = \tan\lambda$ and multiplying by $\cos\lambda$,
 $$P = \frac{W\sin(\alpha + \lambda)}{\cos(\theta - \lambda)}.$$
-Least when $\theta = \lambda$: $P_{\min} = W\sin(\alpha + \lambda)$ (GIC $2026$). Along the plane ($\theta = 0$): $P = \frac{W\sin(\alpha + \lambda)}{\cos\lambda} = W(\sin\alpha + \mu\cos\alpha)$. Horizontal ($\theta = -\alpha$): $P = W\tan(\alpha + \lambda)$; no horizontal force can push the body up when $\alpha + \lambda \geq 90°$.
+Least when $\theta = \lambda$: $P_{\min} = W\sin(\alpha + \lambda)$ (GIC $2026$). Along the plane ($\theta = 0$): $P = \frac{W\sin(\alpha + \lambda)}{\cos\lambda}$, which is $W(\sin\alpha + \mu\cos\alpha)$. Horizontal ($\theta = -\alpha$): $P = W\tan(\alpha + \lambda)$; no horizontal force can push the body up when $\alpha + \lambda \geq 90°$.
 - **About to slide down**, the force just holding it ($\alpha > \lambda$; friction up the plane):
 $$P = \frac{W\sin(\alpha - \lambda)}{\cos(\theta + \lambda)},$$
 least $W\sin(\alpha - \lambda)$ at $\theta = -\lambda$ (tilted into the plane); along the plane $W(\sin\alpha - \mu\cos\alpha)$; horizontal $W\tan(\alpha - \lambda)$. If $\alpha \leq \lambda$ no force is needed.

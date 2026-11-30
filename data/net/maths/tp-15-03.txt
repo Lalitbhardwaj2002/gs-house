@@ -53,7 +53,7 @@ so $\boxed{P = Q}$. (By AM–GM, $\frac{P}{Q} + \frac{Q}{P} \geq 2$ with equalit
 - Like parallel forces $P$, $Q$, $R$ at $A$, $B$, $C$ have the resultant $P + Q + R$ acting through the point with position vector
 $$\frac{P\vec{A} + Q\vec{B} + R\vec{C}}{P + Q + R}$$
 (the centre of parallel forces: combine $P$ and $Q$ first, then with $R$).
-- It passes through the **centroid** exactly when $P = Q = R$ (GIC $2026$); through the **incentre** when $P : Q : R = a : b : c$ $= \sin A : \sin B : \sin C$; through the **circumcentre** when $P : Q : R = \sin 2A : \sin 2B : \sin 2C$; through the **orthocentre** when $P : Q : R = \tan A : \tan B : \tan C$ (the weights are the barycentric coordinates of these centres).
+- It passes through the **centroid** exactly when $P = Q = R$ (GIC $2026$); through the **incentre** when $P : Q : R = a : b : c$ $= \sin A : \sin B : \sin C$; through the **circumcentre** when they are as $\sin 2A : \sin 2B : \sin 2C$; through the **orthocentre** when $P : Q : R = \tan A : \tan B : \tan C$ (the weights are the barycentric coordinates of these centres).
 - Two of them, $P$ at $A$ and $Q$ at $B$, meet $AB$ at the point dividing it as $Q : P$; adding the third moves the point along the line to $C$.
 
 ! example | Example 4 — three like parallel forces at the vertices
@@ -61,11 +61,11 @@ Like parallel forces of $2$, $3$ and $4$ N act at $A(0, 0)$, $B(6, 0)$ and $C(0,
 **Solution.** $R = 2 + 3 + 4 = \boxed{9\ \text{N}}$, through the point with weights $2 : 3 : 4$:
 $$\bar{x} = \frac{2 \cdot 0 + 3 \cdot 6 + 4 \cdot 0}{9} = 2,$$
 $$\bar{y} = \frac{2 \cdot 0 + 3 \cdot 0 + 4 \cdot 9}{9} = 4,$$
-so the resultant acts through $\boxed{(2, 4)}$. (Check by moments about this point, only the $x$-distances counting for parallel vertical forces: $2(0 - 2) + 3(6 - 2) + 4(0 - 2) = 0$ ✓.)
+so the resultant acts through $\boxed{(2, 4)}$. (Check by moments about this point: for vertical forces the $x$-distances count, $2(0 - 2) + 3(6 - 2) + 4(0 - 2) = 0$ ✓; for horizontal forces the $y$-distances, $2(0 - 4) + 3(0 - 4) + 4(9 - 4) = 0$ ✓. The point does not depend on the direction of the forces.)
 
 ! example | Question P5 — asked in GIC 2026
 Three like parallel forces $P$, $Q$, $R$ act at the corners $A$, $B$, $C$ of a triangle. When does their resultant pass through the centroid?
-**Solution.** The resultant acts through $\frac{P\vec{A} + Q\vec{B} + R\vec{C}}{P + Q + R}$, which is the centroid $\frac{\vec{A} + \vec{B} + \vec{C}}{3}$ exactly when $\boxed{P = Q = R}$. (For the incentre the forces must be as the sides, $P : Q : R = a : b : c$; the options $Pa = Qb = Rc$ and $\frac{P}{a} = \frac{Q}{b} = \frac{R}{c}$ are the traps for the centroid question, and $1 : 1 : 1$ is the trap for the incentre question.)
+**Solution.** The resultant acts through $\frac{P\vec{A} + Q\vec{B} + R\vec{C}}{P + Q + R}$, which is the centroid $\frac{\vec{A} + \vec{B} + \vec{C}}{3}$ exactly when $\boxed{P = Q = R}$. (For the incentre the forces must be as the sides, $P : Q : R = a : b : c$; the options $Pa = Qb = Rc$ and $\frac{P}{a} = \frac{Q}{b} = \frac{R}{c}$ are the traps for the centroid question, and $1 : 1 : 1$ gives the incentre only in an equilateral triangle.)
 
 ! addon | Forces along the sides of a polygon; reducing a coplanar system
 - **Moments about the centre of a square** of side $a$ of forces along the sides taken in order: every side is at the distance $\frac{a}{2}$ and all four turn the same way, so $M = (F_1 + F_2 + F_3 + F_4)\frac{a}{2}$. The resultant force is $X = F_{AB} - F_{CD}$, $Y = F_{BC} - F_{DA}$ (page 15.1); if it is not zero the system is a single force at the distance $\frac{M}{R}$ from the centre.
@@ -95,7 +95,7 @@ It cuts the $x$-axis at $\boxed{\left(\tfrac{3}{2}, 0\right)}$ and the $y$-axis 
 
 ! check | The traps in the moment questions
 - "Forces represented by the sides of a triangle taken in order are in equilibrium" is for forces acting **at a point**. Forces acting **along** the sides have zero resultant but a moment $2k\Delta$: a couple. The option "equilibrium" or "$0$" is the trap.
-- The moment of a couple is the same about every point, including a point on the line of one of its forces; "zero" and "greatest about the mid-point of the arm" are traps.
+- The moment of a couple is the same about every point, including a point on the line of one of its forces: it is never zero and does not depend on where the point is taken.
 - Through the centroid needs equal forces; $P : Q : R = a : b : c$ gives the incentre, not the centroid.
 - About the centre of a square, forces along $AB$, $BC$, $CD$, $DA$ in order all turn the same way: add them, do not subtract (subtraction is for the resultant force, $F_{AB} - F_{CD}$).
 - Unlike forces: the resultant is outside, beyond the **larger** force; an answer inside $AB$ is wrong.
@@ -146,7 +146,7 @@ $$\Rightarrow \boxed{r\cot\theta = l\sin^2\theta}$$
 ! exam | What the exam asks
 - Measured on $15$ questions ($4$ past: UP PGT $2026$ twice, UP TGT $2026$, GIC $2026$; $8$ expected; $3$ sealed): about one question in each PGT paper, fewer in TGT papers.
 - **Two parallel forces** ($5$ of $15$): where the resultant of like forces acts ($AC = \frac{Q}{P + Q}AB$, with $6$ and $4$ N or $4$ and $6$ N); unlike forces, the resultant outside beyond the larger; the shift when like forces are interchanged; like forces $\frac{P}{Q}$ and $\frac{Q}{P}$ with resultant $2$ (PGT $2026$).
-- **Like forces at the vertices of a triangle** ($2$ of $15$): through the centroid (GIC $2026$, $P = Q = R$) or the incentre (sealed, $a : b : c$).
+- **Like forces at the vertices of a triangle** ($2$ of $15$): through the centroid (GIC $2026$, $P = Q = R$) or the incentre.
 - **Moments and couples** ($5$ of $15$): Varignon's theorem by name; the definition of a couple and that its moment is the same about every point (sealed); the sum of the moments of forces along the sides of a square about its centre; forces along the sides of a triangle reducing to a couple of moment $2\Delta$ (sealed).
 - **A rigid body** ($3$ of $15$): the beam on two supports (moments about one support); the conditions of equilibrium as a statement (TGT $2026$); two rods jointed and resting on a smooth circle (PGT $2026$).
 - The form: short numbers ($4$, $6$, $10$ N; $10$, $20$, $50$ cm) and a one-line lever rule, or a statement to recognise; the traps are "inside or outside", "centroid or incentre" and "couple or equilibrium".
