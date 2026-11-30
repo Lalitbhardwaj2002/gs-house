@@ -14,7 +14,7 @@
 - Three events: $P(A \cup B \cup C) = \sum P(A) - \sum P(A \cap B) + P(A \cap B \cap C)$.
 - **Complement rules (De Morgan)**: $P(A' \cap B') = 1 - P(A \cup B)$ (neither), $P(A' \cup B') = 1 - P(A \cap B)$ (not both). If $P(A')$ is given, first write $P(A) = 1 - P(A')$.
 - **Odds**: odds in favour of $A$ are $a : b$ means $P(A) = \frac{a}{a + b}$; odds against $A$ are $a : b$ means $P(A) = \frac{b}{a + b}$.
-- $A \subset B \Rightarrow P(A) \leq P(B)$; $P(A \cup B) \leq P(A) + P(B)$, with equality only for mutually exclusive events; $P(A \cap B) \geq P(A) + P(B) - 1$.
+- $A \subset B \Rightarrow P(A) \leq P(B)$; $P(A \cup B) \leq P(A) + P(B)$, with equality exactly when $P(A \cap B) = 0$ (as for mutually exclusive events); $P(A \cap B) \geq P(A) + P(B) - 1$.
 ^ data/net/maths/fig/prob-venn.svg | $A$ and $B$ in the sample space $S$: only $A$ ($A \cap B'$), both ($A \cap B$), only $B$ ($A' \cap B$)
 
 ! check | Conditions added
@@ -40,10 +40,11 @@ Three coins are tossed. Find the probability of getting at least one head.
 
 ! check | Condition added
 The count $6 - \lvert s - 7 \rvert$ holds only for $2 \leq s \leq 12$. Any other sum has no ways; there the formula gives $0$ or a negative number and must not be used.
+
 ! addon | Counting formulas the questions use
 - $n$ coins give $2^n$ equally likely outcomes, $n$ dice give $6^n$. All $n$ dice show the same number: $\frac{6}{6^n} = \frac{1}{6^{n-1}}$ (three dice: $\frac{1}{36}$, not $\frac{1}{6}$).
 - **Drawing $r$ objects together** ("together", "at random", "simultaneously": the same as one after another without replacement with the order ignored) from $a$ of one kind and $b$ of another: $n(S) = {}^{a+b}C_r$ and
-$$P(x \text{ of the first kind}) = \frac{{}^aC_x \cdot {}^bC_{r-x}}{{}^{a+b}C_r}.$$
+$$\begin{aligned} &P(x \text{ of the first kind}) \\ &= \frac{{}^aC_x \cdot {}^bC_{r-x}}{{}^{a+b}C_r}. \end{aligned}$$
 Both of one kind: $\frac{{}^aC_2}{{}^{a+b}C_2}$; "the same colour": add the two "both" cases; "at least one" by the complement.
 - **Numbers formed from digits** without repetition: $n!$ arrangements of $n$ digits. Divisible by $2$: last digit even; by $4$: the number formed by the last two digits is divisible by $4$; by $5$: last digit $0$ or $5$. Fix the end first, then arrange the rest.
 - **From $1, 2, \ldots, n$**: multiples of $k$ number $\lfloor n/k \rfloor$; "divisible by $k$ or $m$" is an addition-theorem question in which $A \cap B$ is the set of multiples of $\text{lcm}(k, m)$. There are $n - 1$ pairs and $n - 2$ triples of consecutive numbers.
@@ -65,7 +66,7 @@ Both of one kind: $\frac{{}^aC_2}{{}^{a+b}C_2}$; "the same colour": add the two 
 - **"Together" means without replacement**: $2$ mangoes from $10$ are ${}^{10}C_2 = 45$ equally likely pairs, not $10^2$ ordered pairs with repetition.
 - **One race, one winner**: "P, Q, R win with probabilities $\frac{1}{3}$, $\frac{1}{4}$, $\frac{1}{5}$" are mutually exclusive events, so $P(\text{none wins}) = 1 - \sum P$, **not** the product $\prod(1 - P)$, which needs independence. UP PGT 2021 asked exactly this and its own key took the product; the sum is right.
 - **Complements given**: with $P(\bar A) = \frac{1}{3}$ the addition theorem needs $P(A) = \frac{2}{3}$; adding the complements gives a wrong option that is offered.
-- **Common multiples**: divisible by $4$ or $6$ — the overlap is the set of multiples of $12$ (the lcm), not of $24$.
+- **Common multiples**: a multiple of $8$ or of $12$ — the overlap is the set of multiples of $24$ (the lcm), not of $96$ (the product).
 - **Bounds**: $P(A \cup B)$ is never more than $1$ and never less than $\max(P(A), P(B))$; an option like $1.1$ is a distractor.
 
 ## What it means
@@ -85,6 +86,7 @@ $P(A) = 0.5$, $P(B) = 0.4$, $P(A \cap B) = 0.2$. Find the probability that exact
 ! example | Example 3 — three events
 A number is chosen from $1$ to $30$. Find the probability that it is divisible by $2$, $3$ or $5$.
 **Solution.** Counts: $15 + 10 + 6 - 5 - 3 - 2 + 1 = 22$ (by $2$, $3$, $5$; by $6$, $10$, $15$; by $30$). $P = \frac{22}{30} = \boxed{\frac{11}{15}}$.
+
 ## From the question papers
 
 ! example | Example 4 — three coins
@@ -116,15 +118,15 @@ $P(A) = 0.35$, $P(B) = 0.5$, $P(A \cap B) = 0.15$. Find $P(A \cup B)$, $P(\text{
 **Solution.** $P(A \cup B) = 0.35 + 0.5 - 0.15 = \boxed{0.7}$; only $A$: $0.35 - 0.15 = \boxed{0.2}$; neither: $P(A' \cap B') = 1 - 0.7 = \boxed{0.3}$; exactly one: $0.35 + 0.5 - 0.3 = \boxed{0.55}$.
 
 ! example | Example 10 — complements, and mutually exclusive events
-(i) $P(\bar A) = \frac{1}{4}$, $P(\bar B) = \frac{1}{3}$ and $P(A \cap B) = \frac{1}{2}$. Find $P(A \cup B)$. (ii) $A$ and $B$ are mutually exclusive with $P(A) = 0.3$ and $P(B) = 0.45$. Find $P(A' \cap B')$.
+(i) $P(\bar A) = \frac{1}{4}$, $P(\bar B) = \frac{1}{3}$ and $P(A \cap B) = \frac{1}{2}$. Find $P(A \cup B)$. (ii) Every student of a college takes exactly one optional subject. A student chosen at random takes Music with probability $0.15$ and Art with probability $0.6$. Find the probability that the student takes neither Music nor Art.
 **Solution.** (i) $P(A) = \frac{3}{4}$, $P(B) = \frac{2}{3}$:
-$$P(A \cup B) = \frac{3}{4} + \frac{2}{3} - \frac{1}{2} = \frac{9 + 8 - 6}{12} = \boxed{\frac{11}{12}}.$$
-(ii) $P(A \cup B) = 0.3 + 0.45 = 0.75$, so $P(A' \cap B') = 1 - 0.75 = \boxed{0.25}$.
+$$\begin{aligned} P(A \cup B) &= \frac{3}{4} + \frac{2}{3} - \frac{1}{2} \\ &= \frac{9 + 8 - 6}{12} = \boxed{\frac{11}{12}}. \end{aligned}$$
+(ii) One subject each, so Music ($M$) and Art ($R$) are mutually exclusive: $P(M \cup R) = 0.15 + 0.6 = 0.75$, and $P(M' \cap R') = 1 - 0.75 = \boxed{0.25}$.
 
 ! example | Example 11 — three events with given numbers
 $P(A) = 0.4$, $P(B) = 0.3$, $P(C) = 0.2$, $P(A \cap B) = 0.1$, $P(B \cap C) = 0.05$, $P(C \cap A) = 0.1$ and $P(A \cap B \cap C) = 0.03$. Find the probability that at least one of $A$, $B$, $C$ occurs, and the probability that none occurs.
-**Solution.**
-$$\begin{aligned} &P(A \cup B \cup C) \\ &= (0.4 + 0.3 + 0.2) - (0.1 + 0.05 + 0.1) + 0.03 \\ &= 0.9 - 0.25 + 0.03 = \boxed{0.68}, \end{aligned}$$
+**Solution.** $\sum P(A) = 0.4 + 0.3 + 0.2 = 0.9$ and $\sum P(A \cap B) = 0.1 + 0.05 + 0.1 = 0.25$, so
+$$\begin{aligned} &P(A \cup B \cup C) \\ &= 0.9 - 0.25 + 0.03 = \boxed{0.68}, \end{aligned}$$
 and $P(\text{none}) = 1 - 0.68 = \boxed{0.32}$.
 
 ! example | Example 12 — one race, mutually exclusive winners
@@ -135,9 +137,9 @@ In a race the probabilities that the horses P, Q and R win are $\frac{1}{4}$, $\
 If a leap year is selected at random, what is the probability that it contains 53 Fridays? What is the probability that an ordinary year has 53 Sundays?
 **Solution.** Leap year: $366 = 52 \times 7 + 2$; the two extra days form one of the $7$ pairs Sun–Mon, …, Sat–Sun, and Friday lies in Thu–Fri and Fri–Sat: $\boxed{\frac{2}{7}}$. Ordinary year: one extra day, $\boxed{\frac{1}{7}}$.
 
-! example | Example 13 — divisible by one number or another
-An integer is chosen at random from $1$ to $100$. Find the probability that it is divisible by $6$ or by $8$.
-**Solution.** Multiples of $6$: $16$; of $8$: $12$; of both, i.e. of $\text{lcm}(6, 8) = 24$: $4$. $P = \frac{16 + 12 - 4}{100} = \frac{24}{100} = \boxed{\frac{6}{25}}$.
+! example | Example 13 — a multiple of one number or another
+Tickets numbered $1$ to $120$ are mixed and one is drawn. Find the probability that its number is a multiple of $8$ or of $12$.
+**Solution.** Multiples of $8$: $15$; of $12$: $10$; of both, i.e. of $\text{lcm}(8, 12) = 24$ (not of $96$): $5$. $P = \frac{15 + 10 - 5}{120} = \frac{20}{120} = \boxed{\frac{1}{6}}$.
 
 ! example | Example 14 — a number formed from digits
 A six-digit number is formed with the digits $1, 2, 3, 4, 5, 6$ without repetition. Find the probability that it is divisible by $4$.
@@ -167,9 +169,9 @@ A number $x$ is chosen at random from the first $20$ natural numbers. Find the p
 ? All three dice alike? :: $\frac{6}{216} = \frac{1}{36}$.
 
 ! exam | What the exam asks
-- Cards, dice and coins: direct counting. The commonest form — two coins both heads (UP TGT 2026, LT Grade 2025), three coins "at least one" (GIC 2021), three dice alike or "at least one 3" (DSSSB 2018, UP TGT 2016), a sum or a doublet, a king or a heart. Expect two such questions in a TGT paper.
+- Cards, dice and coins: direct counting. The commonest form — two coins both heads (UP TGT 2026, LT Grade 2025), three coins "at least one" (GIC 2021), three dice alike or "at least one 3" (DSSSB 2018, UP TGT 2016), a sum or a doublet, a king or a heart (expected papers), A's die beats B's (UP PGT 2021). About one such question in each TGT paper.
 - The addition theorem; "only A", "exactly one", "at least one". With given decimals (UP TGT 2026), with complements given (LT Grade 2025), "neither" for mutually exclusive events.
-- Three events by inclusion and exclusion. Divisibility counts ("by 4 or by 6", "by 2, 3 or 5") and given decimals.
+- Three events by inclusion and exclusion. With given decimals (expected paper); divisibility counts "by $k$ or by $m$", where the overlap is the multiples of the lcm.
 - Drawing balls together, ${}^nC_r$ ratios: both good, one red and two white, the same colour, exactly one red (UP TGT 2005, LT Grade 2018 and 2025, GIC 2026) — one question in most recent papers.
 - Leap year, 53 Sundays or Fridays (UP TGT 2013, GIC 2021); numbers formed from digits and consecutive numbers (UP PGT 2021, UP TGT 2021); a letter of a word; a race with mutually exclusive winners (UP PGT 2021); PGT: an inequality in $x$ (DSSSB 2021).
 
