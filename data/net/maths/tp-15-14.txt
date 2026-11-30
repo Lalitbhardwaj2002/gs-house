@@ -109,10 +109,10 @@ A particle moves under the central force $P = \frac{\mu}{r^3}$ and is projected 
 $$\frac{d^2u}{d\theta^2} = -\left(1 - \frac{\mu}{h^2}\right)u,$$
 with $u = \frac{1}{a}$ and $\frac{du}{d\theta} = 0$ at $\theta = 0$ (the apse). Three cases:
 $$\begin{aligned} h^2 > \mu:\ & u = \frac{1}{a}\cos k\theta,\ k^2 = 1 - \frac{\mu}{h^2}; \\ h^2 = \mu:\ & u = \frac{1}{a},\ \text{the circle } r = a; \\ h^2 < \mu:\ & u = \frac{1}{a}\cosh k\theta,\ k^2 = \frac{\mu}{h^2} - 1. \end{aligned}$$
-$\boxed{r\cos k\theta = a,\quad r = a,\quad r\cosh k\theta = a}$ respectively. Only the circle is closed; the third curve spirals in to the centre. The same law gives quite different paths according to the speed of projection — which is why "every central orbit is closed" is a false statement.
+$\boxed{r\cos k\theta = a,\quad r = a,\quad r\cosh k\theta = a}$ respectively. Only the circle is closed; the third curve spirals in to the centre. The same law gives quite different paths according to the speed of projection, and a central orbit need not be closed.
 
 ! example | Example 7 — Kepler's third law in numbers
-The mean distance of a planet from the sun is $4$ times that of the earth. Find its period of revolution. If the radius of a satellite's circular orbit is made $4$ times larger, how do its period and speed change?
+The mean distance of a planet from the sun is $4$ times that of the earth. Find its period of revolution. If the radius of a satellite's circular orbit is multiplied by $4$, how do its period and speed change?
 **Solution.** $T^2 \propto a^3$, so $\frac{T}{1\ \text{year}} = 4^{3/2} = \boxed{8}$: the period is $8$ years. For the circular orbit $T = 2\pi\sqrt{\frac{r^3}{\mu}}$, again $\boxed{8}$ times longer, while $v = \sqrt{\frac{\mu}{r}}$ becomes $\boxed{\frac{1}{2}}$ of its value.
 
 ! example | Example 8 — the ellipse about its centre
@@ -141,8 +141,8 @@ an ellipse with centre $O$ (any other projection only turns the axes). Both coor
 - The law of force for a given orbit (circle through the pole, cardioid, spiral, conic).
 - Speed and period in the inverse-square orbit; Kepler's laws.
 - Escape and circular velocities.
-- **The measured pattern. The law of force for a given orbit** — four of the five questions on this topic (DSSSB PGT 2021 and the expected papers): the cardioid $r = a(1 \pm \cos\theta)$ ($\frac{1}{r^4}$, asked twice), the equiangular spiral $r = ae^{k\theta}$ ($\frac{1}{r^3}$), and a curve given directly as $u = f(\theta)$ such as $\frac{a}{r} = \theta^2 + b$ (a two-term answer). The options are the neighbouring powers $\frac{1}{r^2}$, $\frac{1}{r^3}$, $\frac{1}{r^4}$, $\frac{1}{r^5}$, or the same two terms in a different order.
-- **Which statements about a central orbit are true**: $r^2\dot{\theta} = h$, the orbit equation, the inverse-square law giving a conic with a focus at the centre, and whether every central orbit is closed (it is not).
+- **The measured pattern. The law of force for a given orbit** — four of the five questions on this topic (DSSSB PGT 2021 and an expected paper): the cardioid $r = a(1 \pm \cos\theta)$ ($\frac{1}{r^4}$, asked twice), the equiangular spiral $r = ae^{k\theta}$ ($\frac{1}{r^3}$), and a curve given directly as $u = f(\theta)$ such as $\frac{a}{r} = \theta^2 + b$ (a two-term answer). The options are the neighbouring powers $\frac{1}{r^2}$, $\frac{1}{r^3}$, $\frac{1}{r^4}$, $\frac{1}{r^5}$, or the same two terms in a different order.
+- **Statements on the general theory** (one question): what holds under every central force ($h$ constant, the orbit equation) set against what holds only for a particular law (the conic of the inverse-square law, a closed path).
 - Expect also the textbook companions: speed and period in the inverse-square orbit, the nature of the orbit from the speed of projection, escape and circular velocities, Kepler's laws, the force $\mu r$ (ellipse about the centre), the pedal form.
 
 ! recap | One-minute revision

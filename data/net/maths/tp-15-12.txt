@@ -36,7 +36,7 @@ The real part of each bracket is the radial component, the imaginary part the tr
 ! check | The options the board sets against the right one
 - $r\dot{\theta}$ is the transverse **velocity**; $r\dot{\theta}^2$ is a piece of the radial **acceleration**; $r^2\dot{\theta}$ is neither (it is $h$, twice the areal velocity). Count the time-derivatives: a velocity has one, an acceleration two.
 - The transverse acceleration is $r\ddot{\theta} + 2\dot{r}\dot{\theta}$, with a **plus** sign and $\dot{r}$ (not $r$) in the second term; $\ddot{s}$ and $\frac{v^2}{\rho}$ are the tangential and normal components, a different resolution.
-- If the transverse acceleration is always zero, it is $r^2\dot{\theta}$ that stays constant, not $r\dot{\theta}$ nor $\dot{\theta}$: the step is $\frac{d}{dt}(r^2\dot{\theta}) = 0$.
+- With no transverse acceleration the conserved quantity is $h = r^2\dot{\theta}$, from $\frac{d}{dt}(r^2\dot{\theta}) = 0$; the angular velocity itself, $\dot{\theta} = \frac{h}{r^2}$, still changes with $r$.
 
 ! example | Question RT1 — from the notes
 A particle describes the curve $r = ae^{\theta}$ with constant angular velocity $\omega$. Show that its radial acceleration is zero and find the transverse acceleration.
@@ -80,7 +80,7 @@ $$a_\theta = r\ddot{\theta} + 2\dot{r}\dot{\theta} = 2 + 4 = 6,$$
 so $a = \sqrt{4 + 36} = \boxed{2\sqrt{10}\ \text{m/s}^2}$; $\boxed{a_r = -2,\ a_\theta = 6\ \text{m/s}^2}$.
 
 ! example | Example 4 — the general equiangular spiral with constant angular velocity
-A particle describes the equiangular spiral $r = ae^{\theta\cot\alpha}$ with constant angular velocity $\omega$. Find the magnitude and direction of its acceleration.
+A point moves on the curve $r = ae^{\theta\cot\alpha}$ so that its radius vector turns at the uniform rate $\omega$. Show that its acceleration varies as its distance from the pole, and find the angle the acceleration makes with the radius vector.
 **Solution.** $\dot{r} = r\omega\cot\alpha$, $\ddot{r} = r\omega^2\cot^2\alpha$, $\ddot{\theta} = 0$.
 $$a_r = r\omega^2\cot^2\alpha - r\omega^2 = r\omega^2(\cot^2\alpha - 1),$$
 $$a_\theta = 2\dot{r}\dot{\theta} = 2r\omega^2\cot\alpha.$$
@@ -121,8 +121,8 @@ using $y^2 + \frac{b^2c^2t^2}{a^2} = b^2$. Hence $\ddot{y} = -\frac{b^4c^2}{a^2y
 ? Path when the radial and transverse velocities are proportional? :: An equiangular spiral $r = Ae^{k\theta}$.
 ? Angle $\phi$ of the velocity with the radius vector? :: $\tan\phi = \frac{r\dot{\theta}}{\dot{r}} = r\frac{d\theta}{dr}$; $v_r = v\cos\phi$, $v_\theta = v\sin\phi$.
 ? Angular velocity about $O$ of a particle with speed $v$, $p$ the perpendicular from $O$ on the tangent? :: $\dot{\theta} = \frac{pv}{r^2}$; $r^2\dot{\theta} = pv$ is twice the areal velocity.
-? When is $r^2\dot{\theta}$ constant? :: Exactly when $a_\theta = 0$ (a force always directed to $O$); then $h = r^2\dot{\theta}$ is twice the areal velocity — it is $r^2\dot{\theta}$, not $r\dot{\theta}$ or $\dot{\theta}$, that is conserved.
-? Acceleration on $r = ae^{\theta\cot\alpha}$ described with constant angular velocity $\omega$? :: $r\omega^2\csc^2\alpha$, at the angle $2\alpha$ with the radius vector.
+? When is $r^2\dot{\theta}$ constant? :: Exactly when $a_\theta = 0$ (a force always directed to $O$); then $h = r^2\dot{\theta}$ is twice the areal velocity, while $\dot{\theta} = \frac{h}{r^2}$ varies.
+? Acceleration on $r = ae^{\theta\cot\alpha}$ when the radius vector turns uniformly at the rate $\omega$? :: $r\omega^2\csc^2\alpha$, at the angle $2\alpha$ with the radius vector.
 ? Ellipse described under a force always directed towards the major axis? :: $F \propto \frac{1}{y^3}$, $y$ the distance from that axis.
 ? Memory aid for the four components? :: $z = re^{i\theta}$: $\dot{z}e^{-i\theta} = v_r + i\,v_\theta$ and $\ddot{z}e^{-i\theta} = a_r + i\,a_\theta$.
 
@@ -132,8 +132,8 @@ using $y^2 + \frac{b^2c^2t^2}{a^2} = b^2$. Hence $\ddot{y} = -\frac{b^4c^2}{a^2y
 - Paths from conditions on the components (equiangular spiral, circle).
 - **The measured pattern. Recall of one component formula** — the commonest form, TGT and PGT, three of the eight questions on this topic: the transverse velocity $r\dot{\theta}$, the radial acceleration $\ddot{r} - r\dot{\theta}^2$, the transverse acceleration $r\ddot{\theta} + 2\dot{r}\dot{\theta}$, each set against look-alikes ($r\dot{\theta}^2$, $r^2\dot{\theta}$, a minus sign, $\ddot{s}$, $\frac{v^2}{\rho}$).
 - **The path from a condition on the components** (GIC 2021, repeated in an expected paper): radial and transverse velocities proportional — the equiangular spiral.
-- **Accelerations on a given curve with constant angular velocity**: $r = ae^{\theta}$ (radial zero, transverse $2r\omega^2$), the spiral of Archimedes, a circle.
-- **What stays constant when the transverse acceleration vanishes**: $r^2\dot{\theta}$.
+- **Accelerations on a given curve with constant angular velocity** (one question): the spirals of RT1, Example 1 and Example 4; a circle.
+- **The consequence of a zero transverse acceleration** (one question): the step $\frac{d}{dt}(r^2\dot{\theta}) = 0$ that opens central orbits.
 - **Motion in a plane under a force parallel to a fixed line** (DSSSB PGT 2021): the ellipse under a force towards the major axis, $F \propto \frac{1}{y^3}$.
 - The stems are short and formula-level; one line of working decides each, and the options are built from the right formula with one term, sign or power changed.
 
