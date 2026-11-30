@@ -14,6 +14,7 @@
 
 ! check | A condition added
 Here $X$ takes finitely many (or countably many) values: a discrete random variable. For infinitely many values the sums must converge (absolutely) for the mean and variance to exist.
+
 ! addon | Checking and completing a distribution
 - A function $P(X = x)$ is a probability distribution iff every value is $\geq 0$ **and** the values add to $1$. $\frac{x - 2}{5}$ at $x = 1$ is negative: rejected at once, whatever the total; $\frac{x^2}{25}$ for $x = 1, \ldots, 4$ totals $\frac{30}{25}$: rejected; $\frac{1}{4}$ for $x = 1, \ldots, 4$ (the uniform distribution) qualifies (DSSSB PGT 2021).
 - An unknown constant comes from $\sum p_i = 1$. Infinitely many values need a series: $\sum_{x=0}^{\infty} \frac{\lambda^x}{x!} = e^{\lambda}$, so $P(X = x) = \frac{K}{x!}$ needs $K = \frac{1}{e}$ (DSSSB PGT 2021); $\sum_{x=0}^{\infty} r^x = \frac{1}{1 - r}$ and $\sum_{x=1}^{\infty} r^x = \frac{r}{1 - r}$ for $0 < r < 1$.
@@ -83,6 +84,7 @@ $X$ takes the values $0, 1, 2, 3$ with probabilities $k$, $2k$, $3k$, $4k$. Find
 ! example | Example 2 — is the game fair?
 A player pays ₹5 to throw a die and receives ₹(the number shown). Find the expected gain. Is the game fair?
 **Solution.** Expected receipt $= \frac{1 + 2 + \cdots + 6}{6} = 3.5$, so the expected gain is $3.5 - 5 = \boxed{-1.5}$, a loss of ₹1.50 per throw. A game is fair when the expected gain is $0$, so this game is **not** fair; a fee of ₹3.50 would make it fair.
+
 ## From the question papers
 
 ! example | Example 3 — is it a probability distribution?
@@ -116,7 +118,7 @@ $X$ is uniformly distributed on $[0, 4]$. Find its mean, its variance and $P(1 <
 ? Mean of a discrete random variable? :: $E(X) = \sum x_ip_i$.
 ? Quick formula for the variance? :: $E(X^2) - [E(X)]^2$.
 ? Conditions on a probability distribution? :: $p_i \geq 0$ and $\sum p_i = 1$.
-? Two tests for a probability distribution? :: Every value $\geq 0$ and the values add to $1$.
+? $P(X = x) = \frac{K}{x!}$, $x = 0, 1, 2, \ldots$: the constant $K$? :: $\frac{1}{e}$, because $\sum_{x \geq 0} \frac{1}{x!} = e$.
 ? $E(aX + b)$ and $\text{Var}(aX + b)$? :: $aE(X) + b$ and $a^2\,\text{Var}(X)$.
 ? Does $E(X + Y) = E(X) + E(Y)$ need independence? :: No, never; $\text{Var}(X + Y) = \text{Var}X + \text{Var}Y$ does.
 ? Mean and variance of a density $f$? :: $\int xf\,dx$ and $\int x^2f\,dx - \mu^2$.
@@ -131,7 +133,7 @@ $X$ is uniformly distributed on $[0, 4]$. Find its mean, its variance and $P(1 <
 ! recap | One-minute revision
 - $p_i \geq 0$, $\sum p_i = 1$.
 - $\mu = \sum x_ip_i$; $\sigma^2 = \sum x_i^2p_i - \mu^2$.
-- Test: $p_i \geq 0$, $\sum p_i = 1$; infinitely many values: $\sum \frac{\lambda^x}{x!} = e^{\lambda}$, $\sum_{x \geq 0} r^x = \frac{1}{1 - r}$.
+- An unknown constant from $\sum p_i = 1$; infinitely many values: $\sum \frac{\lambda^x}{x!} = e^{\lambda}$, $\sum_{x \geq 0} r^x = \frac{1}{1 - r}$ ($0 < r < 1$).
 - $E(aX + b) = aE(X) + b$, always linear; $\text{Var}(aX + b) = a^2\text{Var}X$; $\text{Var}(X + Y) = \text{Var}X + \text{Var}Y$ only if independent.
 - Density: $\int f = 1$, $\mu = \int xf$, $\sigma^2 = \int x^2f - \mu^2$; uniform on $[a, b]$: $\frac{a + b}{2}$ and $\frac{(b - a)^2}{12}$.
 

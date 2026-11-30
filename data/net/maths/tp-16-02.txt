@@ -16,12 +16,13 @@
 
 ! check | Conditions added
 $P(A|B)$ needs $P(B) > 0$, and the form $\frac{n(A \cap B)}{n(B)}$ needs equally likely outcomes. Two mutually exclusive events with non-zero probabilities are never independent ($P(A \cap B) = 0 \neq P(A)P(B)$). The test $P(F|E) = P(F)$ needs $P(E) > 0$; the product test works always. In the "at least one" formula the $n$ events must be mutually independent; pairwise independence is not enough (Example 1 below).
+
 ! addon | More properties the questions test
 - $P(A|B) + P(A'|B) = 1$: given $B$, either $A$ happens or it does not.
 - $A \subset B$: $P(B|A) = 1$ and $P(A|B) = \frac{P(A)}{P(B)}$ ("both aces, given at least one ace": both aces $\subset$ at least one ace).
 - $P(A|\bar B) = \frac{P(A \cap \bar B)}{P(\bar B)}$, that is
-$$\begin{aligned} P(A|\bar B) &= \frac{P(A) - P(A \cap B)}{1 - P(B)}, \ P(\bar A|\bar B) &= \frac{1 - P(A \cup B)}{1 - P(B)}. \end{aligned}$$
-- When $P(A)$, $P(B)$ and $P(A \cup B)$ are given, first find $P(A \cap B) = P(A) + P(B) - P(A \cup B)$. If it equals $P(A)P(B)$ the events are independent, and every conditional probability of $A$ is just $P(A)$.
+$$\begin{aligned} P(A|\bar B) &= \frac{P(A) - P(A \cap B)}{1 - P(B)}, \\ P(\bar A|\bar B) &= \frac{1 - P(A \cup B)}{1 - P(B)}. \end{aligned}$$
+- When $P(A)$, $P(B)$ and $P(A \cup B)$ are given, first find $P(A \cap B) = P(A) + P(B) - P(A \cup B)$. If it equals $P(A)P(B)$ the events are independent, and then $P(A|B) = P(A|\bar B) = P(A)$.
 - Independent $A$, $B$: $P(A \cup B) = P(A) + P(B) - P(A)P(B)$, i.e. $1 - P(A')P(B')$; so $P(B)$ follows from $P(A)$ and $P(A \cup B)$.
 - With positive probabilities, $P(A|B) = P(A)$, $P(B|A) = P(B)$ and $P(A \cap B) = P(A)P(B)$ are equivalent. Mutually exclusive events with positive probabilities are never independent; $A$, $B$ independent $\Rightarrow$ $A$ and $\bar B$, $\bar A$ and $\bar B$ independent.
 
@@ -37,11 +38,11 @@ For equally likely outcomes $P(A|B) = \frac{n(A \cap B)}{n(B)}$: list the outcom
 ^ data/net/maths/fig/prob-reduced.svg | three coins, given at least two heads: $4$ outcomes remain, one of them HHH, so $P(\text{all heads} \mid \text{at least two}) = \frac{1}{4}$
 
 ! check | Traps the questions set
-- **Independence is assumed, not stated**: "A solves with probability $\frac{1}{2}$, B with $\frac{3}{4}$" — multiply. But one race with one winner, or one card that is both an ace and a spade, are not independent events.
+- **Independence is assumed, not stated**: "A solves with probability $\frac{1}{2}$, B with $\frac{3}{4}$" — multiply. But the winners of one race (mutually exclusive) and two draws without replacement are not independent, while "ace" and "spade" for one card are ($\frac{1}{52} = \frac{1}{13} \cdot \frac{1}{4}$): test with the product, do not guess.
 - **"Either A or B fails"** is $P(A \cup B)$ and includes both failing: $0.2 + 0.3 - 0.2 \times 0.3 = 0.44$ (UP TGT 2021), not $0.2 + 0.3 = 0.5$ and not "exactly one" $= 0.38$.
 - **A given condition cuts the sample space**: "at least two heads in three tosses" leaves four outcomes, so $P(\text{all heads}) = \frac{1}{4}$, not $\frac{1}{2}$.
 - **$P(A|B)$ versus $P(B|A)$**: the denominator is the probability of the **given** event.
-- **The second draw alone**: without replacement $P(\text{second is white}) = P(\text{first is white}) = \frac{4}{7}$ in UP TGT 2009, not $\frac{4}{6}$ or $\frac{3}{6}$.
+- **The second draw alone**: without replacement $P(\text{second white}) = P(\text{first white}) = \frac{4}{7}$ in UP TGT 2009, not $\frac{4}{6}$ or $\frac{3}{6}$.
 
 ! example | Question I1 — RS Aggarwal Ex.1
 Let $E_1, E_2$ be two events with $P(E_1) = \frac{4}{7}$, $P(E_2) = \frac{1}{4}$. Find (i) $P(E_1 \text{ or } E_2)$ if they are mutually exclusive, (ii) $P(E_1 \text{ and } E_2)$ if they are independent.
@@ -135,6 +136,7 @@ Two fair coins are tossed. $A$: first is a head; $B$: second is a head; $C$: exa
 ! example | Example 2 — drawing without replacement
 Two cards are drawn one after the other without replacement. Find the probability that both are aces.
 **Solution.** Multiplication theorem: $P = \frac{4}{52} \cdot \frac{3}{51} = \boxed{\frac{1}{221}}$ (the second factor is conditional on the first ace).
+
 ## From the question papers
 
 ! example | Example 3 — odds, both try
@@ -148,11 +150,11 @@ A problem is given to three students whose chances of solving it are $\frac{1}{3
 
 ! example | Example 5 — either fails, exactly one fails
 The probability that A fails an examination is $0.25$ and that B fails is $0.3$, independently. Find the probability that (i) at least one of them fails, (ii) exactly one fails, (iii) both pass.
-**Solution.** (i) $1 - 0.75 \times 0.7 = 1 - 0.525 = \boxed{0.475}$ (equivalently $0.25 + 0.3 - 0.075$). (ii) $0.25 \times 0.7 + 0.75 \times 0.3 = 0.175 + 0.225 = \boxed{0.4}$. (iii) $0.75 \times 0.7 = \boxed{0.525}$.
+**Solution.** (i) $1 - 0.75 \times 0.7 = 1 - 0.525 = \boxed{0.475}$ (equivalently $0.25 + 0.3 - 0.075$). (ii) $0.25 \times 0.7 + 0.75 \times 0.3$, i.e. $0.175 + 0.225 = \boxed{0.4}$. (iii) $0.75 \times 0.7 = \boxed{0.525}$.
 
 ! example | Example 6 — three draws without replacement, in a given order
-A bag has $4$ red, $5$ white and $3$ blue balls. Three balls are drawn one by one without replacement. Find the probability that they are red, white and blue (i) in that order, (ii) in any order.
-**Solution.** (i) $\frac{4}{12} \cdot \frac{5}{11} \cdot \frac{3}{10} = \frac{60}{1320} = \boxed{\frac{1}{22}}$. (ii) The three colours can come in $3! = 6$ orders, each with the same probability: $6 \times \frac{1}{22} = \boxed{\frac{3}{11}}$. Check by combinations: $\frac{4 \times 5 \times 3}{{}^{12}C_3} = \frac{60}{220} = \frac{3}{11}$ ✓.
+A bag has $5$ red, $3$ white and $2$ blue balls. Three balls are drawn one by one without replacement. Find the probability that they are red, white and blue (i) in that order, (ii) in any order.
+**Solution.** (i) $\frac{5}{10} \cdot \frac{3}{9} \cdot \frac{2}{8} = \frac{30}{720} = \boxed{\frac{1}{24}}$. (ii) The three colours can come in $3! = 6$ orders, each with the same probability: $6 \times \frac{1}{24} = \boxed{\frac{1}{4}}$. Check by combinations: $\frac{5 \times 3 \times 2}{{}^{10}C_3} = \frac{30}{120} = \frac{1}{4}$ ✓.
 
 ! example | Example 7 — cards one after another
 Two cards are drawn one after another without replacement. Find the probability that (i) the first is a spade and the second a heart, (ii) both are spades.
@@ -161,7 +163,7 @@ Two cards are drawn one after another without replacement. Find the probability 
 ! example | Example 8 — the second ball
 A bag has $5$ white and $3$ black balls. Two balls are drawn one after the other without replacement. Find the probability that the second ball is white.
 **Solution.** Split by the first ball (multiplication theorem):
-$$\begin{aligned} P(W_2) &= P(W_1)P(W_2|W_1) + P(B_1)P(W_2|B_1) \\ &= \frac{5}{8} \cdot \frac{4}{7} + \frac{3}{8} \cdot \frac{5}{7} = \frac{35}{56} = \boxed{\frac{5}{8}}. \end{aligned}$$
+$$\begin{aligned} P(W_2) &= P(W_1)P(W_2|W_1) \\ &\quad + P(B_1)P(W_2|B_1) \\ &= \frac{5}{8} \cdot \frac{4}{7} + \frac{3}{8} \cdot \frac{5}{7} \\ &= \frac{35}{56} = \boxed{\frac{5}{8}}. \end{aligned}$$
 The same as $P(W_1)$: a single draw considered alone has the first-draw probability.
 
 ! example | Example 9 — colours that alternate
@@ -179,8 +181,8 @@ Two dice are thrown. (i) Given that the two numbers are different, find the prob
 ! example | Example 12 — $A \subset B$
 Two cards are drawn together from a pack. Given that both are red, find the probability that both are hearts.
 **Solution.** Both hearts $\subset$ both red, so
-$$P = \frac{P(\text{both hearts})}{P(\text{both red})} = \frac{{}^{13}C_2}{{}^{26}C_2} = \frac{78}{325} = \boxed{\frac{6}{25}}.$$
-(Reduced sample space: the $26$ red cards, two hearts among them.)
+$$\begin{aligned} P &= \frac{P(\text{both hearts})}{P(\text{both red})} \\ &= \frac{{}^{13}C_2}{{}^{26}C_2} = \frac{78}{325} = \boxed{\frac{6}{25}}. \end{aligned}$$
+(Reduced sample space: the ${}^{26}C_2$ pairs of red cards, of which ${}^{13}C_2$ are pairs of hearts.)
 
 ! example | Example 13 — $P(A|\bar B)$ from the addition data
 $P(A) = \frac{1}{2}$, $P(B) = \frac{1}{3}$ and $P(A \cup B) = \frac{2}{3}$. Find $P(A|\bar B)$ and $P(B|\bar A)$. Are $A$ and $B$ independent?
