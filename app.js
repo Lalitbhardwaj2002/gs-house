@@ -279,7 +279,7 @@ const T = {
     keysHint: 'Keyboard: A–D or 1–4 to answer · Enter for the next question', keysPause: ' · P to pause',
     examKeys: 'Keyboard: A–D or 1–4 to answer · ← → to move', back: 'Back', nextShort: 'Next', clearAnswer: 'Clear answer',
     examWait: 'Choose an answer, or move on and come back to it. Solutions come after you submit.',
-    examSaved: 'Answer saved. Tap another option to change it, or double-tap it to clear. Solutions come after Submit.',
+    examSaved: 'Answer saved. Tap it again to unselect, or tap another option to change it. Solutions come after Submit.',
     palette: 'All questions', answeredOf: (a, n) => `${a} of ${n} answered`, markedN: (n) => `${n} marked`,
     markReview: 'Mark for review', markedReview: 'Marked for review',
     legendAns: 'Answered', legendRvAns: 'Marked and answered', legendRv: 'Marked, not answered', legendNone: 'Not answered',
@@ -369,7 +369,7 @@ const T = {
     keysHint: 'कीबोर्ड: उत्तर के लिए A–D या 1–4 · अगले प्रश्न के लिए Enter', keysPause: ' · रोकने के लिए P',
     examKeys: 'कीबोर्ड: उत्तर के लिए A–D या 1–4 · आगे-पीछे के लिए ← →', back: 'पिछला', nextShort: 'अगला', clearAnswer: 'उत्तर हटाएँ',
     examWait: 'उत्तर चुनें, या आगे बढ़कर बाद में लौटें। हल सबमिट के बाद दिखेंगे।',
-    examSaved: 'उत्तर सहेजा गया। बदलने के लिए दूसरा विकल्प छुएँ, हटाने के लिए इसे दो बार छुएँ। हल सबमिट के बाद दिखेंगे।',
+    examSaved: 'उत्तर सहेजा गया। हटाने के लिए इसे फिर छुएँ, बदलने के लिए दूसरा विकल्प छुएँ। हल सबमिट के बाद दिखेंगे।',
     palette: 'सभी प्रश्न', answeredOf: (a, n) => `${n} में से ${a} हल`, markedN: (n) => `${n} चिह्नित`,
     markReview: 'समीक्षा हेतु चिह्नित करें', markedReview: 'समीक्षा हेतु चिह्नित',
     legendAns: 'हल किए', legendRvAns: 'चिह्नित और हल', legendRv: 'चिह्नित, हल नहीं', legendNone: 'हल नहीं',
@@ -1565,9 +1565,7 @@ function questionHTML(v, amHost) {
         ${done ? '' : `<p class="keys-hint">${t(exam ? 'examKeys' : 'keysHint')}${runs ? t('keysPause') : ''}</p>`}
       </div>
       <div class="q-side" id="feedback">${done ? feedbackHTML(q, body, mine, ql)
-        : exam ? `<p class="side-wait">${DIYA_SVG}${t(mine ? 'examSaved' : 'examWait')}</p>
-          <div class="exam-tools">${mine ? `<button class="btn exam-clear" data-action="exam-clear">✕ ${t('clearAnswer')}</button>` : ''}
-            <button class="btn exam-review ${(local.review || {})[v.round] ? 'on' : ''}" data-action="exam-review" aria-pressed="${(local.review || {})[v.round] ? 'true' : 'false'}">🔖 ${t((local.review || {})[v.round] ? 'markedReview' : 'markReview')}</button></div>`
+        : exam ? `<p class="side-wait">${DIYA_SVG}${t(mine ? 'examSaved' : 'examWait')}</p>`
           : `<p class="side-wait">${DIYA_SVG}${t('sideWait')}</p>`}</div>
     </section>
     ${exam ? paletteHTML(v) : ''}
@@ -1868,7 +1866,9 @@ function updateRegions(v, amHost) {
     const mock = v.solo && v.settings && v.settings.mq;
     if (v.exam) {
       // Exam mode: Back and Next at all times; on the last question Submit takes the place of Next.
-      nextHTML = `<div class="exam-nav"><button class="btn big" data-action="exam-back" ${v.round <= 1 ? 'disabled' : ''}>← ${t('back')}</button>${last
+      const rv = !!(local.review || {})[v.round];
+      nextHTML = `<button class="btn exam-review ${rv ? 'on' : ''}" data-action="exam-review" aria-pressed="${rv}">🔖 ${t(rv ? 'markedReview' : 'markReview')}</button>
+        <div class="exam-nav"><button class="btn big" data-action="exam-back" ${v.round <= 1 ? 'disabled' : ''}>← ${t('back')}</button>${last
         ? `<button class="btn primary big" data-action="submit">🏁 ${t('submit')}</button>` : `<button class="btn primary big" data-action="next">${t('nextShort')} ➜</button>`}</div>`;
     } else if (v.solo) nextHTML = doneMe ? `<button class="btn primary big" data-action="next">${nextLabel}</button>`
       : mock ? `<button class="btn big" data-action="next">${nextLabel}</button>` : '';
@@ -3201,14 +3201,7 @@ const actions = {
       const choice = Number(btn.dataset.i);
       const now = Date.now();
       const was = local.mine[v.round];
-      if (was && was.choice === choice) {
-        // the chosen option tapped again: a second tap within 450 ms (a double tap) clears the answer
-        const tap = ui.lastTap;
-        if (tap && tap.round === v.round && tap.choice === choice && tap.chosen && now - tap.at < 450) { ui.lastTap = null; actions['exam-clear'](); return; }
-        ui.lastTap = { round: v.round, choice, chosen: true, at: now };
-        return;
-      }
-      ui.lastTap = { round: v.round, choice, chosen: false, at: now };
+      if (was && was.choice === choice) { actions['exam-clear'](); return; }   // the chosen option tapped again: unselected
       const ms = now - (local.shownAt[v.round] || now);
       local.mine[v.round] = { choice, ms };
       saveLocal();
