@@ -10,6 +10,7 @@
 - **Moment** of $F$ about $O$: $M = F \times d$ ($d$ = perpendicular distance of the line of action from $O$). Anticlockwise $+$, clockwise $-$.
 - **Varignon's theorem**: the moment of the resultant about any point = algebraic sum of the moments of the forces.
 - **Equilibrium of coplanar forces**: $\sum F_x = 0$, $\sum F_y = 0$, $\sum M = 0$.
+- **Couple**: two equal unlike parallel forces whose lines of action are different. Its force sum is zero, so it has no single resultant; its moment $F \times$ arm is the same about **every** point of the plane (about a point on one of the forces, the other force alone gives $F \times$ arm). It can be balanced only by another couple.
 ^ data/net/maths/fig/mech-parallel.svg | like forces: $R = P + Q$ acts between $A$ and $B$; unlike forces ($P = 2$, $Q = 1$): $R = P - Q = 1$ acts beyond $A$, with $P \cdot AC = Q \cdot BC$ ($2 \cdot 2 = 1 \cdot 4$)
 **Like parallel forces** $P, Q$ at $A, B$: $R = P + Q$, acting at $C$ between $A$ and $B$ with
 $$P \cdot AC = Q \cdot CB,$$
@@ -17,6 +18,8 @@ $$\frac{P}{CB} = \frac{Q}{AC} = \frac{R}{AB}.$$
 **Unlike parallel forces** ($P > Q$): $R = P - Q$ in the direction of $P$, acting at $C$ on $BA$ produced beyond $A$ (outside, on the side of the larger force): $P \cdot AC = Q \cdot BC$, $\frac{P}{BC} = \frac{Q}{AC} = \frac{P - Q}{AB}$.
 - If like forces $P, Q$ are interchanged, the resultant moves through $\frac{\lvert P - Q \rvert}{P + Q}AB$.
 - If one force is moved parallel to itself through $x$, the resultant moves through $\frac{\text{moved force}}{\text{sum of forces}} \cdot x$.
+- **Ready formulas for the position**: like forces, $AC = \frac{Q}{P + Q}AB$ and $CB = \frac{P}{P + Q}AB$ ($C$ divides $AB$ internally in the inverse ratio $Q : P$, nearer the larger force); unlike forces with $P > Q$ at $A$, $AC = \frac{Q}{P - Q}AB$ beyond $A$ (external division in the ratio $Q : P$).
+- **Several parallel forces** $P_1, P_2, \ldots$ at $x_1, x_2, \ldots$ along a line: resultant $\sum P_i$ at $\bar{x} = \frac{\sum P_i x_i}{\sum P_i}$, the centre of parallel forces (the same rule as a centre of gravity; in a plane use $\bar{x}$ and $\bar{y}$).
 
 ! check | Conditions added
 Unlike forces need $P \neq Q$: two equal unlike parallel forces form a couple, which has no single resultant. The last rule is for like forces; for unlike forces the resultant moves through $\frac{\text{moved force}}{P - Q} \cdot x$ (the algebraic sum of the forces). In $M = F \times d$, $d$ is the perpendicular distance of the line of action, not the distance to the point where the force is applied.
@@ -36,6 +39,67 @@ A uniform rod $AB$ of length $2$ m and weight $50$ N rests horizontally on two s
 ! trick | Shortcut / time-saver
 For beam problems take moments about the point where the *unknown* force acts: it disappears. A **couple** (two equal unlike parallel forces) has moment $= F \times$ arm, the same about every point, and cannot be balanced by a single force.
 
+! example | Example 3 — where the resultant of two like forces acts
+Like parallel forces of $3$ N and $7$ N act at $A$ and $B$, $40$ cm apart. Find the resultant and where it acts.
+**Solution.** $R = 3 + 7 = \boxed{10\ \text{N}}$, at $C$ between them with $3 \cdot AC = 7 \cdot CB$, i.e. $AC : CB = 7 : 3$: $AC = \frac{7}{10} \times 40 = \boxed{28\ \text{cm}}$ from the $3$ N force ($CB = 12$ cm; check $3 \times 28 = 7 \times 12 = 84$). The resultant is nearer the larger force. If the forces are interchanged it moves through $\frac{7 - 3}{10} \times 40 = 16$ cm.
+
+! example | Question P4 — asked in UP PGT 2026
+Two like parallel forces of $\frac{P}{Q}$ N and $\frac{Q}{P}$ N have a resultant of $2$ N. What follows for $P$ and $Q$?
+**Solution.** Like forces add:
+$$\frac{P}{Q} + \frac{Q}{P} = 2 \Rightarrow P^2 + Q^2 = 2PQ \Rightarrow (P - Q)^2 = 0$$
+so $\boxed{P = Q}$. (By AM–GM, $\frac{P}{Q} + \frac{Q}{P} \geq 2$ with equality only at $P = Q$: a resultant of $2$ N is the least possible.)
+
+! addon | Like parallel forces at the vertices of a triangle
+- Like parallel forces $P$, $Q$, $R$ at $A$, $B$, $C$ have the resultant $P + Q + R$ acting through the point with position vector
+$$\frac{P\vec{A} + Q\vec{B} + R\vec{C}}{P + Q + R}$$
+(the centre of parallel forces: combine $P$ and $Q$ first, then with $R$).
+- It passes through the **centroid** exactly when $P = Q = R$ (GIC $2026$); through the **incentre** when $P : Q : R = a : b : c$ $= \sin A : \sin B : \sin C$; through the **circumcentre** when $P : Q : R = \sin 2A : \sin 2B : \sin 2C$; through the **orthocentre** when $P : Q : R = \tan A : \tan B : \tan C$ (the weights are the barycentric coordinates of these centres).
+- Two of them, $P$ at $A$ and $Q$ at $B$, meet $AB$ at the point dividing it as $Q : P$; adding the third moves the point along the line to $C$.
+
+! example | Example 4 — three like parallel forces at the vertices
+Like parallel forces of $2$, $3$ and $4$ N act at $A(0, 0)$, $B(6, 0)$ and $C(0, 9)$ (metres). Find the resultant and the point of the triangle through which it acts.
+**Solution.** $R = 2 + 3 + 4 = \boxed{9\ \text{N}}$, through the point with weights $2 : 3 : 4$:
+$$\bar{x} = \frac{2 \cdot 0 + 3 \cdot 6 + 4 \cdot 0}{9} = 2,$$
+$$\bar{y} = \frac{2 \cdot 0 + 3 \cdot 0 + 4 \cdot 9}{9} = 4,$$
+so the resultant acts through $\boxed{(2, 4)}$. (Check by moments about this point, only the $x$-distances counting for parallel vertical forces: $2(0 - 2) + 3(6 - 2) + 4(0 - 2) = 0$ ✓.)
+
+! example | Question P5 — asked in GIC 2026
+Three like parallel forces $P$, $Q$, $R$ act at the corners $A$, $B$, $C$ of a triangle. When does their resultant pass through the centroid?
+**Solution.** The resultant acts through $\frac{P\vec{A} + Q\vec{B} + R\vec{C}}{P + Q + R}$, which is the centroid $\frac{\vec{A} + \vec{B} + \vec{C}}{3}$ exactly when $\boxed{P = Q = R}$. (For the incentre the forces must be as the sides, $P : Q : R = a : b : c$; the options $Pa = Qb = Rc$ and $\frac{P}{a} = \frac{Q}{b} = \frac{R}{c}$ are the traps for the centroid question, and $1 : 1 : 1$ is the trap for the incentre question.)
+
+! addon | Forces along the sides of a polygon; reducing a coplanar system
+- **Moments about the centre of a square** of side $a$ of forces along the sides taken in order: every side is at the distance $\frac{a}{2}$ and all four turn the same way, so $M = (F_1 + F_2 + F_3 + F_4)\frac{a}{2}$. The resultant force is $X = F_{AB} - F_{CD}$, $Y = F_{BC} - F_{DA}$ (page 15.1); if it is not zero the system is a single force at the distance $\frac{M}{R}$ from the centre.
+- **Forces proportional to the sides of a triangle**, $ka$, $kb$, $kc$, acting **along** the sides taken in order: the vector sum is zero (triangle of forces), but the moment about any point is $2k\Delta$, twice the area times $k$, so the system is a **couple**, not equilibrium. (About a vertex only the opposite side's force counts: $kc \times$ height $= 2k\Delta$.) The same holds for any closed polygon.
+- **Reducing a coplanar system.** With $X = \sum F_x$, $Y = \sum F_y$ and $G = \sum(xF_y - yF_x)$ the moment about $O$: if $R = \sqrt{X^2 + Y^2} \neq 0$ the system is a single force $R$ along the line
+$$xY - yX = G$$
+(at the distance $\frac{G}{R}$ from $O$); if $R = 0$ and $G \neq 0$ it is a couple of moment $G$; if $R = 0$ and $G = 0$ it is in equilibrium. So the general conditions of equilibrium are $X = 0$, $Y = 0$, $G = 0$ (UP TGT $2026$: "both the sum of the forces and the sum of the moments are zero"), equivalently zero moment about three non-collinear points.
+^ data/net/maths/fig/mech-triangle-couple.svg | forces $ka$, $kb$, $kc$ along the sides in order: the vector sum is zero and the moment about every point is $2k\Delta$
+
+! example | Example 5 — moments about the centre of a square
+Forces of $2$, $3$, $5$ and $6$ N act along the sides $AB$, $BC$, $CD$, $DA$ of a square of side $4$ m, taken in order. Find the sum of their moments about the centre, and their resultant force.
+**Solution.** Each side is at the perpendicular distance $2$ m from the centre $O$, and forces along the sides taken in order all turn the same way about $O$: $M = (2 + 3 + 5 + 6) \times 2 = \boxed{32\ \text{N m}}$. Resultant force: $X = 2 - 5 = -3$ N, $Y = 3 - 6 = -3$ N, $R = \boxed{3\sqrt{2}\ \text{N}}$. The system is a single force of $3\sqrt{2}$ N whose line of action is at the distance $\frac{32}{3\sqrt{2}} \approx 7.5$ m from $O$ (Varignon), well outside the square.
+
+! example | Example 6 — forces along the sides of a triangle, taken in order
+Forces of $6$ N act along the three sides of an equilateral triangle of side $2$ m, taken in order. Show that they reduce to a couple and find its moment.
+**Solution.** The forces are proportional to the sides ($k = 3$ N per metre) and act along them in order, so their vector sum is zero and the system is a couple of moment $2k\Delta$. $\Delta = \frac{\sqrt{3}}{4} \cdot 4 = \sqrt{3}$ m², so
+$$M = 2 \cdot 3 \cdot \sqrt{3} = \boxed{6\sqrt{3} \approx 10.4\ \text{N m}}$$
+Check about the centre: each side is at the inradius $\frac{2}{2\sqrt{3}} = \frac{1}{\sqrt{3}}$ m, so $M = 3 \times 6 \times \frac{1}{\sqrt{3}} = 6\sqrt{3}$ ✓; about the vertex $A$ only the force along $BC$ counts, at the height $\sqrt{3}$ m: $6\sqrt{3}$ ✓, the same about every point, as for a couple.
+
+! example | Example 7 — reducing a coplanar system to one force
+A force of $3$ N acts in the $x$-direction at the point $(0, 2)$ and a force of $4$ N in the $y$-direction at $(3, 0)$ (metres). Reduce the system to a single force and find where its line of action cuts the axes.
+**Solution.** $X = 3$, $Y = 4$, $R = 5$ N. Moment about $O$, $G = \sum(xF_y - yF_x)$:
+$$G = (0 - 2 \cdot 3) + (3 \cdot 4 - 0) = 6\ \text{N m},$$
+anticlockwise. A single force of $5$ N along the line $xY - yX = G$:
+$$4x - 3y = 6$$
+It cuts the $x$-axis at $\boxed{\left(\tfrac{3}{2}, 0\right)}$ and the $y$-axis at $\boxed{(0, -2)}$; its distance from $O$ is $\frac{6}{5}$ m, and $5 \times \frac{6}{5} = 6$ ✓ (Varignon).
+
+! check | The traps in the moment questions
+- "Forces represented by the sides of a triangle taken in order are in equilibrium" is for forces acting **at a point**. Forces acting **along** the sides have zero resultant but a moment $2k\Delta$: a couple. The option "equilibrium" or "$0$" is the trap.
+- The moment of a couple is the same about every point, including a point on the line of one of its forces; "zero" and "greatest about the mid-point of the arm" are traps.
+- Through the centroid needs equal forces; $P : Q : R = a : b : c$ gives the incentre, not the centroid.
+- About the centre of a square, forces along $AB$, $BC$, $CD$, $DA$ in order all turn the same way: add them, do not subtract (subtraction is for the resultant force, $F_{AB} - F_{CD}$).
+- Unlike forces: the resultant is outside, beyond the **larger** force; an answer inside $AB$ is wrong.
+
 ## What it means
 
 - **Moment = turning effect**: a door is easiest to push far from its hinges; doubling the distance $d$ doubles the moment.
@@ -50,20 +114,51 @@ A light rod $AB$, $3$ m long, carries $40$ N at $A$ and $20$ N at $B$. Where mus
 A force with components $F_x = 3$ N, $F_y = 4$ N acts at the point $(2, 1)$ (in metres). Find its moment about the origin.
 **Solution.** Add the moments of the components: $F_y$ at distance $x = 2$ turns anticlockwise, $F_x$ at height $y = 1$ turns clockwise. $M = xF_y - yF_x = 2 \cdot 4 - 1 \cdot 3 = \boxed{5\ \text{N m}}$, anticlockwise.
 
+! addon | Equilibrium of a rigid body: the working rules
+- Three equations: $\sum F_x = 0$, $\sum F_y = 0$ and $\sum M = 0$ about any one point (or moments about two points and one resolution, or about three non-collinear points). Take moments about the point where most unknown forces act: a hinge, a joint, the foot of a ladder.
+- Reactions: a smooth surface pushes along its normal; a smooth peg, or a rod resting on a point, perpendicular to the rod; a string pulls along itself; a hinge or joint reaction is unknown in direction (two components), or is fixed by concurrency when only three forces act (page 15.2).
+- Symmetric frames (two equal rods jointed at the top and resting on something): by symmetry the force at the joint is horizontal; the whole frame gives the reactions, then one rod alone, with moments about the joint, gives the condition.
+
+! example | Question P6 — asked in UP PGT 2026
+Two equal uniform rods $AB$ and $AC$, each of length $2l$, are freely jointed at $A$ and rest on a smooth circle of radius $r$ in a vertical plane. If $2\theta$ is the angle between them, show that $r\cot\theta = l\sin^2\theta$.
+**Solution.**
+^ data/net/maths/fig/mech-rods-circle.svg | the two rods at $\theta$ to the vertical, touching the circle at the points where the reactions $R$ act normally to the rods; the weights $W$ at the middle points
+By symmetry $A$ is vertically above the centre $O$, each rod makes $\theta$ with the vertical, and the force at the joint $A$ on either rod is horizontal. Rod $AB$ touches the circle at $P$ with $AP = r\cot\theta$ (tangent from $A$, where $OA = r\,\text{cosec}\,\theta$); the reaction $R$ at $P$ is normal to the rod, so at $\theta$ to the horizontal. Vertically for the two rods together (the joint forces are internal): $2R\sin\theta = 2W$, so $R = \frac{W}{\sin\theta}$. Moments about $A$ for the rod $AB$ alone (the joint force has none; the weight at distance $l$ along the rod has the arm $l\sin\theta$):
+$$R \cdot r\cot\theta = W \cdot l\sin\theta$$
+$$\Rightarrow \frac{W}{\sin\theta} \cdot r\cot\theta = Wl\sin\theta$$
+$$\Rightarrow \boxed{r\cot\theta = l\sin^2\theta}$$
+(Check by energy: the height of the centre of gravity above $O$, $r\,\text{cosec}\,\theta - l\cos\theta$, is stationary exactly when $r\cot\theta = l\sin^2\theta$.)
+
 ? Moment of a force about a point? :: Force × perpendicular distance of its line of action from the point.
 ? Resultant of like parallel forces $P$ and $Q$: where does it act? :: At $C$ between them, with $P \cdot AC = Q \cdot CB$; $R = P + Q$.
 ? Can a couple be balanced by a single force? :: No, only by another couple.
 ? Varignon's theorem? :: The moment of the resultant equals the algebraic sum of the moments of the forces.
+? Like forces $P$ at $A$, $Q$ at $B$: $AC$ in one formula? :: $\frac{Q}{P + Q}AB$, nearer the larger force.
+? Unlike forces $P > Q$, $AB = a$: where is the resultant? :: Beyond $A$ (the larger force) at $AC = \frac{Q}{P - Q}a$; $R = P - Q$.
+? Like forces interchanged: the resultant moves through? :: $\frac{P - Q}{P + Q}AB$.
+? Like forces $P$, $Q$, $R$ at the vertices: through the centroid when? through the incentre when? :: $P = Q = R$; $P : Q : R = a : b : c$.
+? Forces proportional to the sides of a triangle acting along them in order: equivalent to? :: A couple of moment $2k\Delta$ (twice the area times $k$), not equilibrium.
+? Moment of a couple about a point on the line of one of its forces? :: Still $F \times$ arm: the same about every point.
+? A coplanar system with $X = Y = 0$ but $G \neq 0$? :: A couple of moment $G$.
+? Line of action of the single resultant of a coplanar system? :: $xY - yX = G$, at the distance $\frac{G}{R}$ from $O$.
+? Two equal rods jointed at $A$ resting on a smooth circle of radius $r$, each at $\theta$ to the vertical: the condition? :: $r\cot\theta = l\sin^2\theta$.
 
 ! exam | What the exam asks
-- The size and position of the resultant of like or unlike parallel forces.
-- Reactions of a loaded beam on two supports (moments about a support).
-- Couples; Varignon's theorem.
+- Measured on $15$ questions ($4$ past: UP PGT $2026$ twice, UP TGT $2026$, GIC $2026$; $8$ expected; $3$ sealed): about one question in each PGT paper, fewer in TGT papers.
+- **Two parallel forces** ($5$ of $15$): where the resultant of like forces acts ($AC = \frac{Q}{P + Q}AB$, with $6$ and $4$ N or $4$ and $6$ N); unlike forces, the resultant outside beyond the larger; the shift when like forces are interchanged; like forces $\frac{P}{Q}$ and $\frac{Q}{P}$ with resultant $2$ (PGT $2026$).
+- **Like forces at the vertices of a triangle** ($2$ of $15$): through the centroid (GIC $2026$, $P = Q = R$) or the incentre (sealed, $a : b : c$).
+- **Moments and couples** ($5$ of $15$): Varignon's theorem by name; the definition of a couple and that its moment is the same about every point (sealed); the sum of the moments of forces along the sides of a square about its centre; forces along the sides of a triangle reducing to a couple of moment $2\Delta$ (sealed).
+- **A rigid body** ($3$ of $15$): the beam on two supports (moments about one support); the conditions of equilibrium as a statement (TGT $2026$); two rods jointed and resting on a smooth circle (PGT $2026$).
+- The form: short numbers ($4$, $6$, $10$ N; $10$, $20$, $50$ cm) and a one-line lever rule, or a statement to recognise; the traps are "inside or outside", "centroid or incentre" and "couple or equilibrium".
 
 ! recap | One-minute revision
 - $M = F \times d$, anticlockwise $+$; a couple has the same moment about every point.
 - Like: $R = P + Q$ between them; unlike: $R = P - Q$ outside, beyond the larger; $P \cdot AC = Q \cdot BC$.
 - Equilibrium: $\sum F_x = \sum F_y = 0$ and $\sum M = 0$.
+- Position in one line: like, $AC = \frac{Q}{P + Q}AB$; unlike, $AC = \frac{Q}{P - Q}AB$ beyond the larger force; several parallel forces, $\bar{x} = \frac{\sum Px}{\sum P}$.
+- Vertices of a triangle: centroid $1 : 1 : 1$, incentre $a : b : c$, circumcentre $\sin 2A : \sin 2B : \sin 2C$, orthocentre $\tan A : \tan B : \tan C$.
+- Forces along the sides in order, proportional to the sides: a couple of moment $2k\Delta$. Square of side $a$: moment about the centre $(\sum F)\frac{a}{2}$.
+- Reduction: $X$, $Y$, $G$; $R \neq 0$: a single force on $xY - yX = G$; $R = 0$, $G \neq 0$: a couple; both zero: equilibrium.
 
 & UP TGT & PGT Mathematics: Compiled Notes, Examples & Shortcut Tricks, chapter 15 (the full PDF is linked on the subject page)
 & S. L. Loney, The Elements of Statics and Dynamics, Part I (Statics), the chapters on parallel forces, moments and couples

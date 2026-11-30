@@ -19,6 +19,30 @@ $I = \sum mr^2 = \int r^2\,dm = Mk^2$ ($k$ = radius of gyration). **Parallel axe
 ! check | Conditions added
 In $I = I_G + Md^2$ one of the two parallel axes must pass through $G$, the centre of mass, and $d$ is the distance between them. The perpendicular-axes rule is for a plane lamina only, with the $z$-axis perpendicular to it through the point where the $x$- and $y$-axes meet. The table is for uniform bodies; $a$ is the radius (for the ellipse, $a$ and $b$ are the semi-axes).
 
+! addon | More standard results the papers use
+| Body and axis | Moment of inertia |
+| Rod of length $2l$: about the middle / about an end | $\frac{Ml^2}{3}$ / $\frac{4Ml^2}{3}$ |
+| Rectangle $2a \times 2b$, axis through centre parallel to side $2a$ | $\frac{Mb^2}{3}$ (the other half-side) |
+| Rectangle $2a \times 2b$ about a diagonal; square of side $2a$ about a diagonal | $\frac{2Ma^2b^2}{3(a^2 + b^2)}$; $\frac{Ma^2}{3}$ |
+| Triangle of altitude $h$: about the base / about the line through the vertex parallel to the base / about the parallel line through the centroid | $\frac{Mh^2}{6}$ / $\frac{Mh^2}{2}$ / $\frac{Mh^2}{18}$ |
+| Elliptic disc about the perpendicular axis through the centre | $\frac{M(a^2 + b^2)}{4}$ |
+| Thin hollow cylinder about its axis | $Ma^2$ |
+| Solid cylinder of length $h$ about a diameter of the middle section / of an end | $M\left(\frac{a^2}{4} + \frac{h^2}{12}\right)$ / $M\left(\frac{a^2}{4} + \frac{h^2}{3}\right)$ |
+| Solid cone about a line through the vertex perpendicular to the axis / about a diameter of the base | $\frac{3M(a^2 + 4h^2)}{20}$ / $\frac{M(3a^2 + 2h^2)}{20}$ |
+| Disc: tangent in its plane / tangent perpendicular to its plane | $\frac{5}{4}Ma^2$ / $\frac{3}{2}Ma^2$ |
+| Ring: tangent in its plane / tangent perpendicular to its plane | $\frac{3}{2}Ma^2$ / $2Ma^2$ |
+| Solid sphere / hollow sphere about a tangent line | $\frac{7}{5}Ma^2$ / $\frac{5}{3}Ma^2$ |
+
+^ data/net/maths/fig/mech-mi-rect.svg | the rectangle $2a \times 2b$: $\frac{Mb^2}{3}$ about the central line parallel to the side $2a$, $\frac{Ma^2}{3}$ about the line parallel to $2b$, $\frac{M(a^2 + b^2)}{3}$ about the perpendicular axis through the centre
+
+! check | Read the length and the side before you look up the table
+- The table's rod has length $l$. A rod of length $2l$ (UP PGT 2026) about its mid-point gives $\frac{M(2l)^2}{12} = \frac{Ml^2}{3}$, and about an end $\frac{4Ml^2}{3}$; the option $\frac{Ml^2}{12}$ is the trap, and $\frac{Ml}{3}$ has the wrong dimensions.
+- For the rectangle $2a \times 2b$ the axis **parallel to the side $2a$** uses the other half-side: $\frac{Mb^2}{3}$; parallel to $2b$: $\frac{Ma^2}{3}$. The lamina behaves like a rod of length $2b$ (or $2a$) about its middle.
+- "About a tangent" needs the parallel axes theorem from the **diameter** (tangent in the plane) or from the **axis** (tangent perpendicular to the plane); the two tangents give different answers for a disc ($\frac{5}{4}Ma^2$, $\frac{3}{2}Ma^2$).
+
+! trick | The three-axes (sum) rule
+For any body, $I_x + I_y + I_z = 2\sum mr^2$, where $r$ is the distance from the origin (each $x^2$, $y^2$, $z^2$ is counted twice). For a thin spherical shell every $r = a$, so $3I = 2Ma^2$ and $I = \frac{2}{3}Ma^2$ about any diameter (UP PGT 2021). For a solid sphere (shells of mass $\frac{3Mr^2}{a^3}\,dr$) $\sum mr^2 = \int_0^a \frac{3Mr^4}{a^3}\,dr$, i.e. $\frac{3}{5}Ma^2$, so $3I = \frac{6}{5}Ma^2$ and $I = \frac{2}{5}Ma^2$ — no triple integral needed. For a lamina ($z = 0$) the rule becomes the perpendicular-axes theorem.
+
 ! example | Question MI1
 Find the MI of a uniform rod of mass $M$, length $l$ about (i) a perpendicular axis through one end, (ii) through its centre.
 **Solution.** (i) Mass per length $\frac{M}{l}$: $I = \int_0^l \frac{M}{l}x^2\,dx = \boxed{\frac{Ml^2}{3}}$. (ii) Parallel axes: $I_G = I - M\left(\frac{l}{2}\right)^2 = \frac{Ml^2}{3} - \frac{Ml^2}{4} = \boxed{\frac{Ml^2}{12}}$.
@@ -32,6 +56,36 @@ $I$ about an axis of symmetry $= M \times \frac{\text{sum of squares of the othe
 
 ! check | A condition added
 In Routh's rule the "other two semi-axes" are the two at right angles to the axis (a lamina has thickness $0$, so one of them is $0$ for an axis in its plane), and the body must be uniform. Rectangle $2a \times 2b$ about the axis parallel to $2b$: $M\frac{a^2 + 0}{3} = \frac{Ma^2}{3}$, as in the table.
+
+! example | Question MI3 — asked in UP PGT 2026
+Find the MI of a rod of mass $m$ and length $2l$ about a line through its mid-point perpendicular to the rod.
+**Solution.** Mass per length $\frac{m}{2l}$, $x$ measured from the middle:
+$$I = \int_{-l}^{l} \frac{m}{2l}x^2\,dx = \frac{m}{2l} \cdot \frac{2l^3}{3} = \boxed{\frac{ml^2}{3}}.$$
+This is $\frac{m(2l)^2}{12}$: the table's $\frac{Ml^2}{12}$ with $l$ replaced by the full length $2l$. About an end: $\frac{ml^2}{3} + ml^2 = \frac{4ml^2}{3}$.
+
+! example | Question MI4 — the rectangle about a central line
+Find the MI of a uniform rectangular lamina of mass $M$ and sides $2a$, $2b$ about the line through its centre parallel to the side $2a$.
+**Solution.** Cut the lamina into strips parallel to the axis. The strip at distance $y$ from it ($-b \leq y \leq b$) has mass $\frac{M}{2b}\,dy$, every point of it at distance $y$:
+$$I = \int_{-b}^{b} \frac{M}{2b}y^2\,dy = \frac{M}{2b} \cdot \frac{2b^3}{3} = \boxed{\frac{Mb^2}{3}}.$$
+About the line parallel to $2b$: $\frac{Ma^2}{3}$; perpendicular axes then give $\frac{M(a^2 + b^2)}{3}$ about the normal through the centre (Example 3).
+
+! example | Question MI5 — a triangle about a side
+Find the MI of a uniform triangular lamina of mass $M$ about one side, $h$ being the altitude on that side. Deduce the MI about the line through the opposite vertex parallel to that side.
+**Solution.** Strips parallel to the side at distance $y$ from it have length $\propto (h - y)$, so mass $\propto (h - y)\,dy$:
+$$\begin{aligned} I &= M\,\frac{\int_0^h y^2(h - y)\,dy}{\int_0^h (h - y)\,dy} \\ &= M\,\frac{h^4/12}{h^2/2} = \boxed{\frac{Mh^2}{6}}. \end{aligned}$$
+The centroid is $\frac{h}{3}$ from the side, so $I_G = \frac{Mh^2}{6} - M\left(\frac{h}{3}\right)^2 = \frac{Mh^2}{18}$, and about the parallel line through the vertex, $\frac{2h}{3}$ from $G$: $I = \frac{Mh^2}{18} + \frac{4Mh^2}{9} = \boxed{\frac{Mh^2}{2}}$. (Directly: strips at distance $u = h - y$ from the vertex, $M\frac{\int_0^h u^3\,du}{\int_0^h u\,du} = \frac{Mh^2}{2}$.)
+
+! example | Question MI6 — the solid sphere by slicing
+Show by slicing into discs that the MI of a solid sphere (mass $M$, radius $a$, uniform) about a diameter is $\frac{2}{5}Ma^2$.
+**Solution.** Density $\rho = \frac{M}{\frac{4}{3}\pi a^3}$. Slice into discs perpendicular to the diameter: the disc at distance $x$ from the centre has radius $\sqrt{a^2 - x^2}$, mass $\rho\pi(a^2 - x^2)\,dx$ and MI $\frac{1}{2}(\text{mass})(a^2 - x^2)$ about the diameter:
+$$\begin{aligned} I &= \int_{-a}^{a} \frac{1}{2}\rho\pi(a^2 - x^2)^2\,dx \\ &= \frac{\rho\pi}{2} \cdot \frac{16a^5}{15} = \frac{8\pi\rho a^5}{15} = \boxed{\frac{2}{5}Ma^2}. \end{aligned}$$
+Hollow sphere (thin shell) about a diameter: $\frac{2}{3}Ma^2$ by the sum rule (UP PGT 2021); the shell is larger because all its mass is at the full distance $a$.
+
+! example | Question MI7 — the solid cone about its axis
+Find the MI of a uniform solid right circular cone of mass $M$, base radius $a$ and height $h$ about its axis.
+**Solution.** Density $\rho = \frac{3M}{\pi a^2 h}$. The disc at distance $x$ from the vertex has radius $r = \frac{ax}{h}$, mass $\rho\pi r^2\,dx$ and MI $\frac{1}{2}(\rho\pi r^2\,dx)r^2$:
+$$\begin{aligned} I &= \frac{\rho\pi}{2}\int_0^h \frac{a^4x^4}{h^4}\,dx = \frac{\rho\pi a^4 h}{10} \\ &= \frac{3M}{\pi a^2 h} \cdot \frac{\pi a^4 h}{10} = \boxed{\frac{3}{10}Ma^2}. \end{aligned}$$
+Less than the cylinder's $\frac{1}{2}Ma^2$ because the cone's mass crowds the axis; $h$ cancels.
 
 ## What it means
 
@@ -51,20 +105,55 @@ Find the MI and the radius of gyration of a uniform solid sphere about a tangent
 Find the MI of a uniform rectangular plate $2a \times 2b$ about the axis through its centre perpendicular to the plate.
 **Solution.** Perpendicular axes: $I_z = \frac{Ma^2}{3} + \frac{Mb^2}{3} = \boxed{\frac{M(a^2 + b^2)}{3}}$, as in the table.
 
+! example | Example 4 — a disc about its two kinds of tangent
+Find the MI of a uniform disc of mass $M$, radius $a$, about (i) a tangent in its plane, (ii) a tangent perpendicular to its plane, and the radius of gyration in case (i).
+**Solution.**
+^ data/net/maths/fig/mech-mi-disc.svg | the disc: $\frac{Ma^2}{2}$ about its axis, $\frac{Ma^2}{4}$ about a diameter; a tangent in the plane is parallel to a diameter, a tangent perpendicular to the plane is parallel to the axis, each at distance $a$
+(i) Parallel to a diameter at distance $a$: $I = \frac{Ma^2}{4} + Ma^2 = \boxed{\frac{5}{4}Ma^2}$, $k = \sqrt{\frac{5}{4}}\,a = \boxed{\frac{\sqrt{5}}{2}a}$.
+(ii) Parallel to the axis at distance $a$: $I = \frac{Ma^2}{2} + Ma^2 = \boxed{\frac{3}{2}Ma^2}$.
+The option $\frac{7}{5}Ma^2$ belongs to the sphere, $\frac{3}{2}Ma^2$ in (i) to the ring: match the body before the number.
+
+! example | Example 5 — a body made of two parts
+A uniform rod of mass $m$ and length $2l$ carries a particle of mass $m$ at one end. Find the MI of the whole about a line through the other end perpendicular to the rod.
+**Solution.** Moments of inertia about the same axis add. Rod about an end: $\frac{m(2l)^2}{3} = \frac{4ml^2}{3}$; particle at distance $2l$: $m(2l)^2 = 4ml^2$.
+$$I = \frac{4ml^2}{3} + 4ml^2 = \boxed{\frac{16}{3}ml^2}.$$
+Radius of gyration of the whole (mass $2m$): $k^2 = \frac{16ml^2/3}{2m} = \frac{8l^2}{3}$, $k = 2l\sqrt{\frac{2}{3}}$.
+
+! example | Example 6 — a cylinder about a diameter of its end
+A solid cylinder has mass $4$ kg, radius $3$ cm and length $6$ cm. Find its MI about a diameter of the middle cross-section and about a diameter of one end.
+**Solution.** Middle section: $M\left(\frac{a^2}{4} + \frac{h^2}{12}\right)$ $= 4\left(\frac{9}{4} + 3\right) = \boxed{21\ \text{kg cm}^2}$. The end diameter is parallel, at distance $\frac{h}{2} = 3$ cm: $21 + 4 \cdot 9 = \boxed{57\ \text{kg cm}^2}$, which is $M\left(\frac{a^2}{4} + \frac{h^2}{3}\right) = 4\left(\frac{9}{4} + 12\right)$. (About the axis it would be $\frac{Ma^2}{2} = 18$ kg cm$^2$.)
+
 ? Parallel axes theorem? :: $I = I_G + Md^2$, with $G$ the centre of mass.
 ? Perpendicular axes theorem? :: For a lamina, $I_z = I_x + I_y$.
 ? MI of a solid sphere about a diameter? :: $\frac{2}{5}Ma^2$ (hollow: $\frac{2}{3}Ma^2$).
 ? MI of a thin rod about a perpendicular axis through its centre and through an end? :: $\frac{Ml^2}{12}$ and $\frac{Ml^2}{3}$.
+? Rod of length $2l$ about its mid-point and about an end? :: $\frac{Ml^2}{3}$ and $\frac{4Ml^2}{3}$.
+? Rectangle $2a \times 2b$ about the central line parallel to the side $2a$? :: $\frac{Mb^2}{3}$ (parallel to $2b$: $\frac{Ma^2}{3}$).
+? Triangle of altitude $h$ about its base? :: $\frac{Mh^2}{6}$ (about the parallel line through the vertex $\frac{Mh^2}{2}$, through the centroid $\frac{Mh^2}{18}$).
+? Disc about a tangent in its plane and about a tangent perpendicular to its plane? :: $\frac{5}{4}Ma^2$ and $\frac{3}{2}Ma^2$.
+? Ring about its axis and about a diameter? :: $Ma^2$ and $\frac{1}{2}Ma^2$.
+? Solid cone of base radius $a$ about its axis? :: $\frac{3}{10}Ma^2$ (independent of $h$).
+? The three-axes rule? :: $I_x + I_y + I_z = 2\sum mr^2$; shell: each $= \frac{2}{3}Ma^2$.
+? Solid sphere and hollow sphere about a tangent? :: $\frac{7}{5}Ma^2$ and $\frac{5}{3}Ma^2$.
 
 ! exam | What the exam asks
 - The table of standard moments of inertia.
 - A shift by the parallel axes theorem; a diameter from the perpendicular axis.
 - The radius of gyration; Routh's rule.
+- Counted on this topic: $9$ questions, $3$ from past papers (UP PGT 2021 two, UP PGT 2026 one), $5$ in the expected papers, $1$ in the sealed papers. One question in nearly every PGT paper; it is not in the TGT syllabus.
+- **A table value** (5 of 9): ring about its axis $Ma^2$ (UP PGT 2021), hollow sphere $\frac{2}{3}Ma^2$ (UP PGT 2021), rod of length $2l$ about its middle $\frac{Ml^2}{3}$ (UP PGT 2026), cone about its axis $\frac{3}{10}Ma^2$, and a **match-the-lists** of ring, disc, solid sphere and shell.
+- **One parallel shift** (2): disc about a tangent $\frac{5}{4}Ma^2$, sphere about a tangent $\frac{7}{5}Ma^2$.
+- **By integration** (2): rectangle about a central line $\frac{Mb^2}{3}$, triangle about a side $\frac{Mh^2}{6}$.
+- Not yet asked but one step away: the radius of gyration, Routh's rule, the perpendicular axes rule for a diameter, a cylinder about a diameter.
+- **Traps**: $l$ or $2l$ in the rod; $a$ or $b$ for the rectangle; "in the plane" or "perpendicular" for a tangent; $\frac{2}{5}$ (solid) or $\frac{2}{3}$ (hollow); an option with the wrong dimensions ($\frac{Ml}{3}$).
 
 ! recap | One-minute revision
 - $I = \int r^2\,dm = Mk^2$; $I = I_G + Md^2$; lamina: $I_z = I_x + I_y$.
 - Rod $\frac{Ml^2}{12}$ (centre), $\frac{Ml^2}{3}$ (end); ring $Ma^2$, disc $\frac{Ma^2}{2}$ (axis).
 - Sphere $\frac{2}{5}Ma^2$, shell $\frac{2}{3}Ma^2$, cylinder $\frac{Ma^2}{2}$, cone $\frac{3}{10}Ma^2$.
+- Rod of length $2l$: $\frac{Ml^2}{3}$ (middle), $\frac{4Ml^2}{3}$ (end); rectangle $2a \times 2b$: $\frac{Mb^2}{3}$ parallel to $2a$, $\frac{Ma^2}{3}$ parallel to $2b$; triangle $\frac{Mh^2}{6}$ about the base.
+- Tangents: disc $\frac{5}{4}Ma^2$ (in plane), $\frac{3}{2}Ma^2$ (perpendicular); ring $\frac{3}{2}Ma^2$, $2Ma^2$; sphere $\frac{7}{5}Ma^2$, shell $\frac{5}{3}Ma^2$.
+- $I_x + I_y + I_z = 2\sum mr^2$; parts add; cylinder about a central diameter $M\left(\frac{a^2}{4} + \frac{h^2}{12}\right)$.
 
 & UP TGT & PGT Mathematics: Compiled Notes, Examples & Shortcut Tricks, chapter 15 (the full PDF is linked on the subject page)
 & S. L. Loney, An Elementary Treatise on the Dynamics of a Particle and of Rigid Bodies, the chapter on moments of inertia

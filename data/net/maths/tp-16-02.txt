@@ -16,6 +16,32 @@
 
 ! check | Conditions added
 $P(A|B)$ needs $P(B) > 0$, and the form $\frac{n(A \cap B)}{n(B)}$ needs equally likely outcomes. Two mutually exclusive events with non-zero probabilities are never independent ($P(A \cap B) = 0 \neq P(A)P(B)$). The test $P(F|E) = P(F)$ needs $P(E) > 0$; the product test works always. In the "at least one" formula the $n$ events must be mutually independent; pairwise independence is not enough (Example 1 below).
+! addon | More properties the questions test
+- $P(A|B) + P(A'|B) = 1$: given $B$, either $A$ happens or it does not.
+- $A \subset B$: $P(B|A) = 1$ and $P(A|B) = \frac{P(A)}{P(B)}$ ("both aces, given at least one ace": both aces $\subset$ at least one ace).
+- $P(A|\bar B) = \frac{P(A \cap \bar B)}{P(\bar B)}$, that is
+$$\begin{aligned} P(A|\bar B) &= \frac{P(A) - P(A \cap B)}{1 - P(B)}, \ P(\bar A|\bar B) &= \frac{1 - P(A \cup B)}{1 - P(B)}. \end{aligned}$$
+- When $P(A)$, $P(B)$ and $P(A \cup B)$ are given, first find $P(A \cap B) = P(A) + P(B) - P(A \cup B)$. If it equals $P(A)P(B)$ the events are independent, and every conditional probability of $A$ is just $P(A)$.
+- Independent $A$, $B$: $P(A \cup B) = P(A) + P(B) - P(A)P(B)$, i.e. $1 - P(A')P(B')$; so $P(B)$ follows from $P(A)$ and $P(A \cup B)$.
+- With positive probabilities, $P(A|B) = P(A)$, $P(B|A) = P(B)$ and $P(A \cap B) = P(A)P(B)$ are equivalent. Mutually exclusive events with positive probabilities are never independent; $A$, $B$ independent $\Rightarrow$ $A$ and $\bar B$, $\bar A$ and $\bar B$ independent.
+
+! addon | Odds, repeated trials and alternate turns
+- **Odds**: in favour $a : b$ means $P = \frac{a}{a + b}$; against $a : b$ means $P = \frac{b}{a + b}$ (odds against B of $5 : 7$ give $P(B) = \frac{7}{12}$).
+- **Independent repetitions** with success probability $p$, $q = 1 - p$: all $n$ fail $q^n$; at least one success $1 - q^n$; the **first success at the $k$-th trial** $q^{k-1}p$ (a card drawn with replacement until a spade, a die thrown until a six).
+- **Alternate turns**: A and B play in turn, A first, each turn succeeding with probability $p$; the first success wins. $P(\text{A wins}) = p + q^2p + q^4p + \cdots = \frac{p}{1 - q^2} = \frac{1}{1 + q}$ and $P(\text{B wins}) = \frac{q}{1 + q}$ (a die, the first six: $\frac{6}{11}$ and $\frac{5}{11}$).
+- **Without replacement** the fractions change at each draw ($\frac{4}{52} \cdot \frac{3}{51}$); with replacement they stay the same ($\frac{4}{52} \cdot \frac{4}{52}$). "In that order" multiplies once; "in any order" multiplies by the number of orders too.
+- **A run of $m$ heads** (PGT): count by the toss at which the first run starts; a run starting at toss $k > 1$ needs a tail at toss $k - 1$.
+
+! trick | Shortcut / time-saver — reduced sample space
+For equally likely outcomes $P(A|B) = \frac{n(A \cap B)}{n(B)}$: list the outcomes of $B$ and count those in $A$; no formula is needed. "Given that the sum is $10$" leaves $(4, 6), (5, 5), (6, 4)$; "given that the number is even" leaves $2, 4, 6$.
+^ data/net/maths/fig/prob-reduced.svg | three coins, given at least two heads: $4$ outcomes remain, one of them HHH, so $P(\text{all heads} \mid \text{at least two}) = \frac{1}{4}$
+
+! check | Traps the questions set
+- **Independence is assumed, not stated**: "A solves with probability $\frac{1}{2}$, B with $\frac{3}{4}$" — multiply. But one race with one winner, or one card that is both an ace and a spade, are not independent events.
+- **"Either A or B fails"** is $P(A \cup B)$ and includes both failing: $0.2 + 0.3 - 0.2 \times 0.3 = 0.44$ (UP TGT 2021), not $0.2 + 0.3 = 0.5$ and not "exactly one" $= 0.38$.
+- **A given condition cuts the sample space**: "at least two heads in three tosses" leaves four outcomes, so $P(\text{all heads}) = \frac{1}{4}$, not $\frac{1}{2}$.
+- **$P(A|B)$ versus $P(B|A)$**: the denominator is the probability of the **given** event.
+- **The second draw alone**: without replacement $P(\text{second is white}) = P(\text{first is white}) = \frac{4}{7}$ in UP TGT 2009, not $\frac{4}{6}$ or $\frac{3}{6}$.
 
 ! example | Question I1 — RS Aggarwal Ex.1
 Let $E_1, E_2$ be two events with $P(E_1) = \frac{4}{7}$, $P(E_2) = \frac{1}{4}$. Find (i) $P(E_1 \text{ or } E_2)$ if they are mutually exclusive, (ii) $P(E_1 \text{ and } E_2)$ if they are independent.
@@ -109,21 +135,105 @@ Two fair coins are tossed. $A$: first is a head; $B$: second is a head; $C$: exa
 ! example | Example 2 — drawing without replacement
 Two cards are drawn one after the other without replacement. Find the probability that both are aces.
 **Solution.** Multiplication theorem: $P = \frac{4}{52} \cdot \frac{3}{51} = \boxed{\frac{1}{221}}$ (the second factor is conditional on the first ace).
+## From the question papers
+
+! example | Example 3 — odds, both try
+The odds in favour of A solving a problem are $2 : 3$ and the odds against B solving it are $3 : 5$. If both try independently, find the probability that (i) the problem is solved, (ii) exactly one of them solves it.
+**Solution.** $P(A) = \frac{2}{5}$, $P(B) = \frac{5}{8}$ (odds against $3 : 5$ give $\frac{5}{8}$). (i) $1 - P(A')P(B') = 1 - \frac{3}{5} \cdot \frac{3}{8} = 1 - \frac{9}{40} = \boxed{\frac{31}{40}}$.
+(ii) $P(A)P(B') + P(A')P(B) = \frac{2}{5} \cdot \frac{3}{8} + \frac{3}{5} \cdot \frac{5}{8}$, i.e. $\frac{6 + 15}{40} = \boxed{\frac{21}{40}}$.
+
+! example | Example 4 — three students
+A problem is given to three students whose chances of solving it are $\frac{1}{3}$, $\frac{2}{5}$ and $\frac{1}{2}$. Find the probability that the problem is solved.
+**Solution.** $P(\text{nobody solves it}) = \frac{2}{3} \cdot \frac{3}{5} \cdot \frac{1}{2} = \frac{6}{30} = \frac{1}{5}$, so $P(\text{solved}) = 1 - \frac{1}{5} = \boxed{\frac{4}{5}}$.
+
+! example | Example 5 — either fails, exactly one fails
+The probability that A fails an examination is $0.25$ and that B fails is $0.3$, independently. Find the probability that (i) at least one of them fails, (ii) exactly one fails, (iii) both pass.
+**Solution.** (i) $1 - 0.75 \times 0.7 = 1 - 0.525 = \boxed{0.475}$ (equivalently $0.25 + 0.3 - 0.075$). (ii) $0.25 \times 0.7 + 0.75 \times 0.3 = 0.175 + 0.225 = \boxed{0.4}$. (iii) $0.75 \times 0.7 = \boxed{0.525}$.
+
+! example | Example 6 — three draws without replacement, in a given order
+A bag has $4$ red, $5$ white and $3$ blue balls. Three balls are drawn one by one without replacement. Find the probability that they are red, white and blue (i) in that order, (ii) in any order.
+**Solution.** (i) $\frac{4}{12} \cdot \frac{5}{11} \cdot \frac{3}{10} = \frac{60}{1320} = \boxed{\frac{1}{22}}$. (ii) The three colours can come in $3! = 6$ orders, each with the same probability: $6 \times \frac{1}{22} = \boxed{\frac{3}{11}}$. Check by combinations: $\frac{4 \times 5 \times 3}{{}^{12}C_3} = \frac{60}{220} = \frac{3}{11}$ ✓.
+
+! example | Example 7 — cards one after another
+Two cards are drawn one after another without replacement. Find the probability that (i) the first is a spade and the second a heart, (ii) both are spades.
+**Solution.** (i) $\frac{13}{52} \cdot \frac{13}{51} = \frac{169}{2652} = \boxed{\frac{13}{204}}$. (ii) $\frac{13}{52} \cdot \frac{12}{51} = \frac{1}{4} \cdot \frac{4}{17} = \boxed{\frac{1}{17}}$. (With replacement, (ii) would be $\frac{1}{4} \cdot \frac{1}{4} = \frac{1}{16}$.)
+
+! example | Example 8 — the second ball
+A bag has $5$ white and $3$ black balls. Two balls are drawn one after the other without replacement. Find the probability that the second ball is white.
+**Solution.** Split by the first ball (multiplication theorem):
+$$\begin{aligned} P(W_2) &= P(W_1)P(W_2|W_1) + P(B_1)P(W_2|B_1) \\ &= \frac{5}{8} \cdot \frac{4}{7} + \frac{3}{8} \cdot \frac{5}{7} = \frac{35}{56} = \boxed{\frac{5}{8}}. \end{aligned}$$
+The same as $P(W_1)$: a single draw considered alone has the first-draw probability.
+
+! example | Example 9 — colours that alternate
+An urn has $5$ red and $2$ green balls. Three balls are drawn one by one without replacement. Find the probability that no two successive balls have the same colour.
+**Solution.** The colours must be RGR or GRG. $P(\text{RGR}) = \frac{5}{7} \cdot \frac{2}{6} \cdot \frac{4}{5} = \frac{40}{210}$; $P(\text{GRG}) = \frac{2}{7} \cdot \frac{5}{6} \cdot \frac{1}{5} = \frac{10}{210}$. These are mutually exclusive: $P = \frac{50}{210} = \boxed{\frac{5}{21}}$.
+
+! example | Example 10 — a reduced sample space with dice
+Two dice are thrown. (i) Given that the two numbers are different, find the probability that the sum is $7$. (ii) Given that the sum is $10$, find the probability that one die shows a $4$.
+**Solution.** (i) $B$: different numbers, $n(B) = 30$. A sum of $7$ needs different numbers, so all $6$ of its outcomes lie in $B$: $P = \frac{6}{30} = \boxed{\frac{1}{5}}$. (ii) Sum $10$: $(4, 6), (5, 5), (6, 4)$; a $4$ appears in two of them: $\boxed{\frac{2}{3}}$.
+
+! example | Example 11 — coins and children
+(i) Three coins are tossed. Given that at least two heads appear, find the probability that all three are heads. (ii) A family has three children. Given that at least one is a girl, find the probability that all three are girls.
+**Solution.** (i) $B$ = {HHH, HHT, HTH, THH}, $A \cap B$ = {HHH}: $\boxed{\frac{1}{4}}$ (the figure above). (ii) $P(\text{at least one girl}) = 1 - \frac{1}{8} = \frac{7}{8}$, $P(\text{all girls}) = \frac{1}{8}$, and "all girls" implies "at least one girl": $P = \frac{1/8}{7/8} = \boxed{\frac{1}{7}}$.
+
+! example | Example 12 — $A \subset B$
+Two cards are drawn together from a pack. Given that both are red, find the probability that both are hearts.
+**Solution.** Both hearts $\subset$ both red, so
+$$P = \frac{P(\text{both hearts})}{P(\text{both red})} = \frac{{}^{13}C_2}{{}^{26}C_2} = \frac{78}{325} = \boxed{\frac{6}{25}}.$$
+(Reduced sample space: the $26$ red cards, two hearts among them.)
+
+! example | Example 13 — $P(A|\bar B)$ from the addition data
+$P(A) = \frac{1}{2}$, $P(B) = \frac{1}{3}$ and $P(A \cup B) = \frac{2}{3}$. Find $P(A|\bar B)$ and $P(B|\bar A)$. Are $A$ and $B$ independent?
+**Solution.** $P(A \cap B) = \frac{1}{2} + \frac{1}{3} - \frac{2}{3} = \frac{1}{6} = P(A)P(B)$: **independent**.
+$$\begin{aligned} P(A|\bar B) &= \frac{P(A) - P(A \cap B)}{1 - P(B)} \\ &= \frac{1/2 - 1/6}{2/3} = \boxed{\frac{1}{2}}, \end{aligned}$$
+$$\begin{aligned} P(B|\bar A) &= \frac{P(B) - P(A \cap B)}{1 - P(A)} \\ &= \frac{1/3 - 1/6}{1/2} = \boxed{\frac{1}{3}}. \end{aligned}$$
+Both equal the unconditional probabilities, as independence predicts.
+
+! example | Example 14 — $P(B)$ for independent events
+$A$ and $B$ are independent, $P(A) = 0.5$ and $P(A \cup B) = 0.7$. Find $P(B)$.
+**Solution.** Let $P(B) = p$: $0.7 = 0.5 + p - 0.5p \Rightarrow 0.5p = 0.2 \Rightarrow \boxed{p = 0.4}$. (Or $P(A')P(B') = 0.3 \Rightarrow P(B') = 0.6$.)
+
+! example | Example 15 — the first success
+(i) A die is thrown until a six appears. Find the probability that the first six comes on the fourth throw. (ii) A card is drawn from a pack and replaced, again and again, until a king appears. Find the probability that the king first appears on the third draw.
+**Solution.** (i) $\left(\frac{5}{6}\right)^3 \cdot \frac{1}{6} = \boxed{\frac{125}{1296}}$. (ii) With replacement the draws are independent and $P(\text{king}) = \frac{1}{13}$ each time: $\left(\frac{12}{13}\right)^2 \cdot \frac{1}{13} = \boxed{\frac{144}{2197}}$.
+
+! example | Example 16 — alternate turns
+(i) A and B toss a fair coin alternately, A first; the first to get a head wins. Find the probability that A wins. (ii) They throw a die alternately, A first; the first to throw a $5$ or a $6$ wins. Find the probability that B wins.
+**Solution.** (i) $p = q = \frac{1}{2}$: $P(\text{A wins}) = \frac{p}{1 - q^2} = \frac{1/2}{3/4} = \boxed{\frac{2}{3}}$. (ii) $p = \frac{1}{3}$, $q = \frac{2}{3}$: $P(\text{A wins}) = \frac{1}{1 + q} = \frac{3}{5}$, so $P(\text{B wins}) = \frac{q}{1 + q} = \boxed{\frac{2}{5}}$.
+
+! example | Example 17 — a run of heads (PGT)
+A fair coin is tossed $5$ times. Find the probability of at least $3$ consecutive heads.
+**Solution.** Count by the toss at which the first run of three heads starts. At toss $1$: HHH then anything, probability $\frac{1}{8}$. At toss $2$: THHH then anything, $\frac{1}{16}$. At toss $3$: anything, then THHH, $\frac{1}{16}$. The three cases are disjoint: $P = \frac{1}{8} + \frac{1}{16} + \frac{1}{16} = \boxed{\frac{1}{4}}$ ($8$ of the $32$ sequences).
+
+! example | Example 18 — true or false
+$0 < P(A) < 1$ and $0 < P(B) < 1$. Which statements are true? (a) If $P(A|B) = P(A)$ then $P(B|A) = P(B)$. (b) If $A$ and $B$ are independent then $A'$ and $B$ are mutually exclusive. (c) If $A$ and $B$ are mutually exclusive then $P(A|B) = 0$. (d) If $A$ and $B$ are independent then $P(A \cup B) = 1 - P(A')P(B')$.
+**Solution.** (a) Both say $P(A \cap B) = P(A)P(B)$: **true**. (b) Independence of $A$, $B$ gives independence of $A'$, $B$, with $P(A' \cap B) = P(A')P(B) > 0$: **false**. (c) $P(A \cap B) = 0$: **true**. (d) $P(A' \cap B') = P(A')P(B')$: **true**. Answer: $\boxed{\text{(a), (c), (d)}}$.
 
 ? Conditional probability $P(A|B)$? :: $\frac{P(A \cap B)}{P(B)}$, $P(B) \neq 0$.
 ? Test for independence of $E$ and $F$? :: $P(E \cap F) = P(E)P(F)$.
 ? $P$(at least one) for independent events? :: $1 - P(E_1')P(E_2') \cdots P(E_n')$.
 ? Series and parallel systems of two switches? :: $p_1p_2$ and $1 - (1 - p_1)(1 - p_2)$.
+? $P(A|\bar B)$ from $P(A)$, $P(B)$, $P(A \cap B)$? :: $\frac{P(A) - P(A \cap B)}{1 - P(B)}$.
+? $P(A|B) + P(A'|B)$? :: $1$.
+? First success at the $k$-th independent trial? :: $q^{k-1}p$.
+? A starts, turns alternate, the first success wins: $P(\text{A wins})$? :: $\frac{p}{1 - q^2} = \frac{1}{1 + q}$.
+? Odds against B are $5 : 7$: $P(B)$? :: $\frac{7}{12}$.
+? Independent $A, B$: $P(A \cup B)$? :: $1 - P(A')P(B')$.
 
 ! exam | What the exam asks
-- $P(A|B)$ from given probabilities; the multiplication theorem.
-- Testing independence; "at least one", "exactly one", "none" for independent events.
+- $P(A|B)$ from given probabilities; the multiplication theorem. $P(A|\bar B)$ from $P(A)$, $P(B)$, $P(A \cup B)$ (UPPSC GIC 2021); conditional probability by a reduced sample space (a die, two dice, children, "both aces given at least one").
+- Testing independence; "at least one", "exactly one", "none" for independent events. The most repeated TGT item: "the problem is solved" with two or three solvers (UP TGT 2013, LT Grade 2025, UP TGT 2011 with odds), "either A or B fails" (UP TGT 2021), $P(B)$ from $P(A)$ and $P(A \cup B)$, "exactly one hits".
 - Truth-telling, targets and selection problems.
+- Draws one after another without replacement in a stated order (LT Grade 2025, twice), the colour of the second ball (UP TGT 2009), alternating colours; with replacement until a spade (UP TGT 2001); A and B throw alternately, the first six wins.
+- PGT: true/false statements on independence and conditioning; a run of consecutive heads (DSSSB 2021).
 
 ! recap | One-minute revision
 - $P(A|B) = \frac{P(A \cap B)}{P(B)}$; $P(A \cap B) = P(B)P(A|B)$.
 - Independent: $P(A \cap B) = P(A)P(B)$; complements also independent.
 - At least one (independent events) $= 1 - \prod P(E_i')$.
+- $P(A|\bar B) = \frac{P(A) - P(A \cap B)}{1 - P(B)}$; $P(A|B) + P(A'|B) = 1$; $A \subset B \Rightarrow P(B|A) = 1$.
+- Odds $a : b$ in favour $\Rightarrow \frac{a}{a + b}$; first success at trial $k$: $q^{k-1}p$; alternate turns: the starter wins with $\frac{1}{1 + q}$.
+- Without replacement $\frac{4}{52} \cdot \frac{3}{51}$ (the fractions change); with replacement $\frac{4}{52} \cdot \frac{4}{52}$.
 
 & UP TGT & PGT Mathematics: Compiled Notes, Examples & Shortcut Tricks, chapter 16 (the full PDF is linked on the subject page)
 & R. S. Aggarwal, Senior Secondary School Mathematics for Class 12, the chapter on probability

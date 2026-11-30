@@ -12,6 +12,9 @@
 - **Addition theorem**: $P(A \cup B) = P(A) + P(B) - P(A \cap B)$.
 - $P(A \cap B') = P(A) - P(A \cap B)$ (only $A$); exactly one of $A, B$: $P(A) + P(B) - 2P(A \cap B)$.
 - Three events: $P(A \cup B \cup C) = \sum P(A) - \sum P(A \cap B) + P(A \cap B \cap C)$.
+- **Complement rules (De Morgan)**: $P(A' \cap B') = 1 - P(A \cup B)$ (neither), $P(A' \cup B') = 1 - P(A \cap B)$ (not both). If $P(A')$ is given, first write $P(A) = 1 - P(A')$.
+- **Odds**: odds in favour of $A$ are $a : b$ means $P(A) = \frac{a}{a + b}$; odds against $A$ are $a : b$ means $P(A) = \frac{b}{a + b}$.
+- $A \subset B \Rightarrow P(A) \leq P(B)$; $P(A \cup B) \leq P(A) + P(B)$, with equality only for mutually exclusive events; $P(A \cap B) \geq P(A) + P(B) - 1$.
 ^ data/net/maths/fig/prob-venn.svg | $A$ and $B$ in the sample space $S$: only $A$ ($A \cap B'$), both ($A \cap B$), only $B$ ($A' \cap B$)
 
 ! check | Conditions added
@@ -37,6 +40,33 @@ Three coins are tossed. Find the probability of getting at least one head.
 
 ! check | Condition added
 The count $6 - \lvert s - 7 \rvert$ holds only for $2 \leq s \leq 12$. Any other sum has no ways; there the formula gives $0$ or a negative number and must not be used.
+! addon | Counting formulas the questions use
+- $n$ coins give $2^n$ equally likely outcomes, $n$ dice give $6^n$. All $n$ dice show the same number: $\frac{6}{6^n} = \frac{1}{6^{n-1}}$ (three dice: $\frac{1}{36}$, not $\frac{1}{6}$).
+- **Drawing $r$ objects together** ("together", "at random", "simultaneously": the same as one after another without replacement with the order ignored) from $a$ of one kind and $b$ of another: $n(S) = {}^{a+b}C_r$ and
+$$P(x \text{ of the first kind}) = \frac{{}^aC_x \cdot {}^bC_{r-x}}{{}^{a+b}C_r}.$$
+Both of one kind: $\frac{{}^aC_2}{{}^{a+b}C_2}$; "the same colour": add the two "both" cases; "at least one" by the complement.
+- **Numbers formed from digits** without repetition: $n!$ arrangements of $n$ digits. Divisible by $2$: last digit even; by $4$: the number formed by the last two digits is divisible by $4$; by $5$: last digit $0$ or $5$. Fix the end first, then arrange the rest.
+- **From $1, 2, \ldots, n$**: multiples of $k$ number $\lfloor n/k \rfloor$; "divisible by $k$ or $m$" is an addition-theorem question in which $A \cap B$ is the set of multiples of $\text{lcm}(k, m)$. There are $n - 1$ pairs and $n - 2$ triples of consecutive numbers.
+- **A letter of a word**: $n(S)$ is the number of letters, repeated letters counted separately.
+- **An inequality decides the cases** (PGT): turn the condition into a quadratic inequality, find its roots and count the integers it allows.
+
+! addon | Leap years and calendars
+- An ordinary year has $365 = 52 \times 7 + 1$ days: one extra weekday, so $P(53 \text{ Sundays}) = \frac{1}{7}$ (the same for any named day).
+- A leap year has $366 = 52 \times 7 + 2$ days: two consecutive extra days, one of $7$ equally likely pairs (Sun–Mon, Mon–Tue, …, Sat–Sun). A named day lies in $2$ of the pairs: $P(53 \text{ Fridays}) = \frac{2}{7}$. $P(53 \text{ Sundays or } 53 \text{ Mondays}) = \frac{3}{7}$; both: $\frac{1}{7}$.
+- Every year has at least $52$ of each weekday; $54$ is impossible.
+
+! trick | Shortcut / time-saver — symmetry
+- Two players each throw a die: of the $36$ outcomes $6$ are ties and the other $30$ split equally, so $P(A > B) = \frac{15}{36} = \frac{5}{12}$ and $P(A \geq B) = \frac{21}{36} = \frac{7}{12}$.
+- Objects drawn one by one without replacement: any single draw, considered alone, has the same probability as the first (the second card is an ace with probability $\frac{1}{13}$).
+- "Neither $A$ nor $B$" $= 1 - P(A \cup B)$; for mutually exclusive $A$, $B$ this is $1 - P(A) - P(B)$.
+^ data/net/maths/fig/prob-dice-grid.svg | the $36$ outcomes of two dice: $6$ ties on the diagonal, $15$ with $A > B$ (shaded) and $15$ with $A < B$
+
+! check | Traps the questions set
+- **"Together" means without replacement**: $2$ mangoes from $10$ are ${}^{10}C_2 = 45$ equally likely pairs, not $10^2$ ordered pairs with repetition.
+- **One race, one winner**: "P, Q, R win with probabilities $\frac{1}{3}$, $\frac{1}{4}$, $\frac{1}{5}$" are mutually exclusive events, so $P(\text{none wins}) = 1 - \sum P$, **not** the product $\prod(1 - P)$, which needs independence. UP PGT 2021 asked exactly this and its own key took the product; the sum is right.
+- **Complements given**: with $P(\bar A) = \frac{1}{3}$ the addition theorem needs $P(A) = \frac{2}{3}$; adding the complements gives a wrong option that is offered.
+- **Common multiples**: divisible by $4$ or $6$ — the overlap is the set of multiples of $12$ (the lcm), not of $24$.
+- **Bounds**: $P(A \cup B)$ is never more than $1$ and never less than $\max(P(A), P(B))$; an option like $1.1$ is a distractor.
 
 ## What it means
 
@@ -55,21 +85,100 @@ $P(A) = 0.5$, $P(B) = 0.4$, $P(A \cap B) = 0.2$. Find the probability that exact
 ! example | Example 3 — three events
 A number is chosen from $1$ to $30$. Find the probability that it is divisible by $2$, $3$ or $5$.
 **Solution.** Counts: $15 + 10 + 6 - 5 - 3 - 2 + 1 = 22$ (by $2$, $3$, $5$; by $6$, $10$, $15$; by $30$). $P = \frac{22}{30} = \boxed{\frac{11}{15}}$.
+## From the question papers
+
+! example | Example 4 — three coins
+A coin is tossed three times. Find the probability of getting (i) exactly two heads, (ii) at least two heads, (iii) no head.
+**Solution.** $n(S) = 2^3 = 8$. (i) HHT, HTH, THH: $\boxed{\frac{3}{8}}$. (ii) add HHH: $\frac{4}{8} = \boxed{\frac{1}{2}}$. (iii) TTT only: $\boxed{\frac{1}{8}}$. (Two coins, both heads: $\frac{1}{4}$ — asked in UP TGT 2026 and LT Grade 2025.)
+
+! example | Example 5 — three dice
+Three dice are thrown together. Find the probability that (i) all show the same number, (ii) all show different numbers, (iii) at least one shows a six.
+**Solution.** $n(S) = 6^3 = 216$. (i) $(1, 1, 1), \ldots, (6, 6, 6)$: $\frac{6}{216} = \boxed{\frac{1}{36}}$. (ii) $6 \times 5 \times 4 = 120$ outcomes: $\frac{120}{216} = \boxed{\frac{5}{9}}$. (iii) $1 - P(\text{no six}) = 1 - \left(\frac{5}{6}\right)^3$, i.e. $1 - \frac{125}{216} = \boxed{\frac{91}{216}}$.
+
+! example | Example 6 — sum or doublet (the addition theorem with dice)
+Two dice are thrown. Find the probability that the sum is a multiple of $5$ or both dice show the same number.
+**Solution.** $A$: sum $5$ or $10$, $4 + 3 = 7$ outcomes; $B$: doublet, $6$ outcomes; $A \cap B = \{(5, 5)\}$. $P(A \cup B) = \frac{7 + 6 - 1}{36} = \frac{12}{36} = \boxed{\frac{1}{3}}$.
+
+! example | Question — A's throw beats B's, asked in UP PGT 2021
+A and B throw a die each. Find the probability that A's number is greater than B's.
+**Solution.** Of the $36$ outcomes $6$ are ties; by symmetry the remaining $30$ split equally between $A > B$ and $A < B$: $P = \frac{15}{36} = \boxed{\frac{5}{12}}$ (see the grid above). $P(A \geq B) = \frac{15 + 6}{36} = \frac{7}{12}$.
+
+! example | Example 7 — drawing together
+A bag contains $5$ white and $4$ black balls. Three balls are drawn at random. Find the probability that (i) all are white, (ii) exactly two are white, (iii) at least one is black.
+**Solution.** $n(S) = {}^9C_3 = 84$. (i) $\frac{{}^5C_3}{84} = \frac{10}{84} = \boxed{\frac{5}{42}}$. (ii) $\frac{{}^5C_2 \cdot {}^4C_1}{84} = \frac{10 \times 4}{84} = \boxed{\frac{10}{21}}$. (iii) $1 - P(\text{all white}) = 1 - \frac{5}{42} = \boxed{\frac{37}{42}}$.
+
+! example | Example 8 — the same colour
+A box has $3$ red and $5$ green marbles. Two are drawn together. Find the probability that they are (i) of the same colour, (ii) of different colours.
+**Solution.** $n(S) = {}^8C_2 = 28$. (i) Both red or both green: $\frac{{}^3C_2 + {}^5C_2}{28} = \frac{3 + 10}{28} = \boxed{\frac{13}{28}}$. (ii) One of each: $\frac{3 \times 5}{28} = \boxed{\frac{15}{28}}$, and $\frac{13}{28} + \frac{15}{28} = 1$ ✓.
+
+! example | Example 9 — the addition theorem with given numbers
+$P(A) = 0.35$, $P(B) = 0.5$, $P(A \cap B) = 0.15$. Find $P(A \cup B)$, $P(\text{only } A)$, $P(\text{neither})$ and $P(\text{exactly one})$.
+**Solution.** $P(A \cup B) = 0.35 + 0.5 - 0.15 = \boxed{0.7}$; only $A$: $0.35 - 0.15 = \boxed{0.2}$; neither: $P(A' \cap B') = 1 - 0.7 = \boxed{0.3}$; exactly one: $0.35 + 0.5 - 0.3 = \boxed{0.55}$.
+
+! example | Example 10 — complements, and mutually exclusive events
+(i) $P(\bar A) = \frac{1}{4}$, $P(\bar B) = \frac{1}{3}$ and $P(A \cap B) = \frac{1}{2}$. Find $P(A \cup B)$. (ii) $A$ and $B$ are mutually exclusive with $P(A) = 0.3$ and $P(B) = 0.45$. Find $P(A' \cap B')$.
+**Solution.** (i) $P(A) = \frac{3}{4}$, $P(B) = \frac{2}{3}$:
+$$P(A \cup B) = \frac{3}{4} + \frac{2}{3} - \frac{1}{2} = \frac{9 + 8 - 6}{12} = \boxed{\frac{11}{12}}.$$
+(ii) $P(A \cup B) = 0.3 + 0.45 = 0.75$, so $P(A' \cap B') = 1 - 0.75 = \boxed{0.25}$.
+
+! example | Example 11 — three events with given numbers
+$P(A) = 0.4$, $P(B) = 0.3$, $P(C) = 0.2$, $P(A \cap B) = 0.1$, $P(B \cap C) = 0.05$, $P(C \cap A) = 0.1$ and $P(A \cap B \cap C) = 0.03$. Find the probability that at least one of $A$, $B$, $C$ occurs, and the probability that none occurs.
+**Solution.**
+$$\begin{aligned} &P(A \cup B \cup C) \\ &= (0.4 + 0.3 + 0.2) - (0.1 + 0.05 + 0.1) + 0.03 \\ &= 0.9 - 0.25 + 0.03 = \boxed{0.68}, \end{aligned}$$
+and $P(\text{none}) = 1 - 0.68 = \boxed{0.32}$.
+
+! example | Example 12 — one race, mutually exclusive winners
+In a race the probabilities that the horses P, Q and R win are $\frac{1}{4}$, $\frac{1}{5}$ and $\frac{1}{6}$. Find the probability that (i) one of them wins, (ii) none of them wins.
+**Solution.** Only one horse can win, so the three events are mutually exclusive. (i) $\frac{1}{4} + \frac{1}{5} + \frac{1}{6} = \frac{15 + 12 + 10}{60} = \boxed{\frac{37}{60}}$. (ii) $1 - \frac{37}{60} = \boxed{\frac{23}{60}}$. The product $\frac{3}{4} \cdot \frac{4}{5} \cdot \frac{5}{6} = \frac{1}{2}$ would be right for three **independent** events; here it is wrong.
+
+! example | Question — 53 Fridays, asked in UP TGT 2013 (53 Sundays in UPPSC GIC 2021)
+If a leap year is selected at random, what is the probability that it contains 53 Fridays? What is the probability that an ordinary year has 53 Sundays?
+**Solution.** Leap year: $366 = 52 \times 7 + 2$; the two extra days form one of the $7$ pairs Sun–Mon, …, Sat–Sun, and Friday lies in Thu–Fri and Fri–Sat: $\boxed{\frac{2}{7}}$. Ordinary year: one extra day, $\boxed{\frac{1}{7}}$.
+
+! example | Example 13 — divisible by one number or another
+An integer is chosen at random from $1$ to $100$. Find the probability that it is divisible by $6$ or by $8$.
+**Solution.** Multiples of $6$: $16$; of $8$: $12$; of both, i.e. of $\text{lcm}(6, 8) = 24$: $4$. $P = \frac{16 + 12 - 4}{100} = \frac{24}{100} = \boxed{\frac{6}{25}}$.
+
+! example | Example 14 — a number formed from digits
+A six-digit number is formed with the digits $1, 2, 3, 4, 5, 6$ without repetition. Find the probability that it is divisible by $4$.
+**Solution.** $n(S) = 6! = 720$. The number is divisible by $4$ iff its last two digits form a multiple of $4$: $12, 16, 24, 32, 36, 52, 56, 64$, i.e. $8$ endings, each with $4! = 24$ arrangements of the other four digits. $P = \frac{8 \times 24}{720} = \boxed{\frac{4}{15}}$.
+
+! example | Example 15 — consecutive numbers
+(i) Two numbers are chosen at random from $1$ to $20$. Find the probability that they are consecutive. (ii) Three numbers are chosen from $1$ to $12$. Find the probability that they are consecutive.
+**Solution.** (i) $19$ consecutive pairs out of ${}^{20}C_2 = 190$: $\boxed{\frac{1}{10}}$. (ii) $10$ consecutive triples out of ${}^{12}C_3 = 220$: $\boxed{\frac{1}{22}}$.
+
+! example | Example 16 — a letter of a word
+A letter is chosen at random from the word COMMITTEE. Find the probability that it is (i) a vowel, (ii) the letter M.
+**Solution.** $9$ letters. (i) Vowels O, I, E, E: $\boxed{\frac{4}{9}}$. (ii) Two M's: $\boxed{\frac{2}{9}}$.
+
+! example | Example 17 — an inequality picks the favourable numbers (PGT)
+A number $x$ is chosen at random from the first $20$ natural numbers. Find the probability that $x + \frac{36}{x} \leq 13$.
+**Solution.** For $x > 0$: $x^2 - 13x + 36 \leq 0 \iff (x - 4)(x - 9) \leq 0$, i.e. $4 \leq x \leq 9$: $6$ numbers. $P = \frac{6}{20} = \boxed{\frac{3}{10}}$.
 
 ? Addition theorem for two events? :: $P(A \cup B) = P(A) + P(B) - P(A \cap B)$.
 ? Probability that only $A$ happens? :: $P(A) - P(A \cap B)$.
 ? Number of ways to get the sum $s$ with two dice? :: $6 - \lvert s - 7 \rvert$, for $2 \leq s \leq 12$.
 ? Face (court) cards in a pack? :: $12$ (J, Q, K of each suit).
+? $x$ of kind 1 and $r - x$ of kind 2 drawn together? :: $\frac{{}^aC_x \cdot {}^bC_{r-x}}{{}^{a+b}C_r}$.
+? $P(53 \text{ Sundays})$ in a leap year; in an ordinary year? :: $\frac{2}{7}$; $\frac{1}{7}$.
+? $P(\text{neither } A \text{ nor } B)$? :: $P(A' \cap B') = 1 - P(A \cup B)$.
+? Odds in favour $a : b$ give what probability? :: $\frac{a}{a + b}$ (odds against $a : b$: $\frac{b}{a + b}$).
+? Two dice: $P(\text{first} > \text{second})$? :: $\frac{15}{36} = \frac{5}{12}$ (six ties, the rest split by symmetry).
+? All three dice alike? :: $\frac{6}{216} = \frac{1}{36}$.
 
 ! exam | What the exam asks
-- Cards, dice and coins: direct counting.
-- The addition theorem; "only A", "exactly one", "at least one".
-- Three events by inclusion and exclusion.
+- Cards, dice and coins: direct counting. The commonest form — two coins both heads (UP TGT 2026, LT Grade 2025), three coins "at least one" (GIC 2021), three dice alike or "at least one 3" (DSSSB 2018, UP TGT 2016), a sum or a doublet, a king or a heart. Expect two such questions in a TGT paper.
+- The addition theorem; "only A", "exactly one", "at least one". With given decimals (UP TGT 2026), with complements given (LT Grade 2025), "neither" for mutually exclusive events.
+- Three events by inclusion and exclusion. Divisibility counts ("by 4 or by 6", "by 2, 3 or 5") and given decimals.
+- Drawing balls together, ${}^nC_r$ ratios: both good, one red and two white, the same colour, exactly one red (UP TGT 2005, LT Grade 2018 and 2025, GIC 2026) — one question in most recent papers.
+- Leap year, 53 Sundays or Fridays (UP TGT 2013, GIC 2021); numbers formed from digits and consecutive numbers (UP PGT 2021, UP TGT 2021); a letter of a word; a race with mutually exclusive winners (UP PGT 2021); PGT: an inequality in $x$ (DSSSB 2021).
 
 ! recap | One-minute revision
 - $P(E) = \frac{n(E)}{n(S)}$; $P(E') = 1 - P(E)$.
 - $P(A \cup B) = P(A) + P(B) - P(A \cap B)$; exactly one: $P(A) + P(B) - 2P(A \cap B)$.
 - At least one $= 1 - P(\text{none})$.
+- Together / without replacement: $\frac{{}^aC_x \cdot {}^bC_{r-x}}{{}^{a+b}C_r}$; $n$ coins $2^n$, $n$ dice $6^n$.
+- Neither $= 1 - P(A \cup B)$; mutually exclusive events: add, never multiply. Leap year $\frac{2}{7}$, ordinary year $\frac{1}{7}$.
 
 & UP TGT & PGT Mathematics: Compiled Notes, Examples & Shortcut Tricks, chapter 16 (the full PDF is linked on the subject page)
 & NCERT Mathematics, Class 11, the chapter on probability

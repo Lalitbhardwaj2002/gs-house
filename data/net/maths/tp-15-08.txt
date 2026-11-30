@@ -1,14 +1,16 @@
 @en
 # Rectilinear motion and simple harmonic motion
 
-> Motion in a straight line is described by $x$, $v = \dot{x}$ and $a = \ddot{x}$; when the acceleration depends on position, write it as $v\frac{dv}{dx}$. Simple harmonic motion is the case $\ddot{x} = -\mu x$: an acceleration towards a centre, proportional to the distance from it, with a period that does not depend on the amplitude.
+> Motion in a straight line is described by $x$, $v = \dot{x}$ and $a = \ddot{x}$; when the acceleration depends on position, write it as $v\frac{dv}{dx}$. Simple harmonic motion is the case $\ddot{x} = -\mu x$: an acceleration towards a centre, proportional to the distance from it, with a period that does not depend on the amplitude. Motion under gravity is the other case the exam asks about: a constant acceleration $g$, so the three equations $v = u + ft$, $s = ut + \frac{1}{2}ft^2$, $v^2 = u^2 + 2fs$ do all the work.
 
 ## Rectilinear motion and SHM
 
 ! note | Rectilinear motion and SHM
 - **Velocity** $v = \frac{dx}{dt}$; **acceleration** $a = \frac{dv}{dt} = \frac{d^2x}{dt^2} = v\frac{dv}{dx}$ (use $v\frac{dv}{dx}$ when acceleration is given in terms of $x$).
+- **Retardation** is an acceleration against the velocity: "retardation $k$" means $a = -k$ along the motion. When $t$ is given as a function of $x$: $v = \frac{1}{dt/dx}$ and $a = v\frac{dv}{dx} = -\frac{d^2t}{dx^2}\,v^3$.
 - **SHM**: $\ddot{x} = -\mu x$ (centre $O$ at $x = 0$). Multiply by $2\dot{x}$ and integrate: $v^2 = \mu(a^2 - x^2)$ ($a$ = amplitude).
 - $x = a\cos\sqrt{\mu}\,t$; period $T = \frac{2\pi}{\sqrt{\mu}}$ (independent of amplitude); frequency $\frac{1}{T}$.
+- With the **angular frequency** $\omega = \sqrt{\mu}$: $x = a\sin(\omega t + \epsilon)$ or $a\cos(\omega t + \epsilon)$ gives $\ddot{x} = -\omega^2x$, $v^2 = \omega^2(a^2 - x^2)$, $T = \frac{2\pi}{\omega}$, $v_{\max} = a\omega$, $a_{\max} = a\omega^2$. The retardation is proportional to the displacement, and the motion repeats every $\frac{2\pi}{\omega}$ whatever $\epsilon$ is.
 - $v_{\max} = a\sqrt{\mu}$ at the centre; $v = 0$ at the extremities $x = \pm a$; max acceleration $\mu a$ at the extremities. Speed is half the maximum at $x = \pm\frac{\sqrt{3}}{2}a$.
 - Centre at $x = b$: $\ddot{x} = -\mu(x - b)$.
 - **Hooke's law**: tension in an elastic string $T = \lambda\frac{x}{l}$ ($x$ = extension, $l$ = natural length, $\lambda$ = modulus of elasticity).
@@ -16,6 +18,9 @@
 
 ! check | Conditions added
 $\mu > 0$. $x = a\cos\sqrt{\mu}\,t$ is the motion that starts from rest at $x = a$ when $t = 0$; in general $x = a\cos(\sqrt{\mu}\,t + \epsilon)$. Hooke's law holds while the string is stretched ($x > 0$) and within its elastic limit; a slack string has no tension.
+
+! check | Which "$\mu$"? Read the law the question gives
+The board writes the law in two ways and the options are built on the difference. If the question gives $\ddot{x} = -\mu x$, then $v^2 = \mu(a^2 - x^2)$ and $T = \frac{2\pi}{\sqrt{\mu}}$. If it gives $x = a\sin(\mu t + \epsilon)$ (DSSSB 2021), that $\mu$ is the angular frequency, so $\ddot{x} = -\mu^2x$ and $v^2 = \mu^2(a^2 - x^2)$, not $\mu(a^2 - x^2)$, and $T = \frac{2\pi}{\mu}$. Both forms appear among the options; differentiate the given law once and the right power of $\mu$ comes out.
 
 ! example | Question SH1 — from the notes
 A particle moves in a straight line with $v^2 = a + 2bx - cx^2$. Show that its motion is simple harmonic; find the centre, period and amplitude.
@@ -32,6 +37,99 @@ A particle executing SHM has speeds $8$ cm/s and $6$ cm/s at distances $3$ cm an
 
 ! trick | Shortcut / time-saver
 Two positions: $\mu = \frac{v_1^2 - v_2^2}{x_2^2 - x_1^2}$, $a^2 = \frac{v_1^2x_2^2 - v_2^2x_1^2}{v_1^2 - v_2^2}$. Simple pendulum $T = 2\pi\sqrt{l/g}$.
+One position and the amplitude: $\omega = \frac{v}{\sqrt{a^2 - x^2}}$, then $T = \frac{2\pi}{\omega}$. Any law $x = a\sin(\omega t + \epsilon)$ or $a\cos(\omega t + \epsilon)$: period $\frac{2\pi}{\omega}$ at sight. When $t$ is given in terms of $x$: retardation $= \frac{d^2t}{dx^2}\,v^3$ (for $t = ax^2 + bx$ this is $2av^3$).
+
+! example | Question SH3 — velocity and acceleration from $x(t)$
+A particle moves in a straight line so that $x = 2t^3 - 9t^2 + 12t$ (metres, seconds). When is it at rest, and what are its velocity and acceleration at $t = 3$ s?
+**Solution.** $v = \frac{dx}{dt} = 6t^2 - 18t + 12$, i.e. $v = 6(t - 1)(t - 2)$, so it is at rest at $\boxed{t = 1\ \text{s and}\ t = 2\ \text{s}}$. $a = \frac{dv}{dt} = 12t - 18$. At $t = 3$: $v = 6 \cdot 2 \cdot 1 = \boxed{12\ \text{m/s}}$, $a = 36 - 18 = \boxed{18\ \text{m/s}^2}$. (The DSSSB form: "at the end of the first second" means put $t = 1$.)
+
+! example | Question SH4 — $t$ given in terms of $x$
+A particle moves so that $t = x^2 + 2x$. Show that its retardation is $2v^3$ and find it when $x = 1$.
+**Solution.** $\frac{dt}{dx} = 2x + 2$, so $v = \frac{dx}{dt} = \frac{1}{2x + 2}$ and
+$$\begin{aligned} a &= v\frac{dv}{dx} = v \cdot \frac{-2}{(2x + 2)^2} \\ &= -2v \cdot v^2 = -2v^3. \end{aligned}$$
+So the retardation is $\boxed{2v^3}$. At $x = 1$: $v = \frac{1}{4}$, retardation $= 2 \cdot \frac{1}{64} = \boxed{\frac{1}{32}}$ (units of length/time$^2$).
+
+! example | Question SH5 — period from one position
+A particle in SHM has amplitude $13$ cm and speed $10$ cm/s when it is $12$ cm from the centre. Find the period, the greatest speed and the greatest acceleration.
+**Solution.** $v^2 = \omega^2(a^2 - x^2)$: $100 = \omega^2(169 - 144) = 25\omega^2$, so $\omega = 2$ rad/s and $T = \frac{2\pi}{\omega} = \boxed{\pi\ \text{s}}$. $v_{\max} = a\omega = \boxed{26\ \text{cm/s}}$, $a_{\max} = a\omega^2 = \boxed{52\ \text{cm/s}^2}$.
+
+! addon | The simple pendulum
+- A bob on a light string of length $l$, for small swings: $l\ddot{\theta} = -g\sin\theta \approx -g\theta$, so $\omega = \sqrt{\frac{g}{l}}$ and $T = 2\pi\sqrt{\frac{l}{g}}$: independent of the mass of the bob and (for small swings) of the amplitude.
+- $T \propto \sqrt{l}$: four times the length doubles the period. $T \propto \frac{1}{\sqrt{g}}$: a clock runs slow where $g$ is smaller (on a mountain, on the moon).
+- **Seconds pendulum**: $T = 2$ s (one second each way); $l = \frac{gT^2}{4\pi^2} = \frac{g}{\pi^2} \approx 0.993$ m, about $1$ m since $\pi^2 \approx g$.
+
+! example | Question SH6 — the pendulum
+A simple pendulum beats seconds ($T = 2$ s). Find its length ($g = 9.8$, take $\pi^2 \approx 9.8$), and its period when the length is made four times as great.
+**Solution.** $T = 2\pi\sqrt{\frac{l}{g}}$ gives
+$$l = \frac{gT^2}{4\pi^2} = \frac{9.8 \times 4}{4 \times 9.8} = \boxed{1\ \text{m}}$$
+(exactly $0.993$ m). Four times the length: $T' = 2\pi\sqrt{\frac{4l}{g}} = 2T = \boxed{4\ \text{s}}$. The mass of the bob does not enter.
+
+## Motion under gravity
+
+^ data/net/maths/fig/mech-vertical-throw.svg | a body thrown up with speed $u$: height against time; it is at the height $h$ at $t_1$ going up and at $t_2$ coming down, $h = \frac{1}{2}gt_1t_2$, $t_1 + t_2 = \frac{2u}{g}$
+
+! addon | Uniform acceleration and vertical motion
+- **Constant acceleration $f$**: $v = u + ft$, $s = ut + \frac{1}{2}ft^2$, $v^2 = u^2 + 2fs$; distance in the $n$-th second $s_n = u + \frac{f}{2}(2n - 1)$.
+- **Thrown up with speed $u$** (upward positive, $f = -g$): $v = u - gt$, $h = ut - \frac{1}{2}gt^2$, $v^2 = u^2 - 2gh$. Time to the top $\frac{u}{g}$, greatest height $H = \frac{u^2}{2g}$, time of flight $\frac{2u}{g}$; it comes back to the start with speed $u$ (so $u = \frac{gT}{2}$ when the time of flight $T$ is given).
+- **The same height twice**: $\frac{1}{2}gt^2 - ut + h = 0$ has the roots $t_1$ (going up) and $t_2$ (coming down): $t_1 + t_2 = \frac{2u}{g}$ and $t_1t_2 = \frac{2h}{g}$, so $h = \frac{1}{2}gt_1t_2$ and $u = \frac{1}{2}g(t_1 + t_2)$.
+- **Dropped from rest** (downward positive): $v = gt$, $h = \frac{1}{2}gt^2$, $v = \sqrt{2gh}$, $t = \sqrt{\frac{2h}{g}}$. Distances in the 1st, 2nd, 3rd, … second are as $1 : 3 : 5 : \ldots$ (the $n$-th second: $\frac{g}{2}(2n - 1)$). Time of fall $\propto \sqrt{h}$; greatest height of a throw $\propto u^2$.
+- **Released from a moving carrier** (balloon, lift): the body starts with the carrier's velocity at that instant, not from rest; measure heights from the ground and keep the signs.
+- **Fallen through $h$, then stopped in a depth $d$** (sand, a plank): $v^2 = 2gh = 2fd$, so the average retardation is $f = \frac{gh}{d}$ and the average resisting force is $mg\left(1 + \frac{h}{d}\right)$.
+- **Stone dropped into a well**, the splash heard after $T$ seconds, speed of sound $c$: the depth $h$ satisfies $\sqrt{\frac{2h}{g}} + \frac{h}{c} = T$; put $h = \frac{1}{2}gt^2$ and solve the quadratic in $t$.
+
+! check | Signs, "not true" items and the ratio questions
+Upward throw: $v^2 = u^2 - 2gh$, so "$v^2 - u^2 = 2gh$" has the wrong sign (the DSSSB "which is not true" item); $h = ut - \frac{1}{2}gt^2$ and $v = u - gt$ are right. A body still rising has $v > 0$; after the top, $v$ comes out negative and $h$ is measured from the start, so "height after $t$ s" can be below the greatest height with the body on its way down. Ratios: heights $\propto u^2$ (speeds $2 : 5$ give heights $4 : 25$; doubling $u$ gives four times the height), times of fall from rest $\propto \sqrt{h}$ (heights $5$ m and $20$ m give times $1 : 2$). The odd-number rule $1 : 3 : 5$ is for the distances in successive seconds, not the total distances ($1 : 4 : 9$).
+
+! example | Question VM1 — asked in UP TGT 2021
+A stone thrown up is caught by the thrower after $6$ s. What is its velocity $2$ s after it is thrown? ($g = 9.8$ m/s$^2$)
+**Solution.** Up and down take $3$ s each, so $u = g \cdot 3 = 29.4$ m/s. At $t = 2$: $v = u - gt = 29.4 - 19.6 = \boxed{9.8\ \text{m/s}}$, still rising. (The trap: $19.6$ m/s is $gt$, the velocity lost, not the velocity left.)
+
+! example | Question VM2 — the same height at two times
+A ball thrown vertically up passes a window at $1$ s and again at $5$ s after the throw ($g = 10$). Find the height of the window, the speed of projection and the greatest height.
+**Solution.** $h = \frac{1}{2}gt_1t_2 = \frac{1}{2} \cdot 10 \cdot 1 \cdot 5 = \boxed{25\ \text{m}}$; $u = \frac{1}{2}g(t_1 + t_2) = 30$ m/s; $H = \frac{u^2}{2g} = \frac{900}{20} = \boxed{45\ \text{m}}$. Check: $30 \cdot 1 - 5 \cdot 1 = 25$ and $30 \cdot 5 - 5 \cdot 25 = 25$ ✓.
+
+! example | Question VM3 — free fall from a tower
+A stone dropped from the top of a tower reaches the ground in $4$ s ($g = 9.8$). Find the height of the tower, the speed on reaching the ground and the distance fallen in the last second.
+**Solution.** $h = \frac{1}{2}gt^2 = 4.9 \times 16 = \boxed{78.4\ \text{m}}$; $v = gt = \boxed{39.2\ \text{m/s}}$ (or $\sqrt{2gh}$). The 4th second: $s_4 = \frac{g}{2}(2 \cdot 4 - 1) = 4.9 \times 7 = \boxed{34.3\ \text{m}}$; the four seconds give $4.9, 14.7, 24.5, 34.3$, in the ratio $1 : 3 : 5 : 7$, total $78.4$ ✓.
+
+! example | Question VM4 — height after a given time
+A ball is thrown up at $40$ m/s. Where is it $6$ s later and how is it moving? ($g = 10$)
+**Solution.** $h = ut - \frac{1}{2}gt^2 = 240 - 180 = \boxed{60\ \text{m}}$ above the start; $v = u - gt = 40 - 60 = -20$: moving **down** at $\boxed{20\ \text{m/s}}$. (It reached the top, $\frac{u^2}{2g} = 80$ m, at $t = \frac{u}{g} = 4$ s and lands at $8$ s.)
+
+! example | Question VM5 — released from a rising balloon
+A balloon is rising steadily at $10$ m/s. When it is $75$ m above the ground a stone is released from it. When does the stone reach the ground? ($g = 10$)
+**Solution.** The stone starts with the balloon's velocity, $10$ m/s **upward**. Upward positive, from the point of release: $-75 = 10t - 5t^2$, i.e. $t^2 - 2t - 15 = 0$, $(t - 5)(t + 3) = 0$, so $t = \boxed{5\ \text{s}}$. (Treating it as dropped from rest gives $\sqrt{15} \approx 3.9$ s, the wrong option.)
+
+! example | Question VM6 — a stone dropped into a well
+A stone is dropped into a well and the splash is heard $4.25$ s later. The speed of sound is $320$ m/s and $g = 10$. Find the depth.
+**Solution.** Fall time $t$, depth $h = 5t^2$, sound time $\frac{h}{320}$: $t + \frac{5t^2}{320} = 4.25$, i.e. $t^2 + 64t - 272 = 0$, $(t - 4)(t + 68) = 0$, so $t = 4$ s and $h = 5 \times 16 = \boxed{80\ \text{m}}$ (the sound takes $0.25$ s ✓).
+
+! example | Question VM7 — stopped by sand
+A body falls from rest through $45$ m and is brought to rest by penetrating $0.5$ m of sand ($g = 10$). Find its average retardation in the sand.
+**Solution.** Entering the sand $v^2 = 2gh = 900$. In the sand $0 = 900 - 2f(0.5)$, so $f = \boxed{900\ \text{m/s}^2}$; shortcut $f = \frac{gh}{d} = 10 \times \frac{45}{0.5}$. The sand's average force on a mass $m$ is $m(g + f) = 910m$ N.
+
+! trick | Shortcut / time-saver (motion under gravity)
+Thrown up: $H = \frac{u^2}{2g}$, time up $\frac{u}{g}$, flight $\frac{2u}{g}$; given the flight time $T$, $u = \frac{gT}{2}$. Same height at $t_1, t_2$: $h = \frac{1}{2}gt_1t_2$. From rest with $g = 9.8$: $h = 4.9t^2$ ($3$ s: $44.1$ m, $4$ s: $78.4$ m, $5$ s: $122.5$ m); with $g = 10$: $h = 5t^2$. Successive seconds $1 : 3 : 5$. Fall $h$, stop in $d$: $f = \frac{gh}{d}$. Ratios: $H \propto u^2$, $t \propto \sqrt{h}$.
+
+! addon | Atwood's machine (connected particles)
+^ data/net/maths/fig/mech-atwood.svg | masses $m_1 > m_2$ on a light string over a smooth pulley: the same tension $T$ on both sides; $m_1$ goes down and $m_2$ up with the acceleration $f$
+- Masses $m_1 > m_2$ hang from a light inextensible string over a smooth light pulley. Both move with the same acceleration $f$ and feel the same tension $T$: $m_1g - T = m_1f$ and $T - m_2g = m_2f$, so
+$$f = \frac{m_1 - m_2}{m_1 + m_2}\,g, \qquad T = \frac{2m_1m_2}{m_1 + m_2}\,g.$$
+- The pulley carries $2T$, which is less than $(m_1 + m_2)g$. Starting from rest, the heavier mass descends $s = \frac{1}{2}ft^2$ in $t$ seconds: a measured descent gives $f$, and $f$ with the sum or difference of the masses gives the other.
+- Equal masses: $f = 0$, $T = mg$. A mass $m_1$ on a smooth horizontal table pulled by $m_2$ hanging over the edge: $f = \frac{m_2}{m_1 + m_2}g$, $T = \frac{m_1m_2}{m_1 + m_2}g$.
+
+! example | Question AT1 — asked in UP PGT 2026
+The two weights of an Atwood's machine add up to $16$ kg. The heavier descends $24.5$ m in $4$ s from rest. Find the difference of the weights ($g = 9.8$).
+**Solution.** $s = \frac{1}{2}ft^2$: $24.5 = 8f$, so $f = \frac{49}{16}$ m/s$^2$. Then
+$$m_1 - m_2 = \frac{(m_1 + m_2)f}{g} = \frac{16 \times 49/16}{9.8} = \boxed{5\ \text{kg}}$$
+(the masses are $10.5$ kg and $5.5$ kg).
+
+! example | Question AT2 — acceleration and tension
+Masses of $6$ kg and $4$ kg are connected by a light string over a smooth pulley ($g = 10$). Find the acceleration, the tension and the force on the pulley.
+**Solution.** $f = \frac{6 - 4}{6 + 4} \cdot 10 = \boxed{2\ \text{m/s}^2}$; $T = \frac{2 \cdot 6 \cdot 4}{10} \cdot 10 = \boxed{48\ \text{N}}$ (check: $T = 4(g + f) = 48$ ✓, and $6(g - f) = 48$ ✓). The pulley carries $2T = 96$ N, less than the $100$ N of the two weights.
+
+! check | Atwood traps
+$T$ is neither $m_1g$ nor $m_2g$: it lies between them. $f$ is the difference of the masses over their sum, times $g$ (not $\frac{m_1}{m_2}g$). "Descends $s$ in $t$ seconds" starts from rest, so $s = \frac{1}{2}ft^2$, not $ft$. Keep $g$ as given ($9.8$ or $10$): with $9.8$ the numbers $24.5$, $49$, $4.9$ cancel neatly.
 
 ## What it means
 
@@ -39,6 +137,7 @@ Two positions: $\mu = \frac{v_1^2 - v_2^2}{x_2^2 - x_1^2}$, $a^2 = \frac{v_1^2x_
 - **The energy view**: $v^2 = \mu(a^2 - x^2)$ says that $\frac{1}{2}v^2 + \frac{1}{2}\mu x^2 = \frac{1}{2}\mu a^2$ (per unit mass): kinetic energy plus "spring" energy stays the same.
 - **Why the period does not depend on the amplitude**: a larger swing has a larger pull at every point in the same proportion, so it is covered in the same time.
 - **The pendulum** is SHM for small swings: $\ddot{x} \approx -\frac{g}{l}x$, so $\mu = \frac{g}{l}$.
+- **Up and down are mirror images**: under gravity alone the climb and the fall take the same time and pass each height with the same speed, which is why $t_1 + t_2 = \frac{2u}{g}$ and why a ball returns with the speed it left with.
 
 ! example | Example 1 — the greatest speed and acceleration
 A particle moves in SHM with period $4$ s and amplitude $3$ m. Find its greatest speed and greatest acceleration.
@@ -56,16 +155,28 @@ A particle hangs at rest from an elastic string, stretching it by $e$. It is pul
 ? Speed in SHM at distance $x$ from the centre? :: $v = \sqrt{\mu(a^2 - x^2)}$.
 ? Period of SHM $\ddot{x} = -\mu x$? :: $\frac{2\pi}{\sqrt{\mu}}$, independent of the amplitude.
 ? Where is the speed half its greatest value? :: At $x = \pm\frac{\sqrt{3}}{2}a$.
+? $x = a\sin(\omega t + \epsilon)$: speed at displacement $x$, and the period? :: $v^2 = \omega^2(a^2 - x^2)$; $T = \frac{2\pi}{\omega}$.
+? Thrown up with $u$: time to the top, greatest height, time of flight? :: $\frac{u}{g}$, $\frac{u^2}{2g}$, $\frac{2u}{g}$.
+? At the height $h$ at times $t_1$ and $t_2$: $h$ and $u$? :: $h = \frac{1}{2}gt_1t_2$, $u = \frac{1}{2}g(t_1 + t_2)$.
+? Distances fallen from rest in the 1st, 2nd, 3rd second? :: $1 : 3 : 5$ (the $n$-th second: $\frac{g}{2}(2n - 1)$).
+? Atwood's machine with $m_1 > m_2$: acceleration and tension? :: $f = \frac{m_1 - m_2}{m_1 + m_2}g$, $T = \frac{2m_1m_2}{m_1 + m_2}g$.
+? Period of a simple pendulum, and what it does not depend on? :: $2\pi\sqrt{l/g}$; not on the mass, nor (for small swings) on the amplitude.
 
 ! exam | What the exam asks
 - Showing that a given motion is SHM; its centre, period and amplitude.
 - Amplitude and period from speeds at two positions.
 - Hooke's law; the simple pendulum.
+- **The count**: $26$ questions on this page's topics in the app's papers ($15$ past, $8$ expected, $3$ Diamond), and $17$ of them are **vertical motion under gravity**: $H = \frac{u^2}{2g}$ as a formula (UP TGT 2026), as a ratio (speeds $2 : 5$, GIC 2015; doubled speed, UP PGT 2016), time to the top and time of flight ($\frac{u}{g}$, $\frac{2u}{g}$: Diamond, UP TGT 2021 "caught after 6 s"), the same height at $t_1$ and $t_2$ ($h = \frac{1}{2}gt_1t_2$, asked in UP TGT 2016, UP TGT 2021 and DSSSB 2021), free fall $h = \frac{1}{2}gt^2$ and $t \propto \sqrt{h}$ (UP TGT 2003), the odd-number rule (UP TGT 2021), a stone released from a rising balloon (UP TGT 2021), the well and the sound (UP TGT 2010), the fall into sand (GIC 2021), and "which formula is not true" (DSSSB).
+- **SHM** ($4$): $v^2 = \omega^2(a^2 - x^2)$ for $x = a\sin(\omega t + \epsilon)$ (DSSSB, expected), "retardation proportional to $s$" for $s = a\cos(nt + \epsilon)$, the period from one position and the amplitude (expected). **Calculus kinematics** ($2$): $v$ and $a$ from $x(t)$ at $t = 1$ (DSSSB), retardation $2av^3$ for $t = ax^2 + bx$ (expected). **Pendulum** ($1$): $T = 2\pi\sqrt{l/g}$ with a distractor $2\pi\sqrt{lg}$ (UP PGT 2026). **Atwood's machine** ($2$): tension $\frac{2m_1m_2}{m_1 + m_2}g$ (Diamond) and the masses from a measured descent (UP PGT 2026).
+- Form: one-line numericals with $g = 9.8$ (answers in $4.9$, $9.8$, $19.6$, $29.4$, $44.1$) or $g = 10$; the formula questions put $\sin$ against $\sin^2$, $\mu$ against $\mu^2$, $\frac{u}{g}$ against $\frac{u^2}{2g}$ among the options.
 
 ! recap | One-minute revision
 - $a = v\frac{dv}{dx}$; SHM $\ddot{x} = -\mu x$, $v^2 = \mu(a^2 - x^2)$.
 - $T = \frac{2\pi}{\sqrt{\mu}}$, $v_{\max} = a\sqrt{\mu}$, $a_{\max} = \mu a$.
 - Two positions: $\mu = \frac{v_1^2 - v_2^2}{x_2^2 - x_1^2}$; pendulum $T = 2\pi\sqrt{l/g}$.
+- $x = a\sin(\omega t + \epsilon)$: $v^2 = \omega^2(a^2 - x^2)$, $T = \frac{2\pi}{\omega}$; $t$ given in $x$: retardation $t''(x)\,v^3$.
+- Thrown up: $\frac{u}{g}$, $\frac{u^2}{2g}$, $\frac{2u}{g}$; $h = \frac{1}{2}gt_1t_2$; from rest $h = \frac{1}{2}gt^2$, seconds $1 : 3 : 5$; fall $h$ then stop in $d$: $f = \frac{gh}{d}$.
+- Atwood: $f = \frac{m_1 - m_2}{m_1 + m_2}g$, $T = \frac{2m_1m_2}{m_1 + m_2}g$.
 
 & UP TGT & PGT Mathematics: Compiled Notes, Examples & Shortcut Tricks, chapter 15 (the full PDF is linked on the subject page)
 & S. L. Loney, An Elementary Treatise on the Dynamics of a Particle and of Rigid Bodies, the chapters on motion in a straight line and on simple harmonic motion

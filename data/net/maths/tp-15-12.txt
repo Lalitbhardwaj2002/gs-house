@@ -17,6 +17,27 @@ Circle ($r$ constant): $v_r = 0$, $v = r\dot{\theta}$, $a_r = -r\dot{\theta}^2 =
 ! check | Conditions added
 $a_r$ is measured outwards along $OP$ (a negative value points towards $O$) and $a_\theta$ in the direction of increasing $\theta$. The form $\frac{1}{r}\frac{d}{dt}(r^2\dot{\theta})$ needs $r \neq 0$.
 
+! addon | Where the formulas come from
+- Unit vectors: $\hat{r} = (\cos\theta, \sin\theta)$ along $OP$ and $\hat{\theta} = (-\sin\theta, \cos\theta)$ at right angles to it, towards increasing $\theta$. As $\theta$ changes they turn: $\frac{d\hat{r}}{dt} = \dot{\theta}\,\hat{\theta}$ and $\frac{d\hat{\theta}}{dt} = -\dot{\theta}\,\hat{r}$.
+- Differentiate $\vec{r} = r\hat{r}$ twice with these rules:
+$$\vec{v} = \dot{r}\,\hat{r} + r\dot{\theta}\,\hat{\theta},$$
+$$\vec{a} = (\ddot{r} - r\dot{\theta}^2)\,\hat{r} + (r\ddot{\theta} + 2\dot{r}\dot{\theta})\,\hat{\theta}.$$
+- **Angle with the radius vector**: if the velocity makes the angle $\phi$ with $OP$, then $v_r = v\cos\phi$, $v_\theta = v\sin\phi$ and
+$$\tan\phi = \frac{r\dot{\theta}}{\dot{r}} = r\frac{d\theta}{dr}.$$
+- **Angular velocity about $O$**: $\dot{\theta} = \frac{v\sin\phi}{r} = \frac{pv}{r^2}$, where $p$ is the perpendicular from $O$ on the line of the velocity (the tangent); so $r^2\dot{\theta} = pv$, twice the areal velocity $\frac{1}{2}r^2\dot{\theta}$.
+- **Force always parallel to a fixed line** (the Cartesian companion of these formulas): take the $y$-axis along the force; then $\ddot{x} = 0$, so $x = ct$ with $c$ constant, and the force per unit mass is $\ddot{y}$ found from the equation of the path. On the ellipse $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$ this gives $\ddot{y} = -\frac{b^4c^2}{a^2y^3}$, a force towards the major axis varying as $\frac{1}{y^3}$; on the parabola $y^2 = 4ax$ with the force parallel to its axis $Ox$, $y = ct$ and $\ddot{x} = \frac{c^2}{2a}$, a constant force (projectile motion).
+
+! trick | Shortcut / time-saver — the complex-number memory aid
+Write the position as $z = re^{i\theta}$ and differentiate:
+$$\dot{z} = (\dot{r} + ir\dot{\theta})\,e^{i\theta},$$
+$$\ddot{z} = \left[(\ddot{r} - r\dot{\theta}^2) + i(r\ddot{\theta} + 2\dot{r}\dot{\theta})\right]e^{i\theta}.$$
+The real part of each bracket is the radial component, the imaginary part the transverse one: two lines of algebra reproduce all four formulas in the exam hall.
+
+! check | The options the board sets against the right one
+- $r\dot{\theta}$ is the transverse **velocity**; $r\dot{\theta}^2$ is a piece of the radial **acceleration**; $r^2\dot{\theta}$ is neither (it is $h$, twice the areal velocity). Count the time-derivatives: a velocity has one, an acceleration two.
+- The transverse acceleration is $r\ddot{\theta} + 2\dot{r}\dot{\theta}$, with a **plus** sign and $\dot{r}$ (not $r$) in the second term; $\ddot{s}$ and $\frac{v^2}{\rho}$ are the tangential and normal components, a different resolution.
+- If the transverse acceleration is always zero, it is $r^2\dot{\theta}$ that stays constant, not $r\dot{\theta}$ nor $\dot{\theta}$: the step is $\frac{d}{dt}(r^2\dot{\theta}) = 0$.
+
 ! example | Question RT1 — from the notes
 A particle describes the curve $r = ae^{\theta}$ with constant angular velocity $\omega$. Show that its radial acceleration is zero and find the transverse acceleration.
 **Solution.** $\dot{\theta} = \omega$, $\ddot{\theta} = 0$; $\dot{r} = ae^{\theta}\omega = r\omega$, $\ddot{r} = r\omega^2$. $a_r = \ddot{r} - r\dot{\theta}^2 = r\omega^2 - r\omega^2 = \boxed{0}$. $a_\theta = r\ddot{\theta} + 2\dot{r}\dot{\theta} = \boxed{2r\omega^2}$.
@@ -27,6 +48,13 @@ If the radial and transverse velocities of a particle are always proportional, s
 
 ! check | A condition added
 In RT2, $k \neq 0$: with $k = 0$ the radial velocity is $0$ and the path is a circle about $O$ (the limiting case $\phi = 90°$).
+
+! addon | Paths from a condition on the components
+- $\dot{r} = k\,r\dot{\theta}$ (radial and transverse velocities proportional): $r = Ae^{k\theta}$, the equiangular spiral (RT2; asked in GIC 2021 and an expected paper).
+- $\dot{r} = u$ and $\dot{\theta} = \omega$ both constant: $r = ut$, $\theta = \omega t$, so $r = \frac{u}{\omega}\theta$, the spiral of Archimedes.
+- $\dot{r} = 0$: $r$ is constant, a circle about $O$.
+- Speed $v$ and angular velocity $\omega$ about $O$ both constant: $\dot{r}^2 + r^2\omega^2 = v^2$ gives $r = \frac{v}{\omega}\sin\theta$ (with $r = 0$ at $\theta = 0$), a circle of diameter $\frac{v}{\omega}$ through $O$.
+- $a_\theta = 0$ (no transverse acceleration, as under a force always directed to $O$): $r^2\dot{\theta} = h$, constant — the starting point of central orbits.
 
 ## What it means
 
@@ -42,20 +70,81 @@ A particle moves on $r = a\theta$ with constant $\dot{\theta} = \omega$. Find it
 A particle goes round a circle of radius $2$ m with $\dot{\theta} = 3$ rad/s. Find its speed and acceleration.
 **Solution.** $v = r\dot{\theta} = \boxed{6\ \text{m/s}}$; $a_r = -r\dot{\theta}^2 = -18$, i.e. $\boxed{18\ \text{m/s}^2}$ towards the centre; $a_\theta = 0$.
 
+! example | Example 3 — components from $r(t)$ and $\theta(t)$
+A particle moves so that $r = 2t$ and $\theta = \frac{t^2}{2}$ ($r$ in metres, $t$ in seconds). Find the radial and transverse components of its velocity and acceleration at $t = 1$ s, and their magnitudes.
+**Solution.** $\dot{r} = 2$, $\ddot{r} = 0$, $\dot{\theta} = t$, $\ddot{\theta} = 1$. At $t = 1$: $r = 2$, $\dot{\theta} = 1$.
+$$v_r = \dot{r} = 2, \qquad v_\theta = r\dot{\theta} = 2,$$
+so $v = \sqrt{4 + 4} = \boxed{2\sqrt{2}\ \text{m/s}}$, at $45°$ to the radius vector.
+$$a_r = \ddot{r} - r\dot{\theta}^2 = 0 - 2 = -2,$$
+$$a_\theta = r\ddot{\theta} + 2\dot{r}\dot{\theta} = 2 + 4 = 6,$$
+so $a = \sqrt{4 + 36} = \boxed{2\sqrt{10}\ \text{m/s}^2}$; $\boxed{a_r = -2,\ a_\theta = 6\ \text{m/s}^2}$.
+
+! example | Example 4 — the general equiangular spiral with constant angular velocity
+A particle describes the equiangular spiral $r = ae^{\theta\cot\alpha}$ with constant angular velocity $\omega$. Find the magnitude and direction of its acceleration.
+**Solution.** $\dot{r} = r\omega\cot\alpha$, $\ddot{r} = r\omega^2\cot^2\alpha$, $\ddot{\theta} = 0$.
+$$a_r = r\omega^2\cot^2\alpha - r\omega^2 = r\omega^2(\cot^2\alpha - 1),$$
+$$a_\theta = 2\dot{r}\dot{\theta} = 2r\omega^2\cot\alpha.$$
+Since $(\cot^2\alpha - 1)^2 + 4\cot^2\alpha = (\cot^2\alpha + 1)^2$,
+$$a = r\omega^2(\cot^2\alpha + 1) = \boxed{r\omega^2\csc^2\alpha},$$
+proportional to the distance from $O$. Its angle $\beta$ with the radius vector has
+$$\tan\beta = \frac{a_\theta}{a_r} = \frac{2\cot\alpha}{\cot^2\alpha - 1} = \tan 2\alpha,$$
+so $\boxed{\beta = 2\alpha}$. With $\alpha = 45°$ (the curve $r = ae^{\theta}$ of RT1) this gives $a_r = 0$, $a_\theta = 2r\omega^2$: the acceleration is at right angles to $OP$.
+
+! example | Example 5 — angular velocity about a fixed point in straight-line motion
+^ data/net/maths/fig/mech-radial-line.svg | $P$ moves with uniform speed $v$ along a line at perpendicular distance $p = ON$ from $O$; $OP = r$ makes the angle $\phi$ with the velocity
+A particle moves with uniform speed $v$ along a straight line, and $O$ is a fixed point at perpendicular distance $p$ from the line. Find its angular velocity about $O$, and its radial and transverse velocities, when $OP = r$.
+**Solution.** Let $N$ be the foot of the perpendicular from $O$. The velocity is along the line and makes with $PO$ the angle $\phi = \angle OPN$, where $\sin\phi = \frac{p}{r}$ and $\cos\phi = \frac{\sqrt{r^2 - p^2}}{r}$. Transverse velocity $v_\theta = v\sin\phi = \frac{pv}{r}$, so
+$$\dot{\theta} = \frac{v_\theta}{r} = \boxed{\frac{pv}{r^2}}:$$
+the angular velocity about $O$ varies inversely as the square of the distance. The radial velocity is $v\cos\phi = \frac{v\sqrt{r^2 - p^2}}{r}$ in size, towards $O$ while $P$ approaches $N$ and away from $O$ afterwards. Check: $r^2\dot{\theta} = pv$ is constant, as it must be, because the motion has no acceleration at all and in particular $a_\theta = 0$.
+
+! example | Example 6 — a circle through the pole described with uniform speed
+A particle describes the circle $r = 2a\cos\theta$ with uniform speed $v$. Find its radial and transverse accelerations about the pole $O$ (a point of the circle).
+**Solution.** $\dot{r} = -2a\sin\theta\,\dot{\theta}$, so
+$$v^2 = \dot{r}^2 + r^2\dot{\theta}^2 = 4a^2\dot{\theta}^2:$$
+the angular velocity about $O$ is the constant $\dot{\theta} = \frac{v}{2a}$ (half the angular velocity $\frac{v}{a}$ about the centre, as the angle at the circumference is half the angle at the centre). Then $\dot{r} = -v\sin\theta$, $\ddot{\theta} = 0$ and $\ddot{r} = -v\cos\theta\,\dot{\theta} = -\frac{v^2}{2a}\cos\theta$, so
+$$\begin{aligned} a_r &= -\frac{v^2}{2a}\cos\theta - 2a\cos\theta \cdot \frac{v^2}{4a^2} \\ &= \boxed{-\frac{v^2}{a}\cos\theta}, \end{aligned}$$
+$$a_\theta = 2\dot{r}\dot{\theta} = 2(-v\sin\theta)\frac{v}{2a} = \boxed{-\frac{v^2}{a}\sin\theta}.$$
+The resultant is $\sqrt{a_r^2 + a_\theta^2} = \frac{v^2}{a}$, the familiar centripetal acceleration towards the centre $(a, 0)$ of the circle; the polar components merely resolve it along and across $OP$.
+
+! example | Question — asked in DSSSB PGT 2021
+^ data/net/maths/fig/mech-ellipse-force.svg | $P$ describes the ellipse under a force always directed towards the major axis; $y = PM$ is the distance from that axis
+A particle describes an ellipse under a force which is always directed towards the major axis. The law of force $F$ is: (A) $F \propto \frac{1}{y^3}$, (B) $F \propto \frac{1}{x^2}$, (C) $F \propto \frac{1}{x^3}$, (D) $F \propto y^2$.
+**Solution.** Take the major axis as $Ox$ and the centre as origin. The force is parallel to $Oy$, so $\ddot{x} = 0$ and $x = ct$ ($c$ the constant velocity along the axis). On $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$,
+$$y^2 = \frac{b^2}{a^2}\left(a^2 - c^2t^2\right) \Rightarrow y\dot{y} = -\frac{b^2c^2}{a^2}\,t.$$
+Differentiating once more, $\dot{y}^2 + y\ddot{y} = -\frac{b^2c^2}{a^2}$, and with $\dot{y} = -\frac{b^2c^2t}{a^2y}$:
+$$\begin{aligned} y\ddot{y} &= -\frac{b^2c^2}{a^2} - \frac{b^4c^4t^2}{a^4y^2} \\ &= -\frac{b^2c^2}{a^2y^2}\left(y^2 + \frac{b^2c^2t^2}{a^2}\right) = -\frac{b^4c^2}{a^2y^2}, \end{aligned}$$
+using $y^2 + \frac{b^2c^2t^2}{a^2} = b^2$. Hence $\ddot{y} = -\frac{b^4c^2}{a^2y^3}$: a force towards the major axis varying inversely as the **cube** of the distance from it, $\boxed{F \propto \frac{1}{y^3}}$, option (A). It is not an inverse-square law: that belongs to a force directed to a **focus** (central orbits).
+
 ? Radial and transverse velocities? :: $\dot{r}$ and $r\dot{\theta}$.
 ? Radial acceleration? :: $\ddot{r} - r\dot{\theta}^2$.
 ? Transverse acceleration? :: $\frac{1}{r}\frac{d}{dt}(r^2\dot{\theta}) = r\ddot{\theta} + 2\dot{r}\dot{\theta}$.
 ? Path when the radial and transverse velocities are proportional? :: An equiangular spiral $r = Ae^{k\theta}$.
+? Angle $\phi$ of the velocity with the radius vector? :: $\tan\phi = \frac{r\dot{\theta}}{\dot{r}} = r\frac{d\theta}{dr}$; $v_r = v\cos\phi$, $v_\theta = v\sin\phi$.
+? Angular velocity about $O$ of a particle with speed $v$, $p$ the perpendicular from $O$ on the tangent? :: $\dot{\theta} = \frac{pv}{r^2}$; $r^2\dot{\theta} = pv$ is twice the areal velocity.
+? When is $r^2\dot{\theta}$ constant? :: Exactly when $a_\theta = 0$ (a force always directed to $O$); then $h = r^2\dot{\theta}$ is twice the areal velocity — it is $r^2\dot{\theta}$, not $r\dot{\theta}$ or $\dot{\theta}$, that is conserved.
+? Acceleration on $r = ae^{\theta\cot\alpha}$ described with constant angular velocity $\omega$? :: $r\omega^2\csc^2\alpha$, at the angle $2\alpha$ with the radius vector.
+? Ellipse described under a force always directed towards the major axis? :: $F \propto \frac{1}{y^3}$, $y$ the distance from that axis.
+? Memory aid for the four components? :: $z = re^{i\theta}$: $\dot{z}e^{-i\theta} = v_r + i\,v_\theta$ and $\ddot{z}e^{-i\theta} = a_r + i\,a_\theta$.
 
 ! exam | What the exam asks
 - The four component formulas.
 - Accelerations on a given curve with constant angular velocity.
 - Paths from conditions on the components (equiangular spiral, circle).
+- **The measured pattern. Recall of one component formula** — the commonest form, TGT and PGT, three of the eight questions on this topic: the transverse velocity $r\dot{\theta}$, the radial acceleration $\ddot{r} - r\dot{\theta}^2$, the transverse acceleration $r\ddot{\theta} + 2\dot{r}\dot{\theta}$, each set against look-alikes ($r\dot{\theta}^2$, $r^2\dot{\theta}$, a minus sign, $\ddot{s}$, $\frac{v^2}{\rho}$).
+- **The path from a condition on the components** (GIC 2021, repeated in an expected paper): radial and transverse velocities proportional — the equiangular spiral.
+- **Accelerations on a given curve with constant angular velocity**: $r = ae^{\theta}$ (radial zero, transverse $2r\omega^2$), the spiral of Archimedes, a circle.
+- **What stays constant when the transverse acceleration vanishes**: $r^2\dot{\theta}$.
+- **Motion in a plane under a force parallel to a fixed line** (DSSSB PGT 2021): the ellipse under a force towards the major axis, $F \propto \frac{1}{y^3}$.
+- The stems are short and formula-level; one line of working decides each, and the options are built from the right formula with one term, sign or power changed.
 
 ! recap | One-minute revision
 - $v_r = \dot{r}$, $v_\theta = r\dot{\theta}$.
 - $a_r = \ddot{r} - r\dot{\theta}^2$, $a_\theta = r\ddot{\theta} + 2\dot{r}\dot{\theta}$.
 - Circle: $a_r = -\frac{v^2}{r}$.
+- $\tan\phi = r\frac{d\theta}{dr}$; $r^2\dot{\theta} = pv$ (twice the areal velocity); $a_\theta = 0 \Rightarrow r^2\dot{\theta}$ constant.
+- Radial $\propto$ transverse velocity $\Rightarrow r = Ae^{k\theta}$; on $r = ae^{\theta\cot\alpha}$ with constant $\omega$: $a = r\omega^2\csc^2\alpha$ at $2\alpha$ to $OP$.
+- Force parallel to a fixed line: the velocity across it is constant; ellipse with the force towards the major axis $\Rightarrow F \propto \frac{1}{y^3}$.
+- Memory aid: $z = re^{i\theta}$, real part radial, imaginary part transverse.
 
 & UP TGT & PGT Mathematics: Compiled Notes, Examples & Shortcut Tricks, chapter 15 (the full PDF is linked on the subject page)
 & S. L. Loney, An Elementary Treatise on the Dynamics of a Particle and of Rigid Bodies, the chapter on motion in two dimensions (radial and transverse components)

@@ -192,7 +192,7 @@ async function loadGem(name) {
   }
   return gem[id];
 }
-const GEM_NOTES = { 1: 'The board’s own pattern', 2: 'Past pattern + AI-setter view' };
+const GEM_NOTES = { 1: 'The board’s own pattern', 2: 'Past pattern + AI-setter view', 3: 'Syllabus + AI chatbot, the 19 Nov way' };
 const GEM_SVG = `<svg viewBox="0 0 64 58" aria-hidden="true"><defs><linearGradient id="gem-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#d6e6f5"/><stop offset=".75" stop-color="#b9c4ec"/><stop offset="1" stop-color="#8ea2c8"/></linearGradient></defs>
   <path d="M15 6h34l12 14-29 34L3 20z" fill="url(#gem-fill)" stroke="#b8860b" stroke-width="2.2" stroke-linejoin="round"/>
   <path d="M15 6l8 14H3z" fill="#fff" opacity=".85"/><path d="M41 20h20L32 54z" fill="#7d8fbf" opacity=".35"/>

@@ -1,7 +1,7 @@
 @en
 # Work, power and energy
 
-> Work is force times displacement along the force; power is the rate of doing work. The work done by the net force equals the change of kinetic energy, and when only gravity or elastic forces act, kinetic plus potential energy stays constant.
+> Work is force times displacement along the force; power is the rate of doing work. The work done by the net force equals the change of kinetic energy, and when only gravity or elastic forces act, kinetic plus potential energy stays constant. The exam adds the units (watt, horsepower, kilowatt-hour), the link $K = \frac{p^2}{2m}$ between kinetic energy and momentum, and the power of an engine at a steady speed.
 
 ## Work, power and energy
 
@@ -10,9 +10,19 @@
 - **KE** $= \frac{1}{2}mv^2$ (double the speed $\Rightarrow$ four times the KE); **PE** $= mgh$; mechanical energy $E = \text{KE} + \text{PE}$ (conserved if only gravity/elastic forces act).
 - **Work–energy theorem**: work done by the net force $= \Delta\text{KE}$.
 - **Power** $P = \frac{W}{t} = Fv$; $1$ HP $= 746$ W.
+- **Units**: $1$ J $= 1$ N m $= 10^7$ erg; $1$ W $= 1$ J/s; $1$ kW $= 1000$ W; $1$ HP $= 746$ W $= 550$ ft lbf/s; $1$ kWh $= 1000 \times 3600 = 3.6 \times 10^6$ J, a unit of **energy** (the "unit" of an electricity bill), not of power; $1$ kgf m $= 9.8$ J. Watt, joule and newton are MKS units; erg and dyne are CGS.
+- **Momentum and kinetic energy**: $p = mv$ and $K = \frac{1}{2}mv^2 = \frac{p^2}{2m}$, so $p = \sqrt{2mK}$. For a fixed mass $K \propto p^2$ and $p \propto \sqrt{K}$: momentum doubled means KE four times; KE four times ("increased by $300\%$") means momentum doubled.
+- **Impulse** $I = Ft = m(v - u)$ is the change of momentum, and since $v^2 - u^2 = (v - u)(v + u)$, $\Delta K = \frac{1}{2}m(v^2 - u^2) = I \cdot \frac{u + v}{2}$: change of KE $=$ impulse $\times$ the mean of the velocities.
+- **Variable force** $W = \int F\,dx$. Elastic string (Hooke, $T = \frac{\lambda x}{l}$): work in stretching from extension $x_1$ to $x_2$ is $\int_{x_1}^{x_2}\frac{\lambda x}{l}\,dx = \frac{\lambda}{2l}(x_2^2 - x_1^2) = $ (mean of the two tensions) $\times$ (further extension); the energy stored at extension $x$ is $\frac{\lambda x^2}{2l}$ (spring: $\frac{1}{2}kx^2$).
+- **Power of an engine**: at steady speed on the level the pull $F$ equals the resistance $R$; up a slope of inclination $\theta$ ("$1$ in $n$" means $\sin\theta = \frac{1}{n}$) $F = R + mg\sin\theta$; while accelerating at $a$, $F = R + ma$. Then $P = Fv$. A pump raising $m$ kg per second through $h$: $P = mgh$ per second (plus $\frac{1}{2}mv^2$ per second if the water leaves with speed $v$). Time to do work $W$ at power $P$: $t = \frac{W}{P}$.
+- **Energy of a vertical throw** with speed $u$: $\frac{1}{2}mu^2 = \frac{1}{2}mv^2 + mgh$, so the speed at height $h$ is $\sqrt{u^2 - 2gh}$; KE $=$ PE where $mgh = \frac{1}{4}mu^2$, i.e. at $h = \frac{u^2}{4g}$, half the greatest height.
+- **Work done by gravity in the $n$-th second** of a fall from rest: $mg \cdot s_n$ with $s_n = \frac{g}{2}(2n - 1)$.
 
 ! check | Conditions added
 $W = \vec{F} \cdot \vec{d}$ is for a constant force; for a varying force $W = \int \vec{F} \cdot d\vec{r}$. $P = Fv$ when the force acts along the velocity (in general $P = \vec{F} \cdot \vec{v}$). $746$ W is the British horsepower; the metric horsepower is about $735.5$ W.
+
+! check | Unit slips the options are built on
+Mass in grams must become kilograms ($500$ g at $20$ m/s: $\frac{1}{2} \times 0.5 \times 400 = 100$ J, not $100\,000$ J). Speeds in km/h become m/s ($\times\frac{5}{18}$) before $P = Fv$ gives watts. A kilowatt-hour is $3.6 \times 10^6$ J, not $3.6 \times 10^3$; a watt is a joule per second (the option "joule" is energy, "newton" is force). "Increased by $300\%$" means four times, not three. The displacement is final point minus initial point, and the work of several forces is the resultant dotted with the displacement (or the sum of the separate works, the same thing).
 
 ! example | Question W1 — from the notes
 Forces $4\hat{i} + \hat{j} - 3\hat{k}$ and $3\hat{i} + \hat{j} - \hat{k}$ act on a particle and displace it from $\hat{i} + 2\hat{j} + 3\hat{k}$ to $5\hat{i} + 4\hat{j} + \hat{k}$. Find the work done.
@@ -28,11 +38,62 @@ A car moves at a steady $20$ m/s against a total resistance of $500$ N. Find the
 A body of mass $2$ kg falls from a height of $20$ m. Find its speed just before hitting the ground ($g = 10$).
 **Solution.** Energy conservation: $mgh = \frac{1}{2}mv^2 \Rightarrow v = \sqrt{2gh} = \sqrt{400} = \boxed{20\ \text{m/s}}$.
 
+! trick | Shortcut / time-saver
+Vector work: dot the resultant with (final $-$ initial). Percentages through $K = \frac{p^2}{2m}$: $p \times k$ gives $K \times k^2$ ($p$ up $50\%$: $K \times 2.25$, up $125\%$); $K \times k$ gives $p \times \sqrt{k}$ ($K$ up $300\%$: $p \times 2$; $K$ up $44\%$: $p \times 1.2$). Steady speed: $P = (\text{resistance}) \times v$; up a slope add $mg\sin\theta$ to the resistance. Pump: $P = (\text{kg per second}) \times g \times h$. Time at a given power: $t = \frac{mgh}{P}$. km/h to m/s: $36 \to 10$, $54 \to 15$, $72 \to 20$, $90 \to 25$, $108 \to 30$. Fifth second from rest with $g = 9.8$: $4.9 \times 9 = 44.1$ m.
+
+! example | Question W4 — asked in UP TGT 2016
+Two forces $\vec{F}_1 = \hat{i} - \hat{j} + \hat{k}$ and $\vec{F}_2 = 4\hat{i} + 2\hat{j} + 3\hat{k}$ act on a particle and displace it from $(0, 1, 2)$ to $(1, -2, 3)$. Find the total work done.
+**Solution.** Resultant $5\hat{i} + \hat{j} + 4\hat{k}$; displacement $(1 - 0, -2 - 1, 3 - 2) = \hat{i} - 3\hat{j} + \hat{k}$. $W = 5 - 3 + 4 = \boxed{6\ \text{units}}$. (Separately: $1 + 3 + 1 = 5$ and $4 - 6 + 3 = 1$, total $6$ ✓.)
+
+! example | Question W5 — work in a uniform force field
+Find the work done in moving a particle from $(1, 1, 1)$ to $(3, 0, 2)$ in the force field $\vec{F} = 2\hat{i} - \hat{j} + 3\hat{k}$.
+**Solution.** $\vec{d} = (2, -1, 1)$; $W = \vec{F} \cdot \vec{d} = 4 + 1 + 3 = \boxed{8\ \text{units}}$. (UP TGT 2021: $\vec{F} = 4\hat{i} - 3\hat{j} + 2\hat{k}$ from $(3, 2, -1)$ to $(2, -1, 4)$ gives $-4 + 9 + 10 = 15$ units.)
+
+! example | Question W6 — momentum and kinetic energy
+(a) The momentum of a body is increased by $50\%$. By what percentage does its kinetic energy increase? (b) The kinetic energy of another body is increased by $44\%$. By what percentage does its momentum increase?
+**Solution.** $K = \frac{p^2}{2m}$. (a) $p \to 1.5p$ gives $K \to 2.25K$: an increase of $\boxed{125\%}$. (b) $K \to 1.44K$ gives $p \to \sqrt{1.44}\,p = 1.2p$: an increase of $\boxed{20\%}$. (The expected paper's version: KE up $300\%$, i.e. $\times 4$, momentum up $100\%$.)
+
+! example | Question W7 — impulse and the change of kinetic energy
+An impulse of $10$ N s changes the velocity of a body from $2$ m/s to $6$ m/s along a line. Find its mass and the change in its kinetic energy.
+**Solution.** $I = m(v - u)$: $10 = 4m$, $m = \boxed{2.5\ \text{kg}}$. $\Delta K = \frac{1}{2} \cdot 2.5 \cdot (36 - 4) = \boxed{40\ \text{J}}$, which is $I \cdot \frac{u + v}{2} = 10 \times 4$ ✓ (the DSSSB result $E = I\,\frac{u + v}{2}$).
+
+^ data/net/maths/fig/mech-power-incline.svg | a car driven up a slope at steady speed $v$: the pull $F$ balances the resistance $R$ together with the weight component $mg\sin\theta$, and the power is $Fv$
+
+! example | Question W8 — power up a slope
+A car of mass $2000$ kg climbs a slope of $1$ in $10$ at a steady $54$ km/h against a frictional resistance of $500$ N ($g = 10$). Find the power of its engine.
+**Solution.** $v = 54 \times \frac{5}{18} = 15$ m/s. Steady speed:
+$$F = mg\sin\theta + R = \frac{2000 \times 10}{10} + 500 = 2500\ \text{N}.$$
+$P = Fv = 2500 \times 15 = 37\,500$ W $= \boxed{37.5\ \text{kW}}$. (On the level the same car would need only $500 \times 15 = 7.5$ kW.)
+
+! example | Question W9 — time to lift with a given power
+An engine of $5$ kW lifts a load of $500$ kg through $30$ m ($g = 10$). How long does it take?
+**Solution.** Work $= mgh = 500 \times 10 \times 30 = 150\,000$ J. $t = \frac{W}{P} = \frac{150\,000}{5000} = \boxed{30\ \text{s}}$. (Its pump cousin: $1800$ kg of water per minute through $20$ m needs $\frac{1800 \times 10 \times 20}{60} = 6000$ W $= 6$ kW.)
+
+! example | Question W10 — where the two energies are equal
+A stone is thrown vertically up at $20$ m/s ($g = 10$). At what height are its kinetic and potential energies equal?
+**Solution.** The total is $\frac{1}{2}mu^2$; when the two are equal each is half of it: $mgh = \frac{1}{4}mu^2$, $h = \frac{u^2}{4g} = \frac{400}{40} = \boxed{10\ \text{m}}$, half the greatest height $\frac{u^2}{2g} = 20$ m. (UP PGT 2004: $u = 9.8$ gives $2.45$ m.)
+
+! example | Question W11 — the work of gravity in a given second
+A stone of mass $3$ kg falls from rest. Find the work done by gravity on it during the $4$th second ($g = 10$).
+**Solution.** Distance in the $4$th second $s_4 = \frac{g}{2}(2 \cdot 4 - 1) = 5 \times 7 = 35$ m. $W = mgs_4 = 3 \times 10 \times 35 = \boxed{1050\ \text{J}}$. (UP TGT 2013: $2$ kg, $5$th second, $g = 9.8$: $2 \times 9.8 \times 44.1 = 864.36$ J.)
+
+! example | Question W12 — stretching an elastic string
+An elastic string of natural length $1$ m and modulus $100$ N is stretched from a length of $1.2$ m to $1.5$ m. Find the work done.
+**Solution.** Extensions $0.2$ m and $0.5$ m:
+$$W = \frac{\lambda}{2l}(x_2^2 - x_1^2) = 50(0.25 - 0.04) = \boxed{10.5\ \text{J}}.$$
+Check by mean tension: the tensions are $20$ N and $50$ N, mean $35$ N, times the further extension $0.3$ m $= 10.5$ J ✓.
+
+! example | Question W13 — a car gathering speed
+A car of mass $1000$ kg accelerates at $1$ m/s$^2$ on a level road against a resistance of $500$ N. Find the power of the engine at the instant its speed is $10$ m/s.
+**Solution.** $F = R + ma = 500 + 1000 = 1500$ N; $P = Fv = 1500 \times 10 = \boxed{15\ \text{kW}}$. (At a steady $10$ m/s it would need $5$ kW: the rest goes into kinetic energy.)
+
 ## What it means
 
 - **Only the part along the motion works**: a force at right angles to the motion (the pull of a string on a particle going round a circle, the reaction of a smooth floor) does no work.
 - **Energy is the bookkeeping of work**: the work done by the net force goes into kinetic energy; work done against gravity is stored as potential energy and comes back on the way down.
 - **Power and speed**: at steady speed the engine's force equals the resistance, so $P = (\text{resistance}) \times v$.
+- **Momentum and energy grow differently**: both come from $mv$, but $K = \frac{p^2}{2m}$ squares the speed, so a percentage change in one is not the same percentage in the other.
+- **Impulse averages the speeds**: a blow of impulse $I$ adds $I$ to the momentum, and the energy it adds is $I$ times the mean of the speeds before and after.
 
 ! example | Example 1 — lifting
 How much work is done in lifting a $5$ kg mass through $4$ m ($g = 9.8$)?
@@ -50,16 +111,28 @@ A pump lifts $600$ kg of water through $10$ m every minute. Find its power ($g =
 ? Work–energy theorem? :: Work done by the net force equals the change in kinetic energy.
 ? Power in terms of force and velocity? :: $P = Fv$.
 ? Doubling the speed changes the kinetic energy by what factor? :: Four times.
+? Kinetic energy in terms of momentum? :: $K = \frac{p^2}{2m}$, so $p = \sqrt{2mK}$.
+? One horsepower; one kilowatt-hour? :: $746$ W; $3.6 \times 10^6$ J (energy, not power).
+? Change of KE in terms of the impulse $I$? :: $I \times \frac{u + v}{2}$.
+? Pull of an engine at steady speed up a slope? :: Resistance $+ mg\sin\theta$; then $P = Fv$.
+? Where are KE and PE equal for a vertical throw with speed $u$? :: At $h = \frac{u^2}{4g}$, half the greatest height.
+? Work in stretching an elastic string from $x_1$ to $x_2$? :: $\frac{\lambda}{2l}(x_2^2 - x_1^2)$ = mean tension $\times$ further extension.
 
 ! exam | What the exam asks
 - Work done by constant forces given as vectors.
 - Power of an engine at steady speed; horsepower.
 - Speed from energy conservation; the work–energy theorem.
+- **The count**: $18$ questions in the app's papers ($9$ past, $7$ expected, $2$ Diamond), usually one per paper. **Vector work** ($3$): two forces and two points (UP TGT 2013, UP TGT 2016), a force field (UP TGT 2021), answers $6$, $15$, $40$ units. **Units** ($4$): the unit of power is the watt (UP TGT 2013, UP TGT 2026), $1$ HP $= 746$ W, $1$ kWh $= 3.6 \times 10^6$ J (Diamond). **Power** ($4$): a car at $72$ km/h against $500$ N ($10$ kW), a car up $1$ in $20$ against friction (Diamond, $7$ kW), a pump ($1800$ kg per minute through $20$ m, $6$ kW), the time for a $10$ kW engine to lift $200$ kg through $40$ m (UP PGT 2026, $8$ s).
+- **Energy** ($7$): KE of $500$ g at $20$ m/s (UP TGT 2026), KE up $300\%$ means momentum up $100\%$, the work–energy statement and a retarding force from it ($2$ kg, $10$ m/s, $5$ m: $20$ N), KE $=$ PE at $\frac{u^2}{4g}$ (UP PGT 2004), the work of gravity in the $5$th second (UP TGT 2013, $864.36$ J), $\Delta K = I\,\frac{u + v}{2}$ (DSSSB 2021).
+- Form: short numericals with $g = 10$ or $9.8$ and a unit trap (grams, km/h, kWh); the vector questions reuse the same two forces from the 2013 paper.
 
 ! recap | One-minute revision
 - $W = \vec{F} \cdot \vec{d} = Fd\cos\theta$; $P = \frac{W}{t} = Fv$; $1$ HP $= 746$ W.
 - KE $= \frac{1}{2}mv^2$, PE $= mgh$; net work $= \Delta$KE.
 - Fall from height $h$: $v = \sqrt{2gh}$.
+- $K = \frac{p^2}{2m}$; $\Delta K = I\,\frac{u + v}{2}$; $1$ kWh $= 3.6 \times 10^6$ J; $1$ J $= 10^7$ erg.
+- Engine: $F = R$ (level, steady), $R + mg\sin\theta$ (slope), $R + ma$ (accelerating); $P = Fv$; $t = \frac{W}{P}$.
+- KE $=$ PE at $h = \frac{u^2}{4g}$; elastic string $W = \frac{\lambda}{2l}(x_2^2 - x_1^2)$; $n$-th second $mg \cdot \frac{g}{2}(2n - 1)$.
 
 & UP TGT & PGT Mathematics: Compiled Notes, Examples & Shortcut Tricks, chapter 15 (the full PDF is linked on the subject page)
 & S. L. Loney, An Elementary Treatise on the Dynamics of a Particle and of Rigid Bodies, the chapter on work, power and energy
