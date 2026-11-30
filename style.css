@@ -938,10 +938,10 @@ body .card.gem-card, body[data-subject='maths'] .card.gem-card {
 :root[data-theme='dark'] { --rv: #f5a04a; --rv-bg: #5a3210; --rv-ink: #ffe1bd; }
 .palette .jump button.on, .palette-key i.on { background: var(--right-bg); border-color: var(--right); color: var(--right-ink); }
 .palette .jump button.rv-on, .palette-key i.rv-on { background: var(--rv-bg); border-color: var(--rv); color: var(--rv-ink); }
-.palette .jump button.rv, .palette-key i.rv { border: 2px solid var(--rv); }
+.palette .jump button.rv, .palette-key i.rv { background: var(--wrong-bg); border-color: var(--wrong); color: var(--wrong-ink); }
 .palette-key { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: calc(14px * var(--fs)); color: var(--muted); }
 .palette-key span { display: inline-flex; align-items: center; gap: 6px; }
 .palette-key i { width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--line); background: var(--field); }
-.exam-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.exam-review { display: block; width: 100%; min-height: 40px; padding: 6px 14px; margin-bottom: 8px; font-size: calc(17px * var(--fs)); }
 .exam-review.on { background: var(--rv-bg); border-color: var(--rv); color: var(--rv-ink); }
 .palette .jump button.cur { outline: 2px solid var(--saffron); outline-offset: 2px; }
